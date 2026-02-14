@@ -12,7 +12,9 @@
           wx:for="{{articles}}" 
           wx:key="id"
           bindtap="goToArticle"
-          data-id="{{item.id}}">
+          bindlongpress="onArticleLongPress"
+          data-id="{{item.id}}"
+          data-title="{{item.title}}">
       <view class="article-title">{{item.title}}</view>
       <view class="article-meta">
         <text class="source">{{item.source}}</text>

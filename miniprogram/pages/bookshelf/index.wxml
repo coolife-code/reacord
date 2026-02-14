@@ -9,7 +9,9 @@
           wx:for="{{books}}" 
           wx:key="id"
           bindtap="goToRead"
-          data-id="{{item.id}}">
+          bindlongpress="onBookLongPress"
+          data-id="{{item.id}}"
+          data-title="{{item.title}}">
       <view class="book-cover" style="background-color: {{item.cover ? '' : '#E8F0F8'}}">
         <image wx:if="{{item.cover}}" src="{{item.cover}}" mode="aspectFill" class="cover-image" />
         <text wx:else class="book-title-text">{{item.title}}</text>

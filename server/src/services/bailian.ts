@@ -14,18 +14,17 @@ export class BailianService {
   async generateDailyRecommend(): Promise<Recommendation[]> {
     console.log('Calling AI API with key:', this.apiKey ? 'set' : 'not set');
     
-    const prompt = `推荐20篇今日热门或高质量英语学习文章，适合中国学生阅读。涵盖以下领域（每个领域2-3篇）：
-- 科技与人工智能
-- 商业与经济
-- 健康与生活方式
-- 文化与艺术
-- 教育与学习
-- 环境与自然
-- 心理与思维
-- 社会与人文
+    const prompt = `Please recommend 20 real English articles, news or blog posts suitable for Chinese students to learn English. Cover various fields like technology, business, health, culture, education, environment, psychology, and society.
 
-返回JSON数组格式，不要有其他内容：
-[{"title":"标题","summary":"50字以内摘要","source":"来源网站","url":"文章链接"}]`;
+Requirements:
+1. Only recommend readable text articles, NOT videos, podcasts, or multimedia content
+2. Only recommend real articles with accessible URLs
+3. Prefer sources like: VOA Learning English, BBC Learning English, CNN, The Guardian, NPR, National Geographic, Scientific American, Medium, TechCrunch
+4. Each article must have a working https URL
+5. Do NOT include YouTube, TED Talks, or any video/audio content
+
+Return JSON array only, no other content:
+[{"title":"English Title","summary":"中文摘要50字以内","source":"Website Name","url":"https://..."}]`;
 
     try {
       const response = await fetch(this.apiUrl, {
@@ -38,6 +37,7 @@ export class BailianService {
           model: 'deepseek-v3-2-251201',
           messages: [{ role: 'user', content: prompt }],
           temperature: 0.7,
+          enable_search: true,
         }),
       });
 

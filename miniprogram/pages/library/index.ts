@@ -54,6 +54,34 @@ Page<LibraryIndexData>({
     wx.navigateTo({ url: `/pages/library/article?id=${id}` })
   },
 
+  onArticleLongPress(e: WechatMiniprogram.TouchEvent) {
+    const id = e.currentTarget.dataset.id
+    const title = e.currentTarget.dataset.title
+    
+    wx.showActionSheet({
+      itemList: ['删除文章'],
+      success: (res) => {
+        if (res.tapIndex === 0) {
+          wx.showModal({
+            title: '删除文章',
+            content: `确定要删除"${title.substring(0, 20)}${title.length > 20 ? '...' : ''}"吗？`,
+            success: async (modalRes) => {
+              if (modalRes.confirm) {
+                try {
+                  await articleApi.delete(id)
+                  wx.showToast({ title: '删除成功', icon: 'success' })
+                  this.loadArticles()
+                } catch (e) {
+                  wx.showToast({ title: '删除失败', icon: 'error' })
+                }
+              }
+            }
+          })
+        }
+      }
+    })
+  },
+
   showImportModal() {
     this.setData({ showImport: true, importUrl: '' })
   },

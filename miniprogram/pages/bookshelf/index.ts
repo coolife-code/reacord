@@ -32,6 +32,34 @@ Page<BookshelfData>({
     wx.navigateTo({ url: `/pages/bookshelf/read?id=${id}` })
   },
 
+  onBookLongPress(e: WechatMiniprogram.TouchEvent) {
+    const id = e.currentTarget.dataset.id
+    const title = e.currentTarget.dataset.title
+    
+    wx.showActionSheet({
+      itemList: ['删除书籍'],
+      success: (res) => {
+        if (res.tapIndex === 0) {
+          wx.showModal({
+            title: '删除书籍',
+            content: `确定要删除"${title.substring(0, 20)}${title.length > 20 ? '...' : ''}"吗？`,
+            success: async (modalRes) => {
+              if (modalRes.confirm) {
+                try {
+                  await bookApi.delete(id)
+                  wx.showToast({ title: '删除成功', icon: 'success' })
+                  this.loadBooks()
+                } catch (e) {
+                  wx.showToast({ title: '删除失败', icon: 'error' })
+                }
+              }
+            }
+          })
+        }
+      }
+    })
+  },
+
   importBook() {
     wx.chooseMessageFile({
       count: 1,

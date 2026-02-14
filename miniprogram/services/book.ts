@@ -1,5 +1,5 @@
-import type { Book } from '../types'
-import { get, post } from '../utils/request'
+import type { Book, ApiResponse } from '../types'
+import { get, post, del } from '../utils/request'
 
 export const bookApi = {
   getList(): Promise<Book[]> {
@@ -12,5 +12,9 @@ export const bookApi = {
 
   getDetail(id: number): Promise<Book> {
     return get(`/books/${id}`)
+  },
+
+  delete(id: number): Promise<ApiResponse<unknown>> {
+    return del(`/books/${id}`)
   }
 }
