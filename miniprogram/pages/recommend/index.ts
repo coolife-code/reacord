@@ -1,5 +1,4 @@
-import type { Recommendation } from '../../types'
-import { recommendApi } from '../../services/recommend'
+import type { Article } from '../../types'
 import { articleApi } from '../../services/article'
 import { formatDate } from '../../utils/util'
 
@@ -12,7 +11,7 @@ interface DateItem {
 interface RecommendData {
   dateList: DateItem[]
   currentDate: string
-  recommendations: Recommendation[]
+  recommendations: Article[]
 }
 
 const weekdays = ['日', '一', '二', '三', '四', '五', '六']
@@ -57,7 +56,7 @@ Page<RecommendData>({
 
   async loadRecommendations(date?: string) {
     try {
-      const recommendations = await recommendApi.getDailyRecommend(date || this.data.currentDate)
+      const recommendations = await articleApi.getRecommend(date || this.data.currentDate)
       this.setData({ recommendations })
     } catch (e) {
       console.error('加载推荐失败', e)
@@ -65,14 +64,14 @@ Page<RecommendData>({
   },
 
   readArticle(e: WechatMiniprogram.TouchEvent) {
-    const url = e.currentTarget.dataset.url
-    wx.navigateTo({ url: `/pages/library/article?url=${encodeURIComponent(url)}` })
+    const id = e.currentTarget.dataset.id
+    wx.navigateTo({ url: `/pages/library/article?id=${id}` })
   },
 
   async addToLibrary(e: WechatMiniprogram.TouchEvent) {
-    const item = e.currentTarget.dataset.item as Recommendation
+    const articleId = e.currentTarget.dataset.id
     try {
-      await articleApi.import(item.url, item.title)
+      await articleApi.addToLibrary(articleId)
       wx.showToast({ title: '已加入文库', icon: 'success' })
     } catch (e) {
       wx.showToast({ title: '添加失败', icon: 'error' })

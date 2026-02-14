@@ -15,7 +15,7 @@ model User {
   createdAt DateTime @default(now()) @map("created_at")
 
   userWords    UserWord[]
-  articles     Article[]
+  userArticles UserArticle[]
   books        Book[]
   gameRecords  GameRecord[]
 
@@ -54,18 +54,32 @@ model UserWord {
 }
 
 model Article {
+  id            Int       @id @default(autoincrement())
+  title         String    @db.VarChar(255)
+  source        String?   @db.VarChar(128)
+  content       String    @db.LongText
+  url           String?   @db.VarChar(512)
+  summary       String?   @db.Text
+  recommendDate DateTime? @map("recommend_date") @db.Date
+  createdAt     DateTime  @default(now()) @map("created_at")
+
+  userArticles UserArticle[]
+
+  @@index([recommendDate])
+  @@map("articles")
+}
+
+model UserArticle {
   id        Int      @id @default(autoincrement())
   userId    Int      @map("user_id")
-  title     String   @db.VarChar(255)
-  source    String?  @db.VarChar(128)
-  content   String   @db.LongText
-  url       String?  @db.VarChar(512)
-  createdAt DateTime @default(now()) @map("created_at")
+  articleId Int      @map("article_id")
+  addedAt   DateTime @default(now()) @map("added_at")
 
-  user User @relation(fields: [userId], references: [id])
+  user    User    @relation(fields: [userId], references: [id])
+  article Article @relation(fields: [articleId], references: [id])
 
-  @@index([userId])
-  @@map("articles")
+  @@unique([userId, articleId])
+  @@map("user_articles")
 }
 
 model Book {
@@ -81,19 +95,6 @@ model Book {
   user User @relation(fields: [userId], references: [id])
 
   @@map("books")
-}
-
-model DailyRecommend {
-  id        Int      @id @default(autoincrement())
-  date      DateTime @db.Date
-  title     String   @db.VarChar(255)
-  summary   String?  @db.Text
-  source    String?  @db.VarChar(128)
-  url       String?  @db.VarChar(512)
-  createdAt DateTime @default(now()) @map("created_at")
-
-  @@index([date])
-  @@map("daily_recommend")
 }
 
 model GameRecord {

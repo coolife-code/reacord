@@ -9,28 +9,30 @@ export const getArticles = async (req: AuthRequest, res: Response) => {
 
   const where = {
     userId: req.userId,
-    ...(keyword && { title: { contains: keyword } }),
+    ...(keyword && { article: { title: { contains: keyword } } }),
   };
 
   const [list, total] = await Promise.all([
-    prisma.article.findMany({
+    prisma.userArticle.findMany({
       where,
+      include: { article: true },
       skip: (page - 1) * 20,
       take: 20,
-      orderBy: { createdAt: 'desc' },
+      orderBy: { addedAt: 'desc' },
     }),
-    prisma.article.count({ where }),
+    prisma.userArticle.count({ where }),
   ]);
 
   res.json({
-    list: list.map((a) => ({
-      id: a.id,
-      user_id: a.userId,
-      title: a.title,
-      source: a.source,
-      content: a.content,
-      url: a.url,
-      created_at: a.createdAt,
+    list: list.map((ua) => ({
+      id: ua.article.id,
+      user_article_id: ua.id,
+      title: ua.article.title,
+      source: ua.article.source,
+      content: ua.article.content,
+      url: ua.article.url,
+      summary: ua.article.summary,
+      added_at: ua.addedAt,
     })),
     total,
   });
@@ -39,23 +41,88 @@ export const getArticles = async (req: AuthRequest, res: Response) => {
 export const getArticle = async (req: AuthRequest, res: Response) => {
   const id = req.params.id as string;
 
-  const article = await prisma.article.findFirst({
-    where: { id: parseInt(id), userId: req.userId },
+  const article = await prisma.article.findUnique({
+    where: { id: parseInt(id) },
   });
 
   if (!article) {
     return res.status(404).json({ error: '文章不存在' });
   }
 
+  const userArticle = await prisma.userArticle.findUnique({
+    where: {
+      userId_articleId: { userId: req.userId!, articleId: article.id },
+    },
+  });
+
   res.json({
     id: article.id,
-    user_id: article.userId,
     title: article.title,
     source: article.source,
     content: article.content,
     url: article.url,
-    created_at: article.createdAt,
+    summary: article.summary,
+    added_at: userArticle?.addedAt || null,
+    in_library: !!userArticle,
   });
+};
+
+export const getRecommendArticles = async (req: AuthRequest, res: Response) => {
+  const dateStr = req.query.date as string;
+  let date: Date;
+  
+  if (dateStr) {
+    date = new Date(dateStr);
+  } else {
+    date = new Date();
+  }
+  
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  const dateOnly = new Date(`${year}-${month}-${day}`);
+
+  const articles = await prisma.article.findMany({
+    where: { recommendDate: dateOnly },
+    orderBy: { createdAt: 'asc' },
+  });
+
+  res.json(articles.map((a) => ({
+    id: a.id,
+    title: a.title,
+    source: a.source,
+    summary: a.summary,
+    url: a.url,
+    created_at: a.createdAt,
+  })));
+};
+
+export const addToLibrary = async (req: AuthRequest, res: Response) => {
+  const { articleId } = req.body;
+
+  if (!articleId) {
+    return res.status(400).json({ error: '缺少文章ID' });
+  }
+
+  if (!req.userId) {
+    return res.status(401).json({ error: '未登录' });
+  }
+
+  const existing = await prisma.userArticle.findUnique({
+    where: {
+      userId_articleId: { userId: req.userId, articleId },
+    },
+  });
+
+  if (existing) {
+    return res.json({ success: true, message: '文章已在文库中' });
+  }
+
+  await prisma.userArticle.create({
+    data: { userId: req.userId, articleId },
+  });
+
+  res.json({ success: true });
 };
 
 export const createArticle = async (req: AuthRequest, res: Response) => {
@@ -70,24 +137,40 @@ export const createArticle = async (req: AuthRequest, res: Response) => {
     const crawled = await crawlerService.importArticle(url);
     console.log('Crawled article:', { title: crawled.title, contentLength: crawled.content.length });
 
-    const article = await prisma.article.create({
-      data: {
-        userId: req.userId!,
-        title: title || crawled.title,
-        source: crawled.source,
-        content: crawled.content,
-        url,
+    let article = await prisma.article.findUnique({
+      where: { url },
+    });
+
+    if (!article) {
+      article = await prisma.article.create({
+        data: {
+          title: title || crawled.title,
+          source: crawled.source,
+          content: crawled.content,
+          url,
+        },
+      });
+    }
+
+    const existing = await prisma.userArticle.findUnique({
+      where: {
+        userId_articleId: { userId: req.userId!, articleId: article.id },
       },
     });
 
+    if (!existing) {
+      await prisma.userArticle.create({
+        data: { userId: req.userId!, articleId: article.id },
+      });
+    }
+
     res.json({
       id: article.id,
-      user_id: article.userId,
       title: article.title,
       source: article.source,
       content: article.content,
       url: article.url,
-      created_at: article.createdAt,
+      summary: article.summary,
     });
   } catch (error) {
     console.error('Import article error:', error);
@@ -98,8 +181,8 @@ export const createArticle = async (req: AuthRequest, res: Response) => {
 export const deleteArticle = async (req: AuthRequest, res: Response) => {
   const id = req.params.id as string;
 
-  await prisma.article.delete({
-    where: { id: parseInt(id) },
+  await prisma.userArticle.deleteMany({
+    where: { articleId: parseInt(id), userId: req.userId },
   });
 
   res.json({ success: true });

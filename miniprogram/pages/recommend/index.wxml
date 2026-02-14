@@ -1,34 +1,34 @@
 <view class="container">
-  <view class="page-title">每日推荐</view>
-  
-  <view class="date-tabs">
-    <view class="date-tab {{currentDate === item.date ? 'active' : ''}}"
+  <view class="date-bar">
+    <view class="date-item {{currentDate === item.date ? 'active' : ''}}"
           wx:for="{{dateList}}"
           wx:key="date"
           bindtap="selectDate"
           data-date="{{item.date}}">
-      <text class="tab-day">{{item.day}}</text>
-      <text class="tab-weekday">{{item.weekday}}</text>
+      <text class="day">{{item.day}}</text>
+      <text class="weekday">周{{item.weekday}}</text>
     </view>
   </view>
   
-  <view class="recommend-list">
+  <view class="recommend-list" wx:if="{{recommendations.length > 0}}">
     <view class="recommend-card card" 
           wx:for="{{recommendations}}" 
           wx:key="id">
-      <view class="recommend-title">{{item.title}}</view>
-      <view class="recommend-summary">{{item.summary}}</view>
-      <view class="recommend-meta">
-        <text class="recommend-source">{{item.source}}</text>
+      <view class="recommend-main" bindtap="readArticle" data-id="{{item.id}}">
+        <view class="recommend-title">{{item.title}}</view>
+        <view class="recommend-summary">{{item.summary}}</view>
+        <view class="recommend-meta">
+          <text class="source">{{item.source}}</text>
+        </view>
       </view>
       <view class="recommend-actions">
-        <button class="btn-secondary" bindtap="addToLibrary" data-item="{{item}}">加入文库</button>
-        <button class="btn-primary" bindtap="readArticle" data-url="{{item.url}}">阅读</button>
+        <button class="btn-small btn-primary" catchtap="addToLibrary" data-id="{{item.id}}">加入文库</button>
       </view>
     </view>
   </view>
   
-  <view class="empty-state" wx:if="{{recommendations.length === 0}}">
+  <view class="empty-state" wx:else>
     <text class="empty-text">暂无推荐</text>
+    <text class="empty-hint">请稍后再试</text>
   </view>
 </view>

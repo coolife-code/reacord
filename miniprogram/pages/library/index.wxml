@@ -18,7 +18,7 @@
       <view class="article-title">{{item.title}}</view>
       <view class="article-meta">
         <text class="source">{{item.source}}</text>
-        <text class="date">{{item.created_at}}</text>
+        <text class="date">{{item.added_at}}</text>
       </view>
     </view>
   </view>

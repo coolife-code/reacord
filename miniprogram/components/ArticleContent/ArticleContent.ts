@@ -1,5 +1,5 @@
 import { cleanWord, getRandomColor } from '../../utils/util'
-import { ColorConfig } from '../../utils/config'
+import { ColorConfig, AppConfig } from '../../utils/config'
 
 interface Segment {
   id: string
@@ -13,6 +13,7 @@ interface Paragraph {
   type: 'text' | 'image'
   segments?: Segment[]
   imageSrc?: string
+  imageLocal?: string
 }
 
 interface ArticleContentData {
@@ -68,10 +69,14 @@ Component<ArticleContentData>({
           idCounter = textParagraphs.idCounter
         }
         
-        paragraphs.push({
+        const imageSrc = match[1]
+        const imagePara: Paragraph = {
           type: 'image',
-          imageSrc: match[1]
-        })
+          imageSrc: imageSrc,
+          imageLocal: ''
+        }
+        paragraphs.push(imagePara)
+        this.downloadImage(imageSrc, paragraphs.length - 1)
         
         lastIndex = match.index + match[0].length
       }
@@ -83,6 +88,23 @@ Component<ArticleContentData>({
       }
 
       this.setData({ paragraphs })
+    },
+
+    downloadImage(url: string, index: number) {
+      const proxyUrl = `${AppConfig.baseUrl}/image-proxy?url=${encodeURIComponent(url)}`
+      
+      wx.downloadFile({
+        url: proxyUrl,
+        success: (res) => {
+          if (res.statusCode === 200) {
+            const paragraphs = this.data.paragraphs
+            if (paragraphs[index] && paragraphs[index].type === 'image') {
+              paragraphs[index].imageLocal = res.tempFilePath
+              this.setData({ paragraphs })
+            }
+          }
+        }
+      })
     },
 
     parseTextContent(text: string, highlightSet: Set<string>, wordColorMap: Map<string, string>, startId: number): { paragraphs: Paragraph[]; idCounter: number } {
@@ -166,7 +188,7 @@ Component<ArticleContentData>({
     },
 
     onImageTap(e: WechatMiniprogram.TouchEvent) {
-      const src = e.currentTarget.dataset.src
+      const src = e.currentTarget.dataset.local || e.currentTarget.dataset.src
       wx.previewImage({
         current: src,
         urls: [src]

@@ -33,10 +33,10 @@ Page<LibraryIndexData>({
 
   async loadArticles() {
     try {
-      const res = await articleApi.getList({ page: 1, keyword: this.data.keyword })
+      const res = await articleApi.getList(1, this.data.keyword)
       const articles = (res.list || []).map(article => ({
         ...article,
-        created_at: formatDate(article.created_at)
+        added_at: formatDate(article.added_at)
       }))
       this.setData({ articles, page: 1, hasMore: (res.total || 0) > articles.length })
     } catch (e) {
@@ -104,7 +104,7 @@ Page<LibraryIndexData>({
 
     this.setData({ importing: true })
     try {
-      await articleApi.import(this.data.importUrl)
+      await articleApi.create(this.data.importUrl)
       wx.showToast({ title: '导入成功', icon: 'success' })
       this.hideImportModal()
       this.loadArticles()
@@ -123,10 +123,10 @@ Page<LibraryIndexData>({
   async loadMoreArticles() {
     const nextPage = this.data.page + 1
     try {
-      const res = await articleApi.getList({ page: nextPage, keyword: this.data.keyword })
+      const res = await articleApi.getList(nextPage, this.data.keyword)
       const newArticles = (res.list || []).map(article => ({
         ...article,
-        created_at: formatDate(article.created_at)
+        added_at: formatDate(article.added_at)
       }))
       this.setData({
         articles: [...this.data.articles, ...newArticles],

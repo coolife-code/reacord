@@ -41,12 +41,13 @@ export interface UserWord {
 
 export interface Article {
   id: number
-  user_id: number
   title: string
   source: string
-  content: string
+  content?: string
   url: string
-  created_at: string
+  summary?: string
+  added_at?: string
+  created_at?: string
 }
 
 export interface Book {
@@ -60,17 +61,7 @@ export interface Book {
   created_at: string
 }
 
-export interface Recommendation {
-  id: number
-  date: string
-  title: string
-  summary: string
-  source: string
-  url: string
-  created_at: string
-}
-
-export interface ApiResponse<T> {
+export interface ApiResponse<T = unknown> {
   data?: T
   list?: T[]
   total?: number

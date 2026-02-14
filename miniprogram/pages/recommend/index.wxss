@@ -1,4 +1,4 @@
-.date-tabs {
+.date-bar {
   display: flex;
   gap: 8px;
   margin-bottom: 16px;
@@ -7,7 +7,7 @@
   padding-bottom: 8px;
 }
 
-.date-tab {
+.date-item {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -17,22 +17,22 @@
   min-width: 50px;
 }
 
-.date-tab.active {
+.date-item.active {
   background-color: #1E3A5F;
 }
 
-.date-tab.active .tab-day,
-.date-tab.active .tab-weekday {
+.date-item.active .day,
+.date-item.active .weekday {
   color: #ffffff;
 }
 
-.tab-day {
+.day {
   font-size: 18px;
   font-weight: 500;
   color: #333333;
 }
 
-.tab-weekday {
+.weekday {
   font-size: 12px;
   color: #666666;
 }
@@ -45,6 +45,12 @@
 
 .recommend-card {
   padding: 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+.recommend-main {
+  flex: 1;
 }
 
 .recommend-title {
@@ -73,26 +79,20 @@
   margin-bottom: 12px;
 }
 
-.recommend-source {
+.source {
   font-size: 12px;
   color: #999999;
 }
 
 .recommend-actions {
   display: flex;
-  gap: 12px;
+  justify-content: flex-end;
 }
 
-.recommend-actions button {
-  flex: 1;
+.btn-small {
+  padding: 6px 16px;
+  font-size: 12px;
   margin: 0;
-  padding: 8px 0;
-  font-size: 14px;
-  border: none;
-}
-
-.recommend-actions button::after {
-  border: none;
 }
 
 .empty-state {
@@ -106,4 +106,10 @@
 .empty-text {
   font-size: 16px;
   color: #666666;
+}
+
+.empty-hint {
+  font-size: 14px;
+  color: #999999;
+  margin-top: 8px;
 }

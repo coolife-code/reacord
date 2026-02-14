@@ -4,6 +4,8 @@ config();
 export const env = {
   port: parseInt(process.env.PORT || '3000'),
   jwtSecret: process.env.JWT_SECRET || 'your-jwt-secret',
+  serverUrl: process.env.SERVER_URL || 'http://localhost:3000',
+  proxy: process.env.HTTPS_PROXY || process.env.HTTP_PROXY || '',
   
   wx: {
     appid: process.env.WX_APPID || '',
