@@ -1,4 +1,4 @@
-<view class="popup-mask" bindtap="onClose" wx:if="{{visible}}">
+<view wx:if="{{visible}}" class="popup-mask" bindtap="onClose">
   <view class="popup-content word-popup" catchtap="stopPropagation">
     <view class="word-header">
       <text class="word-text">{{word.word}}</text>
@@ -10,30 +10,20 @@
     
     <view class="divider"></view>
     
-    <view class="definitions" wx:if="{{word.definition && word.definition.length > 0}}">
-      <block wx:for="{{word.definition}}" wx:key="partOfSpeech">
-        <view class="definition-item">
-          <text class="part-of-speech">{{item.partOfSpeech}}</text>
-          <view class="definitions-list">
-            <text wx:for="{{item.definitions}}" wx:key="index" class="definition-text">{{item}}</text>
-          </view>
-        </view>
-      </block>
+    <!-- 中文释义 -->
+    <view class="definitions" wx:if="{{word.translation && word.translation.length > 0}}">
+      <text wx:for="{{word.translation}}" wx:key="index" class="definition-text">{{item}}</text>
     </view>
     
+    <!-- 例句 -->
     <view class="examples" wx:if="{{word.examples && word.examples.length > 0}}">
-      <view class="section-title">Examples</view>
+      <view class="divider"></view>
       <block wx:for="{{word.examples}}" wx:key="en">
         <view class="example-item">
           <text class="example-en">{{item.en}}</text>
-          <text class="example-cn">{{item.cn}}</text>
+          <text class="example-cn" wx:if="{{item.cn}}">{{item.cn}}</text>
         </view>
       </block>
-    </view>
-    
-    <view class="translation" wx:if="{{word.translation && word.translation.length > 0}}">
-      <view class="section-title">Translation</view>
-      <text class="translation-text">{{word.translation.join('；')}}</text>
     </view>
     
     <view class="actions">

@@ -1,4 +1,4 @@
-import type { UserWord } from '../../types'
+import type { UserWord, Word } from '../../types'
 import { wordApi } from '../../services/word'
 
 interface GroupedWords {
@@ -13,6 +13,9 @@ interface ListData {
   allWords: UserWord[]
   groupedWords: GroupedWords[]
   scrollTo: string
+  showWordPopup: boolean
+  currentWord: Word
+  isInVocabulary: boolean
 }
 
 Page<ListData>({
@@ -22,7 +25,18 @@ Page<ListData>({
     alphaList: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ#'.split(''),
     allWords: [],
     groupedWords: [],
-    scrollTo: ''
+    scrollTo: '',
+    showWordPopup: false,
+    currentWord: {
+      id: 0,
+      word: '',
+      phonetic: '',
+      audio_url: '',
+      definition: [],
+      examples: [],
+      translation: []
+    },
+    isInVocabulary: true
   },
 
   onLoad(options: { word?: string }) {
@@ -85,7 +99,46 @@ Page<ListData>({
     })
   },
 
-  onWordTap(e: WechatMiniprogram.CustomEvent<{ word: string }>) {
-    console.log('点击单词:', e.detail.word)
+  async onWordTap(e: WechatMiniprogram.CustomEvent<{ word: string }>) {
+    const wordText = e.detail?.word
+    
+    if (!wordText || typeof wordText !== 'string') {
+      console.log('无法获取单词，跳过')
+      return
+    }
+
+    console.log('点击单词:', wordText)
+
+    try {
+      const word = await wordApi.getWordDetail(wordText)
+      console.log('获取单词详情成功:', word)
+      
+      // 先关闭再打开，确保状态更新
+      this.setData({ showWordPopup: false }, () => {
+        this.setData({
+          currentWord: word,
+          showWordPopup: true,
+          isInVocabulary: true
+        }, () => {
+          console.log('弹窗状态已更新:', this.data.showWordPopup)
+        })
+      })
+    } catch (e) {
+      console.error('获取单词详情失败', e)
+      wx.showToast({ title: '获取单词失败', icon: 'error' })
+    }
+  },
+
+  closeWordPopup() {
+    console.log('关闭弹窗')
+    this.setData({ showWordPopup: false })
+  },
+
+  onWordAdded() {
+    this.setData({ 
+      showWordPopup: false,
+      isInVocabulary: true 
+    })
+    this.loadWords()
   }
 })

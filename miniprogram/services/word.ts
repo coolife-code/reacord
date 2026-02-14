@@ -6,6 +6,11 @@ export const wordApi = {
     return get(`/words/${word}`)
   },
 
+  // 别名，用于获取单词详情
+  getWordDetail(word: string): Promise<Word> {
+    return get(`/words/${word}`)
+  },
+
   addToVocabulary(wordId: number): Promise<ApiResponse<unknown>> {
     return post('/user-words', { word_id: wordId })
   },

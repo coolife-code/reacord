@@ -43,7 +43,7 @@ export const createBook = async (req: AuthRequest, res: Response) => {
       userId: req.userId!,
       title,
       author,
-      content,
+      content: content || '',
       cover,
     },
   });

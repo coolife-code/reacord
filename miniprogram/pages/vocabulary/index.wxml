@@ -56,3 +56,12 @@
     </view>
   </view>
 </view>
+
+<!-- 单词详情弹窗 - 使用 wx:if 控制显示 -->
+<word-popup 
+  wx:if="{{showWordPopup}}"
+  visible="{{true}}"
+  word="{{currentWord}}"
+  isInVocabulary="{{isInVocabulary}}"
+  bind:close="closeWordPopup"
+  bind:added="onWordAdded" />

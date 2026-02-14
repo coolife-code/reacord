@@ -2,10 +2,12 @@ import crypto from 'crypto';
 import { env } from '../utils/config.js';
 
 interface YoudaoResponse {
-  translation: string[];
+  translation?: string[];
   basic?: {
-    explains: string[];
+    explains?: string[];
   };
+  errorCode?: string;
+  errorMsg?: string;
 }
 
 export class YoudaoService {
@@ -13,6 +15,14 @@ export class YoudaoService {
   private appSecret = env.youdao.appSecret;
 
   async translate(text: string): Promise<string[]> {
+    console.log('[Youdao] Translating:', text.substring(0, 50));
+    console.log('[Youdao] AppKey:', this.appKey ? '已配置' : '未配置');
+    
+    if (!this.appKey || !this.appSecret) {
+      console.error('[Youdao] 错误: 未配置 AppKey 或 AppSecret');
+      return [];
+    }
+
     const salt = Date.now().toString();
     const curtime = Math.floor(Date.now() / 1000).toString();
     const input = text.length > 20
@@ -30,23 +40,41 @@ export class YoudaoService {
       to: 'zh-CHS',
       appKey: this.appKey,
       salt,
-      curtime,
       sign,
       signType: 'v3',
+      curtime,
     });
 
-    const response = await fetch('https://openapi.youdao.com/api', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: params.toString(),
-    });
+    try {
+      console.log('[Youdao] Sending request...');
+      const response = await fetch('https://openapi.youdao.com/api', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: params.toString(),
+      });
 
-    const data = (await response.json()) as YoudaoResponse;
-    
-    if (data.basic?.explains) {
-      return data.basic.explains;
+      const data = (await response.json()) as YoudaoResponse;
+      console.log('[Youdao] Response:', JSON.stringify(data, null, 2));
+      
+      if (data.errorCode && data.errorCode !== '0') {
+        console.error('[Youdao] API Error:', data.errorCode, data.errorMsg);
+        return [];
+      }
+      
+      if (data.basic?.explains && data.basic.explains.length > 0) {
+        return data.basic.explains;
+      }
+      
+      if (data.translation && data.translation.length > 0) {
+        return data.translation;
+      }
+      
+      console.warn('[Youdao] 无翻译结果');
+      return [];
+    } catch (error) {
+      console.error('[Youdao] Request failed:', error);
+      return [];
     }
-    return data.translation || [];
   }
 }
 

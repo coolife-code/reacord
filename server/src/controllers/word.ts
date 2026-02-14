@@ -16,29 +16,78 @@ export const getWord = async (req: AuthRequest, res: Response) => {
 
   let record = await prisma.word.findUnique({ where: { word: lowerWord } });
 
+  // 如果记录不存在，或者缺少中文翻译/例句，则重新获取数据
+  const needsUpdate = !record || !record.definitionCn || !record.exampleCn;
+
   if (!record) {
+    // 新单词：创建记录
     const [dictData, translation] = await Promise.all([
       freeDictService.getWord(lowerWord),
       youdaoService.translate(lowerWord),
     ]);
+
+    // 获取第一个例句并翻译
+    let exampleEn = dictData.examples[0]?.sentence || null;
+    let exampleCn = null;
+    
+    if (exampleEn) {
+      const exampleTranslation = await youdaoService.translate(exampleEn);
+      exampleCn = exampleTranslation[0] || null;
+    }
 
     record = await prisma.word.create({
       data: {
         word: lowerWord,
         phonetic: dictData.phonetic,
         audioUrl: dictData.audioUrl,
-        definitionCn: JSON.stringify(translation),
-        exampleEn: dictData.examples[0]?.sentence,
+        definitionCn: translation.join('；'), // 将翻译数组用分号连接成字符串
+        exampleEn: exampleEn,
+        exampleCn: exampleCn,
+      },
+    });
+  } else if (needsUpdate) {
+    // 已有记录但数据不完整：更新记录
+    console.log(`[Word] Updating incomplete record for: ${lowerWord}`);
+    
+    const [dictData, translation] = await Promise.all([
+      freeDictService.getWord(lowerWord),
+      youdaoService.translate(lowerWord),
+    ]);
+
+    // 获取第一个例句并翻译
+    let exampleEn = dictData.examples[0]?.sentence || record.exampleEn;
+    let exampleCn = record.exampleCn;
+    
+    if (exampleEn && !exampleCn) {
+      const exampleTranslation = await youdaoService.translate(exampleEn);
+      exampleCn = exampleTranslation[0] || null;
+    }
+
+    record = await prisma.word.update({
+      where: { id: record.id },
+      data: {
+        phonetic: dictData.phonetic || record.phonetic,
+        audioUrl: dictData.audioUrl || record.audioUrl,
+        definitionCn: translation.join('；') || record.definitionCn,
+        exampleEn: exampleEn,
+        exampleCn: exampleCn,
       },
     });
   }
 
+  // 返回符合前端 Word 类型的格式
   const result = {
     id: record.id,
     word: record.word,
     phonetic: record.phonetic,
     audio_url: record.audioUrl,
-    definition: JSON.parse(record.definitionCn || '[]'),
+    // definition 作为词性分类（这里用中文翻译作为简单处理）
+    definition: record.definitionCn ? [{
+      partOfSpeech: '',
+      definitions: record.definitionCn.split('；')
+    }] : [],
+    // translation 作为中文翻译数组
+    translation: record.definitionCn ? record.definitionCn.split('；') : [],
     examples: record.exampleEn ? [{ en: record.exampleEn, cn: record.exampleCn }] : [],
   };
 
@@ -80,7 +129,7 @@ export const getUserWords = async (req: AuthRequest, res: Response) => {
   ]);
 
   res.json({
-    list: list.map((uw: { id: number; userId: number; wordId: number; word: { id: number; word: string; phonetic: string | null; audioUrl: string | null; definitionCn: string | null }; recognizeCount: number; status: number; addedAt: Date; lastReview: Date | null }) => ({
+    list: list.map((uw: { id: number; userId: number; wordId: number; word: { id: number; word: string; phonetic: string | null; audioUrl: string | null; definitionCn: string | null; exampleEn: string | null; exampleCn: string | null }; recognizeCount: number; status: number; addedAt: Date; lastReview: Date | null }) => ({
       id: uw.id,
       user_id: uw.userId,
       word_id: uw.wordId,

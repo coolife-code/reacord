@@ -1,6 +1,7 @@
 {
   "navigationBarTitleText": "单词列表",
   "usingComponents": {
-    "word-card": "/components/WordCard/WordCard"
+    "word-card": "/components/WordCard/WordCard",
+    "word-popup": "/components/WordPopup/WordPopup"
   }
 }

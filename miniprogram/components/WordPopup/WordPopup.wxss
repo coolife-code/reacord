@@ -69,55 +69,30 @@
 }
 
 .definitions {
-  margin-bottom: 16px;
-}
-
-.definition-item {
-  margin-bottom: 12px;
-}
-
-.part-of-speech {
-  font-size: 11px;
-  color: #666666;
-  font-style: italic;
-  margin-right: 8px;
-}
-
-.definitions-list {
-  margin-top: 4px;
-  padding-left: 8px;
+  margin-bottom: 8px;
 }
 
 .definition-text {
   display: block;
-  font-size: 14px;
+  font-size: 15px;
   color: #000000;
   line-height: 1.6;
   margin-bottom: 4px;
 }
 
 .examples {
-  margin-bottom: 16px;
-}
-
-.section-title {
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: 13px;
-  font-weight: normal;
-  color: #000000;
   margin-bottom: 8px;
-  text-transform: uppercase;
-  letter-spacing: 1px;
 }
 
 .example-item {
-  margin-bottom: 8px;
+  margin-bottom: 12px;
   padding: 8px 0;
   border-bottom: 0.5px solid #F0F0F0;
 }
 
 .example-item:last-child {
   border-bottom: none;
+  margin-bottom: 0;
 }
 
 .example-en {
@@ -125,7 +100,7 @@
   font-family: Georgia, 'Times New Roman', serif;
   font-size: 14px;
   color: #000000;
-  margin-bottom: 4px;
+  margin-bottom: 6px;
   line-height: 1.5;
 }
 
@@ -134,16 +109,6 @@
   font-size: 13px;
   color: #666666;
   line-height: 1.5;
-}
-
-.translation {
-  margin-bottom: 16px;
-}
-
-.translation-text {
-  font-size: 14px;
-  color: #000000;
-  line-height: 1.6;
 }
 
 .actions {
