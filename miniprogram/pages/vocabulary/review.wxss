@@ -1,0 +1,115 @@
+.progress-bar {
+  height: 4px;
+  background-color: #E8E4E0;
+  border-radius: 2px;
+  margin-bottom: 8px;
+}
+
+.progress-fill {
+  height: 100%;
+  background-color: #1E3A5F;
+  border-radius: 2px;
+  transition: width 0.3s ease;
+}
+
+.progress-text {
+  text-align: center;
+  font-size: 12px;
+  color: #666666;
+  margin-bottom: 20px;
+}
+
+.review-card {
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.word-display {
+  text-align: center;
+}
+
+.word-text {
+  display: block;
+  font-family: 'Georgia', 'Times New Roman', serif;
+  font-size: 32px;
+  font-weight: bold;
+  color: #1E3A5F;
+  margin-bottom: 8px;
+}
+
+.phonetic-text {
+  font-size: 16px;
+  color: #666666;
+  font-style: italic;
+}
+
+.detail-section {
+  width: 100%;
+  margin-top: 20px;
+}
+
+.definition-text {
+  font-size: 14px;
+  color: #333333;
+  line-height: 1.6;
+  margin-bottom: 12px;
+}
+
+.examples {
+  margin-top: 12px;
+}
+
+.example-item {
+  padding: 8px;
+  background-color: #FAF8F5;
+  border-radius: 4px;
+  margin-bottom: 8px;
+}
+
+.example-en {
+  display: block;
+  font-size: 14px;
+  color: #333333;
+  margin-bottom: 4px;
+}
+
+.example-cn {
+  display: block;
+  font-size: 12px;
+  color: #666666;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 16px;
+  padding: 0 16px;
+}
+
+.action-btn {
+  flex: 1;
+  margin: 0;
+  padding: 14px 0;
+  font-size: 16px;
+  border: none;
+}
+
+.action-btn::after {
+  border: none;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-top: 100px;
+}
+
+.empty-text {
+  font-size: 20px;
+  color: #1E3A5F;
+}

@@ -1,0 +1,51 @@
+{
+  "pages": [
+    "pages/library/index",
+    "pages/library/article",
+    "pages/bookshelf/index",
+    "pages/bookshelf/read",
+    "pages/recommend/index",
+    "pages/vocabulary/index",
+    "pages/vocabulary/list",
+    "pages/vocabulary/review",
+    "pages/vocabulary/game",
+    "pages/settings/index"
+  ],
+  "window": {
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "Reacord",
+    "navigationBarBackgroundColor": "#1E3A5F",
+    "backgroundColor": "#FAF8F5"
+  },
+  "tabBar": {
+    "color": "#666666",
+    "selectedColor": "#1E3A5F",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/library/index",
+        "text": "文库"
+      },
+      {
+        "pagePath": "pages/bookshelf/index",
+        "text": "书架"
+      },
+      {
+        "pagePath": "pages/recommend/index",
+        "text": "推荐"
+      },
+      {
+        "pagePath": "pages/vocabulary/index",
+        "text": "单词本"
+      },
+      {
+        "pagePath": "pages/settings/index",
+        "text": "设置"
+      }
+    ]
+  },
+  "style": "v2",
+  "componentFramework": "glass-easel",
+  "lazyCodeLoading": "requiredComponents"
+}

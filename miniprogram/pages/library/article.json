@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "文章阅读",
+  "usingComponents": {
+    "article-content": "/components/ArticleContent/ArticleContent",
+    "word-popup": "/components/WordPopup/WordPopup",
+    "sentence-translate": "/components/SentenceTranslate/SentenceTranslate"
+  }
+}

@@ -1,0 +1,120 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  openid    String   @unique @db.VarChar(64)
+  nickname  String?  @db.VarChar(64)
+  avatar    String?  @db.VarChar(255)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  userWords    UserWord[]
+  articles     Article[]
+  books        Book[]
+  gameRecords  GameRecord[]
+
+  @@map("users")
+}
+
+model Word {
+  id            Int      @id @default(autoincrement())
+  word          String   @unique @db.VarChar(64)
+  phonetic      String?  @db.VarChar(64)
+  audioUrl      String?  @map("audio_url") @db.VarChar(255)
+  definitionCn  String?  @map("definition_cn") @db.Text
+  exampleEn     String?  @map("example_en") @db.Text
+  exampleCn     String?  @map("example_cn") @db.Text
+  createdAt     DateTime @default(now()) @map("created_at")
+
+  userWords UserWord[]
+
+  @@map("words")
+}
+
+model UserWord {
+  id             Int       @id @default(autoincrement())
+  userId         Int       @map("user_id")
+  wordId         Int       @map("word_id")
+  recognizeCount Int       @default(0) @map("recognize_count")
+  status         Int       @default(0)
+  addedAt        DateTime  @default(now()) @map("added_at")
+  lastReview     DateTime? @map("last_review")
+
+  user User @relation(fields: [userId], references: [id])
+  word Word @relation(fields: [wordId], references: [id])
+
+  @@unique([userId, wordId])
+  @@map("user_words")
+}
+
+model Article {
+  id        Int      @id @default(autoincrement())
+  userId    Int      @map("user_id")
+  title     String   @db.VarChar(255)
+  source    String?  @db.VarChar(128)
+  content   String   @db.LongText
+  url       String?  @db.VarChar(512)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@index([userId])
+  @@map("articles")
+}
+
+model Book {
+  id        Int      @id @default(autoincrement())
+  userId    Int      @map("user_id")
+  title     String   @db.VarChar(255)
+  author    String?  @db.VarChar(128)
+  cover     String?  @db.VarChar(255)
+  content   String   @db.LongText
+  progress  Int      @default(0)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@map("books")
+}
+
+model DailyRecommend {
+  id        Int      @id @default(autoincrement())
+  date      DateTime @db.Date
+  title     String   @db.VarChar(255)
+  summary   String?  @db.Text
+  source    String?  @db.VarChar(128)
+  url       String?  @db.VarChar(512)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@index([date])
+  @@map("daily_recommend")
+}
+
+model GameRecord {
+  id        Int      @id @default(autoincrement())
+  userId    Int      @map("user_id")
+  type      String   @db.VarChar(32)
+  score     Int
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@map("game_records")
+}
+
+model CETWord {
+  id        Int      @id @default(autoincrement())
+  word      String   @db.VarChar(64)
+  level     String   @db.VarChar(8)
+  phonetic  String?  @db.VarChar(64)
+  meaning   String   @db.Text
+
+  @@index([level])
+  @@map("cet_words")
+}

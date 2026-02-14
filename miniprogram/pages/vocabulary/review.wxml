@@ -1,0 +1,39 @@
+<view class="container">
+  <view class="progress-bar">
+    <view class="progress-fill" style="width: {{progress}}%"></view>
+  </view>
+  
+  <view class="progress-text">{{currentIndex + 1}} / {{total}}</view>
+  
+  <view class="review-card card" wx:if="{{currentWord}}">
+    <view class="word-display">
+      <text class="word-text">{{currentWord.word}}</text>
+      <text class="phonetic-text">{{currentWord.phonetic}}</text>
+    </view>
+    
+    <view class="detail-section" wx:if="{{showDetail}}">
+      <view class="divider"></view>
+      <view class="definition-text">{{currentWord.definition}}</view>
+      <view class="examples" wx:if="{{currentWord.examples && currentWord.examples.length > 0}}">
+        <view class="example-item" wx:for="{{currentWord.examples}}" wx:key="en">
+          <text class="example-en">{{item.en}}</text>
+          <text class="example-cn">{{item.cn}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+  
+  <view class="action-buttons" wx:if="{{!showDetail}}">
+    <button class="btn-secondary action-btn" bindtap="onDontKnow">不认识</button>
+    <button class="btn-primary action-btn" bindtap="onKnow">认识</button>
+  </view>
+  
+  <view class="action-buttons" wx:else>
+    <button class="btn-primary action-btn" bindtap="nextWord">下一个</button>
+  </view>
+  
+  <view class="empty-state" wx:if="{{finished}}">
+    <text class="empty-text">🎉 今日复习完成！</text>
+    <button class="btn-primary mt-16" bindtap="goBack">返回</button>
+  </view>
+</view>

@@ -1,0 +1,43 @@
+<view class="container">
+  <view class="game-header">
+    <view class="score-section">
+      <text class="score-label">得分</text>
+      <text class="score-value">{{score}}</text>
+    </view>
+    <view class="type-selector">
+      <text class="type-item {{gameType === 'vocabulary' ? 'active' : ''}}" 
+            bindtap="selectType" data-type="vocabulary">单词本</text>
+      <text class="type-item {{gameType === 'cet4' ? 'active' : ''}}" 
+            bindtap="selectType" data-type="cet4">四级</text>
+      <text class="type-item {{gameType === 'cet6' ? 'active' : ''}}" 
+            bindtap="selectType" data-type="cet6">六级</text>
+    </view>
+  </view>
+  
+  <view class="game-grid">
+    <view class="game-card {{item.matched ? 'matched' : ''}} {{item.flipped ? 'flipped' : ''}}"
+          wx:for="{{cards}}"
+          wx:key="id"
+          bindtap="flipCard"
+          data-index="{{index}}">
+      <view class="card-inner">
+        <view class="card-front">?</view>
+        <view class="card-back">{{item.content}}</view>
+      </view>
+    </view>
+  </view>
+  
+  <view class="game-info" wx:if="{{gameStarted && !gameOver}}">
+    <text>配对: {{matchedPairs}} / {{totalPairs}}</text>
+  </view>
+  
+  <view class="game-over" wx:if="{{gameOver}}">
+    <text class="game-over-title">🎉 游戏结束！</text>
+    <text class="game-over-score">最终得分: {{score}}</text>
+    <button class="btn-primary mt-16" bindtap="restartGame">再玩一次</button>
+  </view>
+  
+  <view class="start-section" wx:if="{{!gameStarted}}">
+    <button class="btn-primary start-btn" bindtap="startGame">开始游戏</button>
+  </view>
+</view>

@@ -1,0 +1,53 @@
+.translate-popup {
+  max-width: 350px;
+}
+
+.popup-header {
+  margin-bottom: 12px;
+}
+
+.popup-title {
+  font-size: 16px;
+  font-weight: 500;
+  color: #1E3A5F;
+}
+
+.original-text {
+  padding: 12px;
+  background-color: #FAF8F5;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #333333;
+  line-height: 1.6;
+}
+
+.translated-text {
+  padding: 12px;
+  background-color: #E8F0F8;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #1E3A5F;
+  line-height: 1.6;
+}
+
+.loading {
+  padding: 20px;
+  text-align: center;
+  color: #666666;
+}
+
+.actions {
+  margin-top: 16px;
+}
+
+.action-btn {
+  width: 100%;
+  margin: 0;
+  padding: 10px 0;
+  font-size: 14px;
+  border: none;
+}
+
+.action-btn::after {
+  border: none;
+}

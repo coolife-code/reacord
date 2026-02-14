@@ -1,0 +1,45 @@
+<view class="popup-mask" bindtap="onClose" wx:if="{{visible}}">
+  <view class="popup-content word-popup" catchtap="stopPropagation">
+    <view class="word-header">
+      <text class="word-text">{{word.word}}</text>
+      <text class="phonetic-text">{{word.phonetic}}</text>
+      <view class="audio-btn" bindtap="playAudio" wx:if="{{word.audio_url}}">
+        <text class="iconfont">🔊</text>
+      </view>
+    </view>
+    
+    <view class="divider"></view>
+    
+    <view class="definitions" wx:if="{{word.definition && word.definition.length > 0}}">
+      <block wx:for="{{word.definition}}" wx:key="partOfSpeech">
+        <view class="definition-item">
+          <text class="part-of-speech">{{item.partOfSpeech}}</text>
+          <view class="definitions-list">
+            <text wx:for="{{item.definitions}}" wx:key="index" class="definition-text">• {{item}}</text>
+          </view>
+        </view>
+      </block>
+    </view>
+    
+    <view class="examples" wx:if="{{word.examples && word.examples.length > 0}}">
+      <view class="section-title">例句</view>
+      <block wx:for="{{word.examples}}" wx:key="en">
+        <view class="example-item">
+          <text class="example-en">{{item.en}}</text>
+          <text class="example-cn">{{item.cn}}</text>
+        </view>
+      </block>
+    </view>
+    
+    <view class="translation" wx:if="{{word.translation && word.translation.length > 0}}">
+      <view class="section-title">翻译</view>
+      <text class="translation-text">{{word.translation.join('；')}}</text>
+    </view>
+    
+    <view class="actions">
+      <button class="action-btn btn-secondary" bindtap="onClose">关闭</button>
+      <button class="action-btn btn-primary" bindtap="addToVocabulary" wx:if="{{!isInVocabulary}}">加入单词本</button>
+      <button class="action-btn btn-secondary" wx:else>已在单词本</button>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,32 @@
+<view class="container">
+  <view class="header">
+    <view class="page-title">我的书架</view>
+    <button class="btn-primary import-btn" bindtap="importBook">导入书籍</button>
+  </view>
+  
+  <view class="book-grid" wx:if="{{books.length > 0}}">
+    <view class="book-item" 
+          wx:for="{{books}}" 
+          wx:key="id"
+          bindtap="goToRead"
+          data-id="{{item.id}}">
+      <view class="book-cover" style="background-color: {{item.cover ? '' : '#E8F0F8'}}">
+        <image wx:if="{{item.cover}}" src="{{item.cover}}" mode="aspectFill" class="cover-image" />
+        <text wx:else class="book-title-text">{{item.title}}</text>
+      </view>
+      <view class="book-info">
+        <text class="book-name">{{item.title}}</text>
+        <text class="book-author">{{item.author}}</text>
+        <view class="progress-bar">
+          <view class="progress-fill" style="width: {{item.progress}}%"></view>
+        </view>
+        <text class="progress-text">{{item.progress}}%</text>
+      </view>
+    </view>
+  </view>
+  
+  <view class="empty-state" wx:else>
+    <text class="empty-text">书架空空如也</text>
+    <text class="empty-hint">点击上方按钮导入电子书</text>
+  </view>
+</view>

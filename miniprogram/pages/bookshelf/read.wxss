@@ -1,0 +1,17 @@
+.book-header {
+  margin-bottom: 16px;
+}
+
+.book-title {
+  font-family: 'Georgia', 'Times New Roman', serif;
+  font-size: 20px;
+  font-weight: bold;
+  color: #1E3A5F;
+  line-height: 1.4;
+  margin-bottom: 4px;
+}
+
+.book-author {
+  font-size: 14px;
+  color: #666666;
+}

@@ -1,0 +1,25 @@
+<view class="popup-mask" bindtap="onClose" wx:if="{{visible}}">
+  <view class="popup-content translate-popup" catchtap="stopPropagation">
+    <view class="popup-header">
+      <text class="popup-title">句子翻译</text>
+    </view>
+    
+    <view class="original-text">
+      <text>{{originalText}}</text>
+    </view>
+    
+    <view class="divider"></view>
+    
+    <view class="translated-text" wx:if="{{translatedText}}">
+      <text>{{translatedText}}</text>
+    </view>
+    
+    <view class="loading" wx:if="{{loading}}">
+      <text>翻译中...</text>
+    </view>
+    
+    <view class="actions">
+      <button class="action-btn btn-primary" bindtap="onClose">关闭</button>
+    </view>
+  </view>
+</view>

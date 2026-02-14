@@ -1,0 +1,33 @@
+<view class="container">
+  <view class="search-bar">
+    <input class="search-input" 
+           placeholder="搜索单词" 
+           value="{{keyword}}"
+           bindconfirm="onSearch" />
+  </view>
+  
+  <view class="alpha-index">
+    <text class="alpha-item {{currentAlpha === item ? 'active' : ''}}"
+          wx:for="{{alphaList}}"
+          wx:key="*this"
+          bindtap="selectAlpha"
+          data-alpha="{{item}}">{{item}}</text>
+  </view>
+  
+  <scroll-view class="word-scroll" scroll-y scroll-into-view="{{scrollTo}}" scroll-with-animation>
+    <view wx:for="{{groupedWords}}" wx:key="alpha" id="alpha-{{item.alpha}}">
+      <view class="alpha-header">{{item.alpha}}</view>
+      <view class="word-group">
+        <word-card 
+          wx:for="{{item.words}}" 
+          wx:key="id"
+          word="{{item.word}}"
+          phonetic="{{item.phonetic}}"
+          definition="{{item.definition_cn}}"
+          status="{{item.status}}"
+          recognizeCount="{{item.recognize_count}}"
+          bind:tap="onWordTap" />
+      </view>
+    </view>
+  </scroll-view>
+</view>

@@ -1,0 +1,176 @@
+import { cleanWord, getRandomColor } from '../../utils/util'
+import { ColorConfig } from '../../utils/config'
+
+interface Segment {
+  id: string
+  type: 'text' | 'word'
+  content: string
+  highlight: boolean
+  color: string
+}
+
+interface Paragraph {
+  type: 'text' | 'image'
+  segments?: Segment[]
+  imageSrc?: string
+}
+
+interface ArticleContentData {
+  paragraphs: Paragraph[]
+}
+
+Component<ArticleContentData>({
+  properties: {
+    content: {
+      type: String,
+      value: ''
+    },
+    highlightWords: {
+      type: Array as () => string[],
+      value: []
+    }
+  },
+
+  data: {
+    paragraphs: []
+  },
+
+  observers: {
+    'content, highlightWords': function(content: string, highlightWords: string[]) {
+      this.parseContent(content, highlightWords)
+    }
+  },
+
+  methods: {
+    parseContent(content: string, highlightWords: string[]) {
+      const wordColorMap = new Map<string, string>()
+      const highlightSet = new Set(highlightWords.map(w => w.toLowerCase()))
+      
+      highlightWords.forEach(word => {
+        const cleanW = word.toLowerCase()
+        if (!wordColorMap.has(cleanW)) {
+          wordColorMap.set(cleanW, getRandomColor(cleanW, ColorConfig.highlightColors))
+        }
+      })
+
+      const paragraphs: Paragraph[] = []
+      
+      const imgRegex = /<img[^>]*src=["']([^"']+)["'][^>]*>/gi
+      let lastIndex = 0
+      let match
+      let idCounter = 0
+      
+      while ((match = imgRegex.exec(content)) !== null) {
+        if (match.index > lastIndex) {
+          const textBefore = content.substring(lastIndex, match.index)
+          const textParagraphs = this.parseTextContent(textBefore, highlightSet, wordColorMap, idCounter)
+          paragraphs.push(...textParagraphs.paragraphs)
+          idCounter = textParagraphs.idCounter
+        }
+        
+        paragraphs.push({
+          type: 'image',
+          imageSrc: match[1]
+        })
+        
+        lastIndex = match.index + match[0].length
+      }
+      
+      if (lastIndex < content.length) {
+        const remainingText = content.substring(lastIndex)
+        const textParagraphs = this.parseTextContent(remainingText, highlightSet, wordColorMap, idCounter)
+        paragraphs.push(...textParagraphs.paragraphs)
+      }
+
+      this.setData({ paragraphs })
+    },
+
+    parseTextContent(text: string, highlightSet: Set<string>, wordColorMap: Map<string, string>, startId: number): { paragraphs: Paragraph[]; idCounter: number } {
+      const paragraphs: Paragraph[] = []
+      let idCounter = startId
+      
+      const cleanText = text
+        .replace(/<[^>]+>/g, ' ')
+        .replace(/&nbsp;/g, ' ')
+        .replace(/&amp;/g, '&')
+        .replace(/&lt;/g, '<')
+        .replace(/&gt;/g, '>')
+        .replace(/&quot;/g, '"')
+        .replace(/\s+/g, ' ')
+        .trim()
+      
+      if (!cleanText) return { paragraphs, idCounter }
+
+      const textParagraphs = cleanText.split(/\n\n+/).map(para => {
+        const segments: Segment[] = []
+        let currentText = ''
+        
+        const words = para.match(/[a-zA-Z]+|[^a-zA-Z]+/g) || []
+        
+        words.forEach(part => {
+          if (/^[a-zA-Z]+$/.test(part)) {
+            if (currentText) {
+              segments.push({
+                id: `text-${idCounter++}`,
+                type: 'text',
+                content: currentText,
+                highlight: false,
+                color: ''
+              })
+              currentText = ''
+            }
+            
+            const cleanW = cleanWord(part)
+            const isHighlight = highlightSet.has(cleanW)
+            
+            segments.push({
+              id: `word-${idCounter++}`,
+              type: 'word',
+              content: part,
+              highlight: isHighlight,
+              color: isHighlight ? (wordColorMap.get(cleanW) || '') : ''
+            })
+          } else {
+            currentText += part
+          }
+        })
+        
+        if (currentText) {
+          segments.push({
+            id: `text-${idCounter++}`,
+            type: 'text',
+            content: currentText,
+            highlight: false,
+            color: ''
+          })
+        }
+        
+        return { type: 'text' as const, segments }
+      })
+
+      return { paragraphs: textParagraphs, idCounter }
+    },
+
+    onWordTap(e: WechatMiniprogram.TouchEvent) {
+      const word = e.currentTarget.dataset.word
+      this.triggerEvent('wordtap', { word })
+    },
+
+    onParagraphLongPress(e: WechatMiniprogram.TouchEvent) {
+      const index = e.currentTarget.dataset.index
+      const paragraph = this.data.paragraphs[index]
+      if (paragraph.type === 'text' && paragraph.segments) {
+        const text = paragraph.segments.map(s => s.content).join('')
+        this.triggerEvent('longpress', { text })
+      }
+    },
+
+    onImageTap(e: WechatMiniprogram.TouchEvent) {
+      const src = e.currentTarget.dataset.src
+      wx.previewImage({
+        current: src,
+        urls: [src]
+      })
+    }
+  }
+})

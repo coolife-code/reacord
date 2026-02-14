@@ -1,0 +1,28 @@
+<view class="container">
+  <view class="article-header">
+    <view class="article-title">{{article.title}}</view>
+    <view class="article-meta">
+      <text class="source">{{article.source}}</text>
+    </view>
+  </view>
+  
+  <view class="divider"></view>
+  
+  <article-content 
+    content="{{article.content}}"
+    highlightWords="{{highlightWords}}"
+    bind:wordtap="onWordTap"
+    bind:longpress="onLongPress" />
+</view>
+
+<word-popup 
+  visible="{{showWordPopup}}"
+  word="{{currentWord}}"
+  isInVocabulary="{{isInVocabulary}}"
+  bind:close="closeWordPopup"
+  bind:added="onWordAdded" />
+
+<sentence-translate
+  visible="{{showTranslatePopup}}"
+  originalText="{{currentSentence}}"
+  bind:close="closeTranslatePopup" />

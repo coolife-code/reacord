@@ -1,0 +1,15 @@
+<view class="word-card" bindtap="onTap">
+  <view class="word-main">
+    <text class="word-text">{{word}}</text>
+    <text class="phonetic-text" wx:if="{{phonetic}}">{{phonetic}}</text>
+  </view>
+  <view class="word-definition" wx:if="{{definition}}">
+    <text>{{definition}}</text>
+  </view>
+  <view class="word-status" wx:if="{{status !== undefined}}">
+    <text class="status-text {{status === 1 ? 'mastered' : 'learning'}}">
+      {{status === 1 ? '已掌握' : '学习中'}}
+    </text>
+    <text class="count-text" wx:if="{{recognizeCount !== undefined}}">认识{{recognizeCount}}次</text>
+  </view>
+</view>

@@ -1,0 +1,84 @@
+.user-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background-color: #E8F0F8;
+}
+
+.user-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.nickname {
+  font-size: 16px;
+  font-weight: 500;
+  color: #333333;
+}
+
+.user-id {
+  font-size: 12px;
+  color: #666666;
+  margin-top: 4px;
+}
+
+.login-btn {
+  padding: 8px 16px;
+  font-size: 14px;
+}
+
+.settings-section {
+  margin-bottom: 20px;
+}
+
+.section-title {
+  font-size: 14px;
+  color: #666666;
+  margin-bottom: 8px;
+  padding-left: 4px;
+}
+
+.setting-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 16px;
+  margin-bottom: 8px;
+}
+
+.setting-label {
+  font-size: 14px;
+  color: #333333;
+}
+
+.setting-value {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #666666;
+}
+
+.arrow {
+  color: #999999;
+}
+
+.version {
+  text-align: center;
+  padding: 20px;
+  font-size: 12px;
+  color: #999999;
+}

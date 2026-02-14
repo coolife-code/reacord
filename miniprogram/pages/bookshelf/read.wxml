@@ -1,0 +1,26 @@
+<view class="container">
+  <view class="book-header">
+    <view class="book-title">{{book.title}}</view>
+    <view class="book-author">{{book.author}}</view>
+  </view>
+  
+  <view class="divider"></view>
+  
+  <article-content 
+    content="{{book.content}}"
+    highlightWords="{{highlightWords}}"
+    bind:wordtap="onWordTap"
+    bind:longpress="onLongPress" />
+</view>
+
+<word-popup 
+  visible="{{showWordPopup}}"
+  word="{{currentWord}}"
+  isInVocabulary="{{isInVocabulary}}"
+  bind:close="closeWordPopup"
+  bind:added="onWordAdded" />
+
+<sentence-translate
+  visible="{{showTranslatePopup}}"
+  originalText="{{currentSentence}}"
+  bind:close="closeTranslatePopup" />

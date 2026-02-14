@@ -1,0 +1,155 @@
+page {
+  background-color: #FAF8F5;
+  font-family: -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-size: 14px;
+  color: #333333;
+  line-height: 1.6;
+}
+
+.container {
+  min-height: 100vh;
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+.page-title {
+  font-family: 'Georgia', 'Times New Roman', serif;
+  font-size: 20px;
+  font-weight: bold;
+  color: #1E3A5F;
+  margin-bottom: 16px;
+}
+
+.card {
+  background-color: #ffffff;
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 12px;
+  box-shadow: 0 2px 8px rgba(30, 58, 95, 0.08);
+}
+
+.card-title {
+  font-size: 16px;
+  font-weight: 500;
+  color: #1E3A5F;
+  margin-bottom: 8px;
+}
+
+.text-primary {
+  color: #333333;
+}
+
+.text-secondary {
+  color: #666666;
+}
+
+.text-accent {
+  color: #C9A227;
+}
+
+.bg-primary {
+  background-color: #1E3A5F;
+}
+
+.bg-accent {
+  background-color: #C9A227;
+}
+
+.btn-primary {
+  background-color: #1E3A5F;
+  color: #ffffff;
+  border-radius: 20px;
+  padding: 10px 24px;
+  font-size: 14px;
+  text-align: center;
+}
+
+.btn-secondary {
+  background-color: #E8F0F8;
+  color: #1E3A5F;
+  border-radius: 20px;
+  padding: 10px 24px;
+  font-size: 14px;
+  text-align: center;
+}
+
+.btn-rect {
+  border-radius: 4px;
+}
+
+.highlight-word {
+  color: #C9A227;
+  background: rgba(201, 162, 39, 0.1);
+  border-radius: 2px;
+  padding: 0 2px;
+}
+
+.divider {
+  height: 1px;
+  background-color: #E8E4E0;
+  margin: 12px 0;
+}
+
+.flex-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.flex-column {
+  display: flex;
+  flex-direction: column;
+}
+
+.flex-between {
+  justify-content: space-between;
+}
+
+.flex-center {
+  justify-content: center;
+  align-items: center;
+}
+
+.flex-1 {
+  flex: 1;
+}
+
+.mt-8 { margin-top: 8px; }
+.mt-12 { margin-top: 12px; }
+.mt-16 { margin-top: 16px; }
+.mb-8 { margin-bottom: 8px; }
+.mb-12 { margin-bottom: 12px; }
+.mb-16 { margin-bottom: 16px; }
+.ml-8 { margin-left: 8px; }
+.mr-8 { margin-right: 8px; }
+.p-8 { padding: 8px; }
+.p-12 { padding: 12px; }
+.p-16 { padding: 16px; }
+
+.popup-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 100;
+}
+
+.popup-content {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 20px;
+  width: 85%;
+  max-width: 320px;
+  box-shadow: 0 4px 16px rgba(30, 58, 95, 0.12);
+  z-index: 101;
+}
+
+.safe-area-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}

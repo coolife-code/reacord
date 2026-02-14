@@ -1,0 +1,29 @@
+import { config } from 'dotenv';
+config();
+
+export const env = {
+  port: parseInt(process.env.PORT || '3000'),
+  jwtSecret: process.env.JWT_SECRET || 'your-jwt-secret',
+  
+  wx: {
+    appid: process.env.WX_APPID || '',
+    secret: process.env.WX_SECRET || '',
+  },
+  
+  database: {
+    url: process.env.DATABASE_URL || '',
+  },
+  
+  redis: {
+    url: process.env.REDIS_URL || 'redis://localhost:6379',
+  },
+  
+  youdao: {
+    appKey: process.env.YOUDAO_APP_KEY || '',
+    appSecret: process.env.YOUDAO_APP_SECRET || '',
+  },
+  
+  bailian: {
+    apiKey: process.env.BAILIAN_API_KEY || '',
+  },
+};

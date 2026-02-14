@@ -1,0 +1,109 @@
+.date-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+  overflow-x: auto;
+  white-space: nowrap;
+  padding-bottom: 8px;
+}
+
+.date-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 16px;
+  border-radius: 8px;
+  background-color: #ffffff;
+  min-width: 50px;
+}
+
+.date-tab.active {
+  background-color: #1E3A5F;
+}
+
+.date-tab.active .tab-day,
+.date-tab.active .tab-weekday {
+  color: #ffffff;
+}
+
+.tab-day {
+  font-size: 18px;
+  font-weight: 500;
+  color: #333333;
+}
+
+.tab-weekday {
+  font-size: 12px;
+  color: #666666;
+}
+
+.recommend-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.recommend-card {
+  padding: 16px;
+}
+
+.recommend-title {
+  font-size: 16px;
+  font-weight: 500;
+  color: #1E3A5F;
+  margin-bottom: 8px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.recommend-summary {
+  font-size: 14px;
+  color: #666666;
+  line-height: 1.6;
+  margin-bottom: 8px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.recommend-meta {
+  margin-bottom: 12px;
+}
+
+.recommend-source {
+  font-size: 12px;
+  color: #999999;
+}
+
+.recommend-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.recommend-actions button {
+  flex: 1;
+  margin: 0;
+  padding: 8px 0;
+  font-size: 14px;
+  border: none;
+}
+
+.recommend-actions button::after {
+  border: none;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-top: 100px;
+}
+
+.empty-text {
+  font-size: 16px;
+  color: #666666;
+}

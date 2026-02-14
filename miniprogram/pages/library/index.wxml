@@ -1,0 +1,42 @@
+<view class="container">
+  <view class="search-bar">
+    <input class="search-input" 
+           placeholder="搜索文章" 
+           value="{{keyword}}"
+           bindconfirm="onSearch" />
+    <button class="btn-primary import-btn" bindtap="showImportModal">导入文章</button>
+  </view>
+  
+  <view class="article-list" wx:if="{{articles.length > 0}}">
+    <view class="article-card card" 
+          wx:for="{{articles}}" 
+          wx:key="id"
+          bindtap="goToArticle"
+          data-id="{{item.id}}">
+      <view class="article-title">{{item.title}}</view>
+      <view class="article-meta">
+        <text class="source">{{item.source}}</text>
+        <text class="date">{{item.created_at}}</text>
+      </view>
+    </view>
+  </view>
+  
+  <view class="empty-state" wx:else>
+    <text class="empty-text">暂无文章</text>
+    <text class="empty-hint">点击上方按钮导入文章</text>
+  </view>
+</view>
+
+<view class="popup-mask" wx:if="{{showImport}}" bindtap="hideImportModal">
+  <view class="popup-content import-popup" catchtap="stopPropagation">
+    <view class="popup-title">导入文章</view>
+    <input class="import-input" 
+           placeholder="请输入文章链接" 
+           value="{{importUrl}}"
+           bindinput="onImportInput" />
+    <view class="import-actions">
+      <button class="btn-secondary" bindtap="hideImportModal">取消</button>
+      <button class="btn-primary" bindtap="importArticle" loading="{{importing}}">导入</button>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,138 @@
+.game-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.score-section {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.score-label {
+  font-size: 14px;
+  color: #666666;
+}
+
+.score-value {
+  font-size: 24px;
+  font-weight: bold;
+  color: #1E3A5F;
+}
+
+.type-selector {
+  display: flex;
+  gap: 8px;
+}
+
+.type-item {
+  font-size: 12px;
+  padding: 4px 12px;
+  border-radius: 12px;
+  background-color: #ffffff;
+  color: #666666;
+}
+
+.type-item.active {
+  background-color: #1E3A5F;
+  color: #ffffff;
+}
+
+.game-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.game-card {
+  aspect-ratio: 1;
+  perspective: 1000px;
+}
+
+.card-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.4s ease;
+}
+
+.game-card.flipped .card-inner {
+  transform: rotateY(180deg);
+}
+
+.card-front,
+.card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  padding: 4px;
+  text-align: center;
+  word-break: break-word;
+}
+
+.card-front {
+  background-color: #1E3A5F;
+  color: #ffffff;
+  font-size: 20px;
+}
+
+.card-back {
+  background-color: #ffffff;
+  color: #333333;
+  transform: rotateY(180deg);
+  box-shadow: 0 2px 8px rgba(30, 58, 95, 0.1);
+}
+
+.game-card.matched .card-back {
+  background-color: #E8F0F8;
+  color: #1E3A5F;
+}
+
+.game-card.matched {
+  pointer-events: none;
+}
+
+.game-info {
+  text-align: center;
+  font-size: 14px;
+  color: #666666;
+}
+
+.game-over {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-top: 60px;
+}
+
+.game-over-title {
+  font-size: 24px;
+  color: #1E3A5F;
+  margin-bottom: 12px;
+}
+
+.game-over-score {
+  font-size: 18px;
+  color: #666666;
+}
+
+.start-section {
+  display: flex;
+  justify-content: center;
+  padding-top: 60px;
+}
+
+.start-btn {
+  width: 200px;
+}
