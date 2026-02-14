@@ -1,49 +1,71 @@
 <view class="container">
-  <view class="user-section card">
-    <view class="user-info">
+  <!-- 页面标题 -->
+  <view class="page-header">
+    <view class="page-title">Settings</view>
+  </view>
+
+  <!-- 用户信息 -->
+  <view class="user-section">
+    <view class="user-info" wx:if="{{userInfo.id}}">
       <image class="avatar" src="{{userInfo.avatar || '/assets/default-avatar.png'}}" mode="aspectFill" />
       <view class="user-text">
-        <text class="nickname">{{userInfo.nickname || '未登录'}}</text>
-        <text class="user-id" wx:if="{{userInfo.id}}">ID: {{userInfo.id}}</text>
+        <text class="nickname">{{userInfo.nickname || 'User'}}</text>
+        <text class="user-id">ID: {{userInfo.id}}</text>
       </view>
     </view>
-    <button class="btn-secondary login-btn" wx:if="{{!userInfo.id}}" bindtap="login">登录</button>
+    <view class="user-info" wx:else>
+      <view class="avatar-placeholder"></view>
+      <view class="user-text">
+        <text class="nickname">Guest</text>
+        <text class="user-id">Not logged in</text>
+      </view>
+    </view>
+    <button class="login-btn {{userInfo.id ? 'btn-secondary' : 'btn-primary'}}" bindtap="login">
+      {{userInfo.id ? 'Switch Account' : 'Sign In'}}
+    </button>
   </view>
-  
-  <view class="settings-section">
-    <view class="section-title">复习设置</view>
-    <view class="setting-item card" bindtap="setDailyGoal">
-      <text class="setting-label">每日复习目标</text>
+
+  <view class="section-divider"></view>
+
+  <!-- 复习设置 -->
+  <view class="settings-group">
+    <view class="group-title">Study Settings</view>
+    <view class="setting-item" bindtap="setDailyGoal">
+      <text class="setting-label">Daily Goal</text>
       <view class="setting-value">
-        <text>{{dailyGoal}} 个单词</text>
-        <text class="arrow">></text>
+        <text>{{dailyGoal}} words</text>
+        <text class="arrow">→</text>
       </view>
     </view>
-    <view class="setting-item card">
-      <text class="setting-label">复习提醒</text>
-      <switch checked="{{reminderEnabled}}" bindchange="toggleReminder" color="#1E3A5F" />
+    <view class="setting-item">
+      <text class="setting-label">Reminder</text>
+      <switch checked="{{reminderEnabled}}" bindchange="toggleReminder" color="#000000" />
     </view>
-    <view class="setting-item card" wx:if="{{reminderEnabled}}">
-      <text class="setting-label">提醒时间</text>
+    <view class="setting-item" wx:if="{{reminderEnabled}}">
+      <text class="setting-label">Reminder Time</text>
       <picker mode="time" value="{{reminderTime}}" bindchange="setReminderTime">
-        <text>{{reminderTime}}</text>
+        <text class="setting-value">{{reminderTime}}</text>
       </picker>
     </view>
   </view>
-  
-  <view class="settings-section">
-    <view class="section-title">其他</view>
-    <view class="setting-item card" bindtap="clearCache">
-      <text class="setting-label">清除缓存</text>
-      <text class="arrow">></text>
+
+  <view class="section-divider"></view>
+
+  <!-- 其他设置 -->
+  <view class="settings-group">
+    <view class="group-title">General</view>
+    <view class="setting-item" bindtap="clearCache">
+      <text class="setting-label">Clear Cache</text>
+      <text class="arrow">→</text>
     </view>
-    <view class="setting-item card" bindtap="showAbout">
-      <text class="setting-label">关于</text>
-      <text class="arrow">></text>
+    <view class="setting-item" bindtap="showAbout">
+      <text class="setting-label">About</text>
+      <text class="arrow">→</text>
     </view>
   </view>
-  
+
+  <!-- 版本号 -->
   <view class="version">
-    <text>版本 1.0.0</text>
+    <text>Version 1.0.0</text>
   </view>
 </view>

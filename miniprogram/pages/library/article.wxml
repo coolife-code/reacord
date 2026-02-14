@@ -1,20 +1,23 @@
 <view class="container">
+  <!-- 文章头部 -->
   <view class="article-header">
     <view class="article-title">{{article.title}}</view>
-    <view class="article-meta">
-      <text class="source">{{article.source}}</text>
-    </view>
+    <view class="article-source" wx:if="{{article.source}}">{{article.source}}</view>
   </view>
   
-  <view class="divider"></view>
+  <view class="divider-thick"></view>
   
-  <article-content 
-    content="{{article.content}}"
-    highlightWords="{{highlightWords}}"
-    bind:wordtap="onWordTap"
-    bind:longpress="onLongPress" />
+  <!-- 文章内容 -->
+  <view class="article-body">
+    <article-content 
+      content="{{article.content}}"
+      highlightWords="{{highlightWords}}"
+      bind:wordtap="onWordTap"
+      bind:longpress="onLongPress" />
+  </view>
 </view>
 
+<!-- 单词弹窗 -->
 <word-popup 
   visible="{{showWordPopup}}"
   word="{{currentWord}}"
@@ -22,6 +25,7 @@
   bind:close="closeWordPopup"
   bind:added="onWordAdded" />
 
+<!-- 句子翻译弹窗 -->
 <sentence-translate
   visible="{{showTranslatePopup}}"
   originalText="{{currentSentence}}"

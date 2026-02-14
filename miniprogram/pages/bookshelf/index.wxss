@@ -1,21 +1,44 @@
+/* New Yorker Style - Bookshelf Page */
+
+.container {
+  padding: 16px;
+}
+
+/* Header */
 .header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 16px;
+  margin-bottom: 24px;
+}
+
+.page-title {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 20px;
+  font-weight: normal;
+  color: #000000;
 }
 
 .import-btn {
-  padding: 0 16px;
+  width: 36px;
   height: 36px;
-  line-height: 36px;
-  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0.5px solid #000000;
 }
 
+.import-icon {
+  font-size: 20px;
+  color: #000000;
+  font-weight: 300;
+}
+
+/* Book Grid */
 .book-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 16px;
+  gap: 20px;
 }
 
 .book-item {
@@ -23,72 +46,79 @@
   flex-direction: column;
 }
 
+.book-item:active {
+  opacity: 0.7;
+}
+
 .book-cover {
   width: 100%;
-  height: 180px;
-  border-radius: 8px;
+  aspect-ratio: 3/4;
   overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 8px;
-  box-shadow: 0 2px 8px rgba(30, 58, 95, 0.1);
+  margin-bottom: 12px;
+  background-color: #F5F5F5;
 }
 
 .cover-image {
   width: 100%;
   height: 100%;
+  object-fit: cover;
 }
 
-.book-title-text {
-  font-family: 'Georgia', 'Times New Roman', serif;
-  font-size: 16px;
-  color: #1E3A5F;
-  padding: 8px;
+.cover-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background-color: #F5F5F5;
+  border: 0.5px solid #E5E5E5;
+}
+
+.cover-title {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 14px;
+  color: #000000;
   text-align: center;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .book-info {
-  padding: 0 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
 
 .book-name {
-  display: block;
+  font-family: Georgia, 'Times New Roman', serif;
   font-size: 14px;
-  font-weight: 500;
-  color: #333333;
-  margin-bottom: 4px;
+  color: #000000;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .book-author {
-  display: block;
   font-size: 12px;
   color: #666666;
-  margin-bottom: 8px;
 }
 
 .progress-bar {
-  height: 4px;
-  background-color: #E8E4E0;
-  border-radius: 2px;
+  height: 2px;
+  background-color: #E5E5E5;
+  margin-top: 8px;
   overflow: hidden;
-  margin-bottom: 4px;
 }
 
 .progress-fill {
   height: 100%;
-  background-color: #1E3A5F;
-  border-radius: 2px;
+  background-color: #000000;
 }
 
-.progress-text {
-  font-size: 12px;
-  color: #666666;
-}
-
+/* Empty State */
 .empty-state {
   display: flex;
   flex-direction: column;
@@ -98,12 +128,13 @@
 }
 
 .empty-text {
+  font-family: Georgia, 'Times New Roman', serif;
   font-size: 16px;
-  color: #666666;
+  color: #000000;
   margin-bottom: 8px;
 }
 
 .empty-hint {
-  font-size: 12px;
-  color: #999999;
+  font-size: 13px;
+  color: #666666;
 }

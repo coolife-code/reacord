@@ -1,51 +1,103 @@
-.translate-popup {
-  max-width: 350px;
+/* New Yorker Style - Sentence Translate */
+
+.popup-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+  z-index: 100;
+}
+
+.popup-content {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background-color: #FFFFFF;
+  border: 0.5px solid #000000;
+  border-radius: 0;
+  padding: 24px;
+  width: 85%;
+  max-width: 340px;
+  z-index: 101;
 }
 
 .popup-header {
-  margin-bottom: 12px;
+  margin-bottom: 16px;
 }
 
 .popup-title {
+  font-family: Georgia, 'Times New Roman', serif;
   font-size: 16px;
-  font-weight: 500;
-  color: #1E3A5F;
+  font-weight: normal;
+  color: #000000;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.section-label {
+  font-size: 11px;
+  color: #666666;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+
+.original-section {
+  margin-bottom: 8px;
 }
 
 .original-text {
-  padding: 12px;
-  background-color: #FAF8F5;
-  border-radius: 8px;
-  font-size: 14px;
-  color: #333333;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 15px;
+  color: #000000;
   line-height: 1.6;
+  padding: 12px;
+  background-color: #FAFAFA;
+  border-left: 2px solid #000000;
+}
+
+.divider {
+  height: 0.5px;
+  background-color: #E5E5E5;
+  margin: 16px 0;
+}
+
+.translated-section {
+  margin-bottom: 8px;
 }
 
 .translated-text {
-  padding: 12px;
-  background-color: #E8F0F8;
-  border-radius: 8px;
-  font-size: 14px;
-  color: #1E3A5F;
+  font-size: 15px;
+  color: #000000;
   line-height: 1.6;
+  padding: 12px;
+  background-color: #FFFFFF;
+  border: 0.5px solid #E5E5E5;
 }
 
 .loading {
   padding: 20px;
   text-align: center;
   color: #666666;
+  font-size: 14px;
 }
 
 .actions {
-  margin-top: 16px;
+  margin-top: 20px;
 }
 
 .action-btn {
   width: 100%;
   margin: 0;
-  padding: 10px 0;
-  font-size: 14px;
-  border: none;
+  padding: 12px 0;
+  font-size: 13px;
+  border-radius: 0;
+  border: 0.5px solid #000000;
+  background-color: #000000;
+  color: #FFFFFF;
 }
 
 .action-btn::after {

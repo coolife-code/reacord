@@ -12,15 +12,15 @@
     "pages/settings/index"
   ],
   "window": {
-    "navigationBarTextStyle": "white",
+    "navigationBarTextStyle": "black",
     "navigationBarTitleText": "Reacord",
-    "navigationBarBackgroundColor": "#1E3A5F",
-    "backgroundColor": "#FAF8F5"
+    "navigationBarBackgroundColor": "#FFFFFF",
+    "backgroundColor": "#FFFFFF"
   },
   "tabBar": {
     "color": "#666666",
-    "selectedColor": "#1E3A5F",
-    "backgroundColor": "#ffffff",
+    "selectedColor": "#000000",
+    "backgroundColor": "#FFFFFF",
     "borderStyle": "black",
     "list": [
       {

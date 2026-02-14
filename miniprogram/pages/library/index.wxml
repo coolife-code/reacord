@@ -1,14 +1,21 @@
 <view class="container">
-  <view class="search-bar">
-    <input class="search-input" 
-           placeholder="搜索文章" 
-           value="{{keyword}}"
-           bindconfirm="onSearch" />
-    <button class="btn-primary import-btn" bindtap="showImportModal">导入文章</button>
+  <!-- 搜索栏 -->
+  <view class="search-section">
+    <view class="search-bar">
+      <input class="search-input" 
+             placeholder="Search articles..." 
+             placeholder-class="search-placeholder"
+             value="{{keyword}}"
+             bindconfirm="onSearch" />
+    </view>
+    <view class="import-btn" bindtap="showImportModal">
+      <text class="import-icon">+</text>
+    </view>
   </view>
   
+  <!-- 文章列表 -->
   <view class="article-list" wx:if="{{articles.length > 0}}">
-    <view class="article-card card" 
+    <view class="article-item" 
           wx:for="{{articles}}" 
           wx:key="id"
           bindtap="goToArticle"
@@ -17,28 +24,31 @@
           data-title="{{item.title}}">
       <view class="article-title">{{item.title}}</view>
       <view class="article-meta">
-        <text class="source">{{item.source}}</text>
-        <text class="date">{{item.added_at}}</text>
+        <text class="article-source">{{item.source}}</text>
+        <text class="article-date">{{item.added_at}}</text>
       </view>
     </view>
   </view>
   
+  <!-- 空状态 -->
   <view class="empty-state" wx:else>
-    <text class="empty-text">暂无文章</text>
-    <text class="empty-hint">点击上方按钮导入文章</text>
+    <text class="empty-text">Your library is empty.</text>
+    <text class="empty-hint">Tap + to import an article.</text>
   </view>
 </view>
 
+<!-- 导入弹窗 -->
 <view class="popup-mask" wx:if="{{showImport}}" bindtap="hideImportModal">
   <view class="popup-content import-popup" catchtap="stopPropagation">
-    <view class="popup-title">导入文章</view>
+    <view class="popup-title">Import Article</view>
     <input class="import-input" 
-           placeholder="请输入文章链接" 
+           placeholder="Paste article URL here..." 
+           placeholder-class="input-placeholder"
            value="{{importUrl}}"
            bindinput="onImportInput" />
     <view class="import-actions">
-      <button class="btn-secondary" bindtap="hideImportModal">取消</button>
-      <button class="btn-primary" bindtap="importArticle" loading="{{importing}}">导入</button>
+      <button class="btn-secondary" bindtap="hideImportModal">Cancel</button>
+      <button class="btn-primary" bindtap="importArticle" loading="{{importing}}">Import</button>
     </view>
   </view>
 </view>

@@ -1,4 +1,12 @@
 <view class="container">
+  <!-- 页面头部 -->
+  <view class="page-header">
+    <view class="main-title">THE LATEST</view>
+    <view class="sub-title">Every New Yorker post.</view>
+    <view class="header-divider"></view>
+  </view>
+
+  <!-- 日期选择栏 -->
   <view class="date-bar">
     <view class="date-item {{currentDate === item.date ? 'active' : ''}}"
           wx:for="{{dateList}}"
@@ -9,26 +17,30 @@
       <text class="weekday">周{{item.weekday}}</text>
     </view>
   </view>
-  
-  <view class="recommend-list" wx:if="{{recommendations.length > 0}}">
-    <view class="recommend-card card" 
-          wx:for="{{recommendations}}" 
-          wx:key="id">
-      <view class="recommend-main" bindtap="readArticle" data-id="{{item.id}}">
-        <view class="recommend-title">{{item.title}}</view>
-        <view class="recommend-summary">{{item.summary}}</view>
-        <view class="recommend-meta">
-          <text class="source">{{item.source}}</text>
+
+  <!-- 文章列表 -->
+  <view class="article-list" wx:if="{{recommendations.length > 0}}">
+    <view class="article-item"
+          wx:for="{{recommendations}}"
+          wx:key="id"
+          bindtap="readArticle"
+          bindlongpress="onArticleLongPress"
+          data-id="{{item.id}}">
+      <view class="article-content">
+        <view class="article-title">{{item.title}}</view>
+        <view class="article-summary">{{item.summary}}</view>
+        <view class="article-footer">
+          <text class="article-author" wx:if="{{item.author}}">By {{item.author}}</text>
+          <text class="article-date">{{item.source}} · {{item.published_at}}</text>
         </view>
       </view>
-      <view class="recommend-actions">
-        <button class="btn-small btn-primary" catchtap="addToLibrary" data-id="{{item.id}}">加入文库</button>
-      </view>
+      <image class="article-image" src="{{item.cover_image || '/assets/default-article.png'}}" mode="aspectFill" />
     </view>
   </view>
-  
+
+  <!-- 空状态 -->
   <view class="empty-state" wx:else>
-    <text class="empty-text">暂无推荐</text>
-    <text class="empty-hint">请稍后再试</text>
+    <text class="empty-text">No articles for this date.</text>
+    <text class="empty-hint">Try selecting another date.</text>
   </view>
 </view>

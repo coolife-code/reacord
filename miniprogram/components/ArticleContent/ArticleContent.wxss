@@ -1,35 +1,40 @@
+/* New Yorker Style - Article Content */
+
 .article-content {
-  font-size: 14px;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 17px;
   line-height: 1.8;
-  color: #333333;
+  color: #000000;
 }
 
 .paragraph {
-  margin-bottom: 16px;
+  margin-bottom: 24px;
   text-align: justify;
   word-break: break-word;
+  text-indent: 0;
 }
 
 .text-segment {
-  font-family: -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-family: Georgia, 'Times New Roman', serif;
 }
 
 .word-segment {
   display: inline;
+  padding: 0 1px;
 }
 
 .word-segment.highlight {
-  background: rgba(201, 162, 39, 0.1);
-  border-radius: 2px;
+  background: #FFF8DC;
+  border-radius: 0;
   padding: 0 2px;
 }
 
 .word-segment:active {
-  opacity: 0.7;
+  opacity: 0.6;
 }
 
 .article-image {
   width: 100%;
-  margin: 16px 0;
-  border-radius: 8px;
+  margin: 24px 0;
+  border-radius: 0;
 }

@@ -1,11 +1,19 @@
 <view class="container">
+  <!-- 页面标题 -->
+  <view class="page-header">
+    <view class="page-title">Word List</view>
+  </view>
+
+  <!-- 搜索栏 -->
   <view class="search-bar">
-    <input class="search-input" 
-           placeholder="搜索单词" 
+    <input class="search-input"
+           placeholder="Search words..."
+           placeholder-class="search-placeholder"
            value="{{keyword}}"
            bindconfirm="onSearch" />
   </view>
-  
+
+  <!-- 字母索引 -->
   <view class="alpha-index">
     <text class="alpha-item {{currentAlpha === item ? 'active' : ''}}"
           wx:for="{{alphaList}}"
@@ -13,13 +21,14 @@
           bindtap="selectAlpha"
           data-alpha="{{item}}">{{item}}</text>
   </view>
-  
+
+  <!-- 单词列表 -->
   <scroll-view class="word-scroll" scroll-y scroll-into-view="{{scrollTo}}" scroll-with-animation>
     <view wx:for="{{groupedWords}}" wx:key="alpha" id="alpha-{{item.alpha}}">
       <view class="alpha-header">{{item.alpha}}</view>
       <view class="word-group">
-        <word-card 
-          wx:for="{{item.words}}" 
+        <word-card
+          wx:for="{{item.words}}"
           wx:key="id"
           word="{{item.word}}"
           phonetic="{{item.phonetic}}"

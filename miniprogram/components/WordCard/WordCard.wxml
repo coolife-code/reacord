@@ -8,8 +8,8 @@
   </view>
   <view class="word-status" wx:if="{{status !== undefined}}">
     <text class="status-text {{status === 1 ? 'mastered' : 'learning'}}">
-      {{status === 1 ? '已掌握' : '学习中'}}
+      {{status === 1 ? 'Mastered' : 'Learning'}}
     </text>
-    <text class="count-text" wx:if="{{recognizeCount !== undefined}}">认识{{recognizeCount}}次</text>
+    <text class="count-text" wx:if="{{recognizeCount !== undefined}}">{{recognizeCount}} times</text>
   </view>
 </view>

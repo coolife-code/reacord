@@ -1,16 +1,22 @@
 <view class="container">
+  <!-- 页面标题 -->
+  <view class="page-header">
+    <view class="page-title">Review</view>
+    <view class="progress-text">{{currentIndex + 1}} / {{total}}</view>
+  </view>
+
+  <!-- 进度条 -->
   <view class="progress-bar">
     <view class="progress-fill" style="width: {{progress}}%"></view>
   </view>
-  
-  <view class="progress-text">{{currentIndex + 1}} / {{total}}</view>
-  
-  <view class="review-card card" wx:if="{{currentWord}}">
+
+  <!-- 复习卡片 -->
+  <view class="review-card" wx:if="{{currentWord && !finished}}">
     <view class="word-display">
       <text class="word-text">{{currentWord.word}}</text>
       <text class="phonetic-text">{{currentWord.phonetic}}</text>
     </view>
-    
+
     <view class="detail-section" wx:if="{{showDetail}}">
       <view class="divider"></view>
       <view class="definition-text">{{currentWord.definition}}</view>
@@ -22,18 +28,22 @@
       </view>
     </view>
   </view>
-  
-  <view class="action-buttons" wx:if="{{!showDetail}}">
-    <button class="btn-secondary action-btn" bindtap="onDontKnow">不认识</button>
-    <button class="btn-primary action-btn" bindtap="onKnow">认识</button>
+
+  <!-- 操作按钮 -->
+  <view class="action-buttons" wx:if="{{!showDetail && !finished}}">
+    <button class="action-btn btn-secondary" bindtap="onDontKnow">Don't Know</button>
+    <button class="action-btn btn-primary" bindtap="onKnow">Know</button>
   </view>
-  
-  <view class="action-buttons" wx:else>
-    <button class="btn-primary action-btn" bindtap="nextWord">下一个</button>
+
+  <view class="action-buttons" wx:if="{{showDetail && !finished}}">
+    <button class="action-btn btn-primary" bindtap="nextWord">Next</button>
   </view>
-  
-  <view class="empty-state" wx:if="{{finished}}">
-    <text class="empty-text">🎉 今日复习完成！</text>
-    <button class="btn-primary mt-16" bindtap="goBack">返回</button>
+
+  <!-- 完成状态 -->
+  <view class="complete-state" wx:if="{{finished}}">
+    <view class="complete-icon">✓</view>
+    <text class="complete-title">Review Complete</text>
+    <text class="complete-subtitle">You've reviewed all words for today.</text>
+    <button class="complete-btn" bindtap="goBack">Back to Vocabulary</button>
   </view>
 </view>

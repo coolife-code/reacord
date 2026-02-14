@@ -1,39 +1,47 @@
 <view class="container">
+  <!-- 页面标题 -->
+  <view class="page-header">
+    <view class="page-title">Vocabulary</view>
+  </view>
+
+  <!-- 统计区域 -->
   <view class="stats-section">
-    <view class="stat-card card">
-      <view class="stat-value">{{totalWords}}</view>
-      <view class="stat-label">总单词</view>
+    <view class="stat-item">
+      <text class="stat-value">{{totalWords}}</text>
+      <text class="stat-label">Total Words</text>
     </view>
-    <view class="stat-card card">
-      <view class="stat-value">{{todayReview}}</view>
-      <view class="stat-label">今日复习</view>
+    <view class="stat-divider"></view>
+    <view class="stat-item">
+      <text class="stat-value">{{todayReview}}</text>
+      <text class="stat-label">Reviewed Today</text>
     </view>
-    <view class="stat-card card">
-      <view class="stat-value">{{masteredWords}}</view>
-      <view class="stat-label">已掌握</view>
+    <view class="stat-divider"></view>
+    <view class="stat-item">
+      <text class="stat-value">{{masteredWords}}</text>
+      <text class="stat-label">Mastered</text>
     </view>
   </view>
-  
+
+  <!-- 操作按钮 -->
   <view class="action-section">
     <button class="action-btn btn-primary" bindtap="startReview">
-      <text class="action-icon">📚</text>
-      <text class="action-text">开始复习</text>
+      <text class="btn-text">Start Review</text>
     </button>
     <button class="action-btn btn-secondary" bindtap="goToGame">
-      <text class="action-icon">🎮</text>
-      <text class="action-text">单词消消乐</text>
+      <text class="btn-text">Word Game</text>
     </button>
   </view>
-  
+
+  <!-- 最近单词 -->
   <view class="list-section">
     <view class="section-header">
-      <text class="section-title">我的单词本</text>
-      <text class="section-more" bindtap="goToList">查看全部 ></text>
+      <text class="section-title">Recent Words</text>
+      <text class="section-more" bindtap="goToList">View All →</text>
     </view>
-    
-    <view class="word-list">
-      <word-card 
-        wx:for="{{recentWords}}" 
+
+    <view class="word-list" wx:if="{{recentWords.length > 0}}">
+      <word-card
+        wx:for="{{recentWords}}"
         wx:key="id"
         word="{{item.word}}"
         phonetic="{{item.phonetic}}"
@@ -41,6 +49,10 @@
         status="{{item.status}}"
         recognizeCount="{{item.recognize_count}}"
         bind:tap="onWordTap" />
+    </view>
+
+    <view class="empty-hint" wx:else>
+      <text>No words yet. Add words while reading.</text>
     </view>
   </view>
 </view>

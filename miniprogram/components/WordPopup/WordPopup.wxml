@@ -4,7 +4,7 @@
       <text class="word-text">{{word.word}}</text>
       <text class="phonetic-text">{{word.phonetic}}</text>
       <view class="audio-btn" bindtap="playAudio" wx:if="{{word.audio_url}}">
-        <text class="iconfont">🔊</text>
+        <text class="audio-icon">◀</text>
       </view>
     </view>
     
@@ -15,14 +15,14 @@
         <view class="definition-item">
           <text class="part-of-speech">{{item.partOfSpeech}}</text>
           <view class="definitions-list">
-            <text wx:for="{{item.definitions}}" wx:key="index" class="definition-text">• {{item}}</text>
+            <text wx:for="{{item.definitions}}" wx:key="index" class="definition-text">{{item}}</text>
           </view>
         </view>
       </block>
     </view>
     
     <view class="examples" wx:if="{{word.examples && word.examples.length > 0}}">
-      <view class="section-title">例句</view>
+      <view class="section-title">Examples</view>
       <block wx:for="{{word.examples}}" wx:key="en">
         <view class="example-item">
           <text class="example-en">{{item.en}}</text>
@@ -32,14 +32,14 @@
     </view>
     
     <view class="translation" wx:if="{{word.translation && word.translation.length > 0}}">
-      <view class="section-title">翻译</view>
+      <view class="section-title">Translation</view>
       <text class="translation-text">{{word.translation.join('；')}}</text>
     </view>
     
     <view class="actions">
-      <button class="action-btn btn-secondary" bindtap="onClose">关闭</button>
-      <button class="action-btn btn-primary" bindtap="addToVocabulary" wx:if="{{!isInVocabulary}}">加入单词本</button>
-      <button class="action-btn btn-secondary" wx:else>已在单词本</button>
+      <button class="action-btn btn-secondary" bindtap="onClose">Close</button>
+      <button class="action-btn btn-primary" bindtap="addToVocabulary" wx:if="{{!isInVocabulary}}">Add to Vocabulary</button>
+      <button class="action-btn btn-disabled" wx:else>Added</button>
     </view>
   </view>
 </view>

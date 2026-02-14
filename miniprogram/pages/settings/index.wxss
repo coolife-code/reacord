@@ -1,8 +1,27 @@
+/* New Yorker Style - Settings Page */
+
+.container {
+  padding: 16px;
+}
+
+/* Page Header */
+.page-header {
+  margin-bottom: 24px;
+}
+
+.page-title {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 20px;
+  font-weight: normal;
+  color: #000000;
+}
+
+/* User Section */
 .user-section {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 20px;
+  padding: 16px 0;
 }
 
 .user-info {
@@ -12,56 +31,96 @@
 }
 
 .avatar {
-  width: 60px;
-  height: 60px;
+  width: 56px;
+  height: 56px;
   border-radius: 50%;
-  background-color: #E8F0F8;
+  background-color: #F5F5F5;
+}
+
+.avatar-placeholder {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background-color: #F5F5F5;
+  border: 0.5px solid #E5E5E5;
 }
 
 .user-text {
   display: flex;
   flex-direction: column;
+  gap: 4px;
 }
 
 .nickname {
   font-size: 16px;
   font-weight: 500;
-  color: #333333;
+  color: #000000;
 }
 
 .user-id {
   font-size: 12px;
   color: #666666;
-  margin-top: 4px;
 }
 
 .login-btn {
   padding: 8px 16px;
-  font-size: 14px;
+  font-size: 12px;
+  border-radius: 0;
+  border: 0.5px solid #000000;
+  background-color: transparent;
+  margin: 0;
 }
 
-.settings-section {
-  margin-bottom: 20px;
+.login-btn::after {
+  border: none;
 }
 
-.section-title {
-  font-size: 14px;
+.btn-primary {
+  background-color: #000000;
+  color: #FFFFFF;
+}
+
+.btn-secondary {
+  background-color: #FFFFFF;
+  color: #000000;
+}
+
+/* Section Divider */
+.section-divider {
+  height: 0.5px;
+  background-color: #E5E5E5;
+  margin: 8px 0;
+}
+
+/* Settings Group */
+.settings-group {
+  padding: 16px 0;
+}
+
+.group-title {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 12px;
   color: #666666;
-  margin-bottom: 8px;
-  padding-left: 4px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 16px;
 }
 
 .setting-item {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 14px 16px;
-  margin-bottom: 8px;
+  padding: 14px 0;
+  border-bottom: 0.5px solid #F0F0F0;
+}
+
+.setting-item:last-child {
+  border-bottom: none;
 }
 
 .setting-label {
   font-size: 14px;
-  color: #333333;
+  color: #000000;
 }
 
 .setting-value {
@@ -74,11 +133,15 @@
 
 .arrow {
   color: #999999;
+  font-size: 14px;
 }
 
+/* Version */
 .version {
   text-align: center;
-  padding: 20px;
-  font-size: 12px;
+  padding: 40px 0 20px;
+  font-size: 11px;
   color: #999999;
+  text-transform: uppercase;
+  letter-spacing: 1px;
 }
