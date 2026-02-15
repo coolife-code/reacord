@@ -149,12 +149,14 @@ export const updateUserWord = async (req: AuthRequest, res: Response) => {
   const id = req.params.id as string;
   const { recognize_count } = req.body;
 
+  const count = recognize_count ?? 0;
+
   await prisma.userWord.update({
     where: { id: parseInt(id) },
     data: {
-      recognizeCount: recognize_count,
+      recognizeCount: count,
       lastReview: new Date(),
-      status: recognize_count >= 3 ? 1 : 0,
+      status: count >= 3 ? 1 : 0,
     },
   });
 
@@ -174,8 +176,9 @@ export const getReviewWords = async (req: AuthRequest, res: Response) => {
     take: 20,
   });
 
-  res.json(words.map((uw: { word: { id: number; word: string; phonetic: string | null; audioUrl: string | null; definitionCn: string | null; exampleEn: string | null; exampleCn: string | null } }) => ({
-    id: uw.word.id,
+  res.json(words.map((uw: { id: number; recognizeCount: number; word: { id: number; word: string; phonetic: string | null; audioUrl: string | null; definitionCn: string | null; exampleEn: string | null; exampleCn: string | null } }) => ({
+    id: uw.id,
+    recognize_count: uw.recognizeCount,
     word: uw.word.word,
     phonetic: uw.word.phonetic,
     definition: uw.word.definitionCn,

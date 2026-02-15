@@ -14,15 +14,14 @@
     </view>
   </view>
   
-  <view class="game-grid">
-    <view class="game-card {{item.matched ? 'matched' : ''}} {{item.flipped ? 'flipped' : ''}}"
+  <view class="game-grid" wx:if="{{gameStarted && !gameOver}}">
+    <view class="game-card {{item.matched ? 'matched' : ''}} {{item.selected ? 'selected' : ''}}"
           wx:for="{{cards}}"
           wx:key="id"
-          bindtap="flipCard"
+          bindtap="selectCard"
           data-index="{{index}}">
-      <view class="card-inner">
-        <view class="card-front">?</view>
-        <view class="card-back">{{item.content}}</view>
+      <view class="card-content {{item.type}}">
+        {{item.content}}
       </view>
     </view>
   </view>
@@ -38,6 +37,7 @@
   </view>
   
   <view class="start-section" wx:if="{{!gameStarted}}">
+    <text class="game-desc">点击匹配的单词和释义消除卡片</text>
     <button class="btn-primary start-btn" bindtap="startGame">开始游戏</button>
   </view>
 </view>

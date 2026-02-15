@@ -49,57 +49,44 @@
 
 .game-card {
   aspect-ratio: 1;
-  perspective: 1000px;
-}
-
-.card-inner {
-  width: 100%;
-  height: 100%;
-  position: relative;
-  transform-style: preserve-3d;
-  transition: transform 0.4s ease;
-}
-
-.game-card.flipped .card-inner {
-  transform: rotateY(180deg);
-}
-
-.card-front,
-.card-back {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  backface-visibility: hidden;
+  background-color: #ffffff;
   border-radius: 8px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 14px;
-  padding: 4px;
-  text-align: center;
-  word-break: break-word;
-}
-
-.card-front {
-  background-color: #1E3A5F;
-  color: #ffffff;
-  font-size: 20px;
-}
-
-.card-back {
-  background-color: #ffffff;
-  color: #333333;
-  transform: rotateY(180deg);
   box-shadow: 0 2px 8px rgba(30, 58, 95, 0.1);
+  transition: all 0.2s ease;
+  cursor: pointer;
 }
 
-.game-card.matched .card-back {
+.game-card.selected {
   background-color: #E8F0F8;
-  color: #1E3A5F;
+  border: 2px solid #1E3A5F;
+  transform: scale(0.95);
 }
 
 .game-card.matched {
+  background-color: #E8F5E9;
+  opacity: 0;
   pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.card-content {
+  font-size: 13px;
+  padding: 4px;
+  text-align: center;
+  word-break: break-word;
+  line-height: 1.3;
+}
+
+.card-content.word {
+  font-weight: bold;
+  color: #1E3A5F;
+}
+
+.card-content.meaning {
+  color: #333333;
 }
 
 .game-info {
@@ -129,8 +116,16 @@
 
 .start-section {
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  align-items: center;
   padding-top: 60px;
+}
+
+.game-desc {
+  font-size: 14px;
+  color: #666666;
+  margin-bottom: 20px;
+  text-align: center;
 }
 
 .start-btn {

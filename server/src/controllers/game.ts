@@ -2,6 +2,23 @@ import { Response } from 'express';
 import { prisma } from '../utils/db.js';
 import { AuthRequest } from '../middlewares/auth.js';
 
+function parseDefinition(definitionCn: string | null): string[] {
+  if (!definitionCn) return [];
+  try {
+    const parsed = JSON.parse(definitionCn);
+    if (Array.isArray(parsed)) {
+      return parsed.map((d: any) => {
+        if (typeof d === 'string') return d;
+        if (d.definitions) return d.definitions.join('; ');
+        return String(d);
+      });
+    }
+    return [String(parsed)];
+  } catch {
+    return [definitionCn];
+  }
+}
+
 export const getGameWords = async (req: AuthRequest, res: Response) => {
   const type = req.query.type as string;
   const count = req.query.count as string;
@@ -21,7 +38,7 @@ export const getGameWords = async (req: AuthRequest, res: Response) => {
       word: uw.word.word,
       phonetic: uw.word.phonetic,
       audio_url: uw.word.audioUrl,
-      definition: uw.word.definitionCn ? JSON.parse(uw.word.definitionCn) : [],
+      definition: parseDefinition(uw.word.definitionCn),
       examples: [],
     }));
   } else if (type === 'cet4' || type === 'cet6') {
@@ -34,7 +51,7 @@ export const getGameWords = async (req: AuthRequest, res: Response) => {
       word: w.word,
       phonetic: w.phonetic,
       audio_url: null,
-      definition: [{ partOfSpeech: '', definitions: [w.meaning] }],
+      definition: [w.meaning],
       examples: [],
     }));
   } else {
@@ -44,7 +61,7 @@ export const getGameWords = async (req: AuthRequest, res: Response) => {
       word: w.word,
       phonetic: w.phonetic,
       audio_url: w.audioUrl,
-      definition: w.definitionCn ? JSON.parse(w.definitionCn) : [],
+      definition: parseDefinition(w.definitionCn),
       examples: w.exampleEn ? [{ en: w.exampleEn, cn: w.exampleCn || '' }] : [],
     }));
   }

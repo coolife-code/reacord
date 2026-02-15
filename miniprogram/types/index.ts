@@ -82,6 +82,7 @@ export interface GameCard {
   wordId: number
   matched: boolean
   flipped: boolean
+  selected?: boolean
 }
 
 export interface ReviewWord {

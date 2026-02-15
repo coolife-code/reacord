@@ -7,10 +7,10 @@ interface GameData {
   score: number
   matchedPairs: number
   totalPairs: number
-  flippedCards: number[]
+  selectedCards: number[]
   gameStarted: boolean
   gameOver: boolean
-  canFlip: boolean
+  canSelect: boolean
 }
 
 Page<GameData>({
@@ -20,10 +20,10 @@ Page<GameData>({
     score: 0,
     matchedPairs: 0,
     totalPairs: 8,
-    flippedCards: [],
+    selectedCards: [],
     gameStarted: false,
     gameOver: false,
-    canFlip: true
+    canSelect: true
   },
 
   selectType(e: WechatMiniprogram.TouchEvent) {
@@ -37,8 +37,8 @@ Page<GameData>({
       gameOver: false,
       score: 0,
       matchedPairs: 0,
-      flippedCards: [],
-      canFlip: true
+      selectedCards: [],
+      canSelect: true
     })
 
     try {
@@ -61,12 +61,20 @@ Page<GameData>({
         content: word.word,
         wordId: index,
         matched: false,
-        flipped: false
+        flipped: true
       })
       
-      const definition = word.definition && word.definition[0] 
-        ? word.definition[0].definitions?.[0] || word.translation?.[0] || '释义'
-        : word.translation?.[0] || '释义'
+      let definition = '释义'
+      if (word.definition && word.definition.length > 0) {
+        const def = word.definition[0]
+        if (typeof def === 'string') {
+          definition = def
+        } else if (def.definitions) {
+          definition = def.definitions[0]
+        }
+      } else if (word.translation && word.translation.length > 0) {
+        definition = word.translation[0]
+      }
       
       cards.push({
         id: id++,
@@ -74,7 +82,7 @@ Page<GameData>({
         content: definition,
         wordId: index,
         matched: false,
-        flipped: false
+        flipped: true
       })
     })
 
@@ -104,7 +112,7 @@ Page<GameData>({
         content: word.word,
         wordId: index,
         matched: false,
-        flipped: false
+        flipped: true
       })
       cards.push({
         id: id++,
@@ -112,7 +120,7 @@ Page<GameData>({
         content: word.meaning,
         wordId: index,
         matched: false,
-        flipped: false
+        flipped: true
       })
     })
 
@@ -127,60 +135,89 @@ Page<GameData>({
     }
   },
 
-  flipCard(e: WechatMiniprogram.TouchEvent) {
-    if (!this.data.canFlip) return
+  playMatchSound() {
+    const innerAudioContext = wx.createInnerAudioContext()
+    innerAudioContext.src = '/assets/sounds/correct.mp3'
+    innerAudioContext.play()
+    innerAudioContext.onEnded(() => {
+      innerAudioContext.destroy()
+    })
+    innerAudioContext.onError(() => {
+      innerAudioContext.destroy()
+    })
+  },
+
+  playErrorSound() {
+    const innerAudioContext = wx.createInnerAudioContext()
+    innerAudioContext.src = '/assets/sounds/error.mp3'
+    innerAudioContext.play()
+    innerAudioContext.onEnded(() => {
+      innerAudioContext.destroy()
+    })
+    innerAudioContext.onError(() => {
+      innerAudioContext.destroy()
+    })
+  },
+
+  selectCard(e: WechatMiniprogram.TouchEvent) {
+    if (!this.data.canSelect) return
 
     const index = e.currentTarget.dataset.index
     const card = this.data.cards[index]
 
-    if (card.matched || card.flipped) return
-    if (this.data.flippedCards.length >= 2) return
+    if (card.matched || card.selected) return
+    if (this.data.selectedCards.length >= 2) return
 
     const cards = [...this.data.cards]
-    cards[index].flipped = true
-    const flippedCards = [...this.data.flippedCards, index]
+    cards[index].selected = true
+    const selectedCards = [...this.data.selectedCards, index]
 
-    this.setData({ cards, flippedCards })
+    this.setData({ cards, selectedCards })
 
-    if (flippedCards.length === 2) {
-      this.checkMatch(flippedCards)
+    if (selectedCards.length === 2) {
+      this.checkMatch(selectedCards)
     }
   },
 
-  checkMatch(flippedCards: number[]) {
-    this.setData({ canFlip: false })
+  checkMatch(selectedCards: number[]) {
+    this.setData({ canSelect: false })
 
-    const [first, second] = flippedCards
+    const [first, second] = selectedCards
     const card1 = this.data.cards[first]
     const card2 = this.data.cards[second]
 
     if (card1.wordId === card2.wordId && card1.type !== card2.type) {
+      this.playMatchSound()
+      
       const cards = [...this.data.cards]
       cards[first].matched = true
       cards[second].matched = true
+      cards[first].selected = false
+      cards[second].selected = false
       
       this.setData({
         cards,
         score: this.data.score + 10,
         matchedPairs: this.data.matchedPairs + 1,
-        flippedCards: [],
-        canFlip: true
+        selectedCards: [],
+        canSelect: true
       })
 
-      if (this.data.matchedPairs === this.data.totalPairs) {
+      if (this.data.matchedPairs + 1 >= this.data.totalPairs) {
         this.setData({ gameOver: true })
       }
     } else {
+      this.playErrorSound()
       setTimeout(() => {
         const cards = [...this.data.cards]
-        cards[first].flipped = false
-        cards[second].flipped = false
+        cards[first].selected = false
+        cards[second].selected = false
         this.setData({
           cards,
-          flippedCards: [],
-          canFlip: true
+          selectedCards: [],
+          canSelect: true
         })
-      }, 1000)
+      }, 800)
     }
   },
 
