@@ -1,30 +1,109 @@
 import type { Article, ApiResponse } from '../types'
 import { get, post, del } from '../utils/request'
+import { cacheManager, CacheKeys } from '../utils/cache'
+import { CacheConfig } from '../utils/config'
+import { localArticleService } from './localArticle'
 
 export const articleApi = {
-  getList(page = 1, keyword = ''): Promise<{ list: Article[]; total: number }> {
+  async getList(page = 1, keyword = '', forceRefresh = false): Promise<{ list: Article[]; total: number }> {
+    const cacheKey = CacheKeys.ARTICLE_LIST(page, keyword)
+    
+    if (!forceRefresh) {
+      const cached = cacheManager.get<{ list: Article[]; total: number }>(cacheKey)
+      if (cached) {
+        return cached
+      }
+    }
+
     const params = `page=${page}&keyword=${encodeURIComponent(keyword)}`
-    return get(`/articles?${params}`)
+    const result = await get<{ list: Article[]; total: number }>(`/articles?${params}`)
+    
+    cacheManager.set(cacheKey, result, CacheConfig.ARTICLE_LIST)
+    return result
   },
 
-  getDetail(id: number): Promise<Article> {
-    return get(`/articles/${id}`)
+  async getDetail(id: number, forceRefresh = false): Promise<Article> {
+    const cacheKey = CacheKeys.ARTICLE_DETAIL(id)
+    
+    const localArticle = localArticleService.getById(id)
+    if (localArticle && !forceRefresh) {
+      return {
+        id: localArticle.id,
+        title: localArticle.title,
+        source: localArticle.source,
+        content: localArticle.content,
+        url: localArticle.url,
+        summary: localArticle.summary,
+        added_at: localArticle.added_at
+      }
+    }
+    
+    if (!forceRefresh) {
+      const cached = cacheManager.get<Article>(cacheKey)
+      if (cached) {
+        return cached
+      }
+    }
+
+    const result = await get<Article>(`/articles/${id}`)
+    cacheManager.set(cacheKey, result, CacheConfig.ARTICLE_DETAIL)
+    return result
   },
 
-  getRecommend(date?: string): Promise<Article[]> {
+  async getRecommend(date?: string, forceRefresh = false): Promise<Article[]> {
+    const cacheKey = CacheKeys.RECOMMEND(date)
+    
+    if (!forceRefresh) {
+      const cached = cacheManager.get<Article[]>(cacheKey)
+      if (cached) {
+        return cached
+      }
+    }
+
     const params = date ? `?date=${date}` : ''
-    return get(`/articles/recommend${params}`)
+    const result = await get<Article[]>(`/articles/recommend${params}`)
+    
+    cacheManager.set(cacheKey, result, CacheConfig.RECOMMEND)
+    return result
   },
 
-  create(url: string, title?: string): Promise<Article> {
-    return post('/articles', { url, title })
+  async create(url: string, title?: string): Promise<Article> {
+    const result = await post<Article>('/articles', { url, title })
+    cacheManager.clearByKeyPattern('article_list')
+    return result
   },
 
-  addToLibrary(articleId: number): Promise<ApiResponse<unknown>> {
-    return post('/articles/add-to-library', { articleId })
+  async addToLibrary(articleId: number): Promise<ApiResponse<unknown>> {
+    const result = await post<ApiResponse<unknown>>('/articles/add-to-library', { articleId })
+    cacheManager.clearByKeyPattern('article_list')
+    return result
   },
 
-  delete(id: number): Promise<ApiResponse<unknown>> {
-    return del(`/articles/${id}`)
+  async delete(id: number): Promise<ApiResponse<unknown>> {
+    const result = await del<ApiResponse<unknown>>(`/articles/${id}`)
+    cacheManager.clearByKeyPattern('article_list')
+    cacheManager.remove(CacheKeys.ARTICLE_DETAIL(id))
+    localArticleService.remove(id)
+    return result
+  },
+
+  saveToLocal(article: Article): boolean {
+    return localArticleService.save(article)
+  },
+
+  removeFromLocal(id: number): boolean {
+    return localArticleService.remove(id)
+  },
+
+  getLocalArticle(id: number) {
+    return localArticleService.getById(id)
+  },
+
+  getAllLocalArticles() {
+    return localArticleService.getAll()
+  },
+
+  isSavedLocally(id: number): boolean {
+    return localArticleService.isSaved(id)
   }
 }

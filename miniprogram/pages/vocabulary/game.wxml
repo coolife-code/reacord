@@ -1,8 +1,14 @@
+<wxs src="./game.wxs" module="utils" />
+
 <view class="container">
   <view class="game-header">
     <view class="score-section">
       <text class="score-label">得分</text>
       <text class="score-value">{{score}}</text>
+    </view>
+    <view class="timer-section">
+      <text class="timer-label">时间</text>
+      <text class="timer-value {{timeLeft <= 30 ? 'warning' : ''}}">{{utils.formatTime(timeLeft)}}</text>
     </view>
     <view class="type-selector">
       <text class="type-item {{gameType === 'vocabulary' ? 'active' : ''}}" 
@@ -31,13 +37,14 @@
   </view>
   
   <view class="game-over" wx:if="{{gameOver}}">
-    <text class="game-over-title">🎉 游戏结束！</text>
+    <text class="game-over-title">{{matchedPairs >= totalPairs ? '🎉 恭喜通关！' : '⏰ 时间到！'}}</text>
     <text class="game-over-score">最终得分: {{score}}</text>
+    <text class="game-over-pairs">完成配对: {{matchedPairs}} / {{totalPairs}}</text>
     <button class="btn-primary mt-16" bindtap="restartGame">再玩一次</button>
   </view>
   
   <view class="start-section" wx:if="{{!gameStarted}}">
-    <text class="game-desc">点击匹配的单词和释义消除卡片</text>
+    <text class="game-desc">在2分钟内匹配所有单词和释义</text>
     <button class="btn-primary start-btn" bindtap="startGame">开始游戏</button>
   </view>
 </view>

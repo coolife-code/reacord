@@ -51,11 +51,56 @@
 
   <view class="section-divider"></view>
 
+  <!-- 存储管理 -->
+  <view class="settings-group">
+    <view class="group-title">Storage</view>
+    
+    <view class="storage-overview">
+      <view class="storage-total">
+        <text class="storage-label">Total Used</text>
+        <text class="storage-value">{{storageInfo.totalSize > 0 ? storageInfo.totalSize + ' B' : '0 B'}}</text>
+      </view>
+      <view class="storage-bar">
+        <view class="storage-bar-fill" style="width: {{storageInfo.totalSize > 0 ? '100%' : '0%'}}"></view>
+      </view>
+    </view>
+
+    <view class="setting-item" bindtap="manageArticles">
+      <text class="setting-label">Articles</text>
+      <view class="setting-value">
+        <text>{{articleCount}} saved</text>
+        <text class="arrow">→</text>
+      </view>
+    </view>
+    
+    <view class="setting-item" bindtap="manageWords">
+      <text class="setting-label">Words</text>
+      <view class="setting-value">
+        <text>{{wordCount}} saved</text>
+        <text class="arrow">→</text>
+      </view>
+    </view>
+    
+    <view class="setting-item" bindtap="manageBooks">
+      <text class="setting-label">Books</text>
+      <view class="setting-value">
+        <text>{{bookCount}} saved</text>
+        <text class="arrow">→</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="section-divider"></view>
+
   <!-- 其他设置 -->
   <view class="settings-group">
     <view class="group-title">General</view>
     <view class="setting-item" bindtap="clearCache">
       <text class="setting-label">Clear Cache</text>
+      <text class="arrow">→</text>
+    </view>
+    <view class="setting-item danger" bindtap="clearAllData">
+      <text class="setting-label">Clear All Data</text>
       <text class="arrow">→</text>
     </view>
     <view class="setting-item" bindtap="showAbout">

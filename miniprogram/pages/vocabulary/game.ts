@@ -11,7 +11,11 @@ interface GameData {
   gameStarted: boolean
   gameOver: boolean
   canSelect: boolean
+  timeLeft: number
+  timer: number | null
 }
+
+const GAME_DURATION = 120
 
 Page<GameData>({
   data: {
@@ -23,7 +27,41 @@ Page<GameData>({
     selectedCards: [],
     gameStarted: false,
     gameOver: false,
-    canSelect: true
+    canSelect: true,
+    timeLeft: GAME_DURATION,
+    timer: null
+  },
+
+  onUnload() {
+    this.clearTimer()
+  },
+
+  onHide() {
+    this.clearTimer()
+  },
+
+  clearTimer() {
+    if (this.data.timer) {
+      clearInterval(this.data.timer)
+      this.setData({ timer: null })
+    }
+  },
+
+  startTimer() {
+    this.clearTimer()
+    this.setData({ timeLeft: GAME_DURATION })
+    
+    const timer = setInterval(() => {
+      const timeLeft = this.data.timeLeft - 1
+      this.setData({ timeLeft })
+      
+      if (timeLeft <= 0) {
+        this.clearTimer()
+        this.setData({ gameOver: true })
+      }
+    }, 1000) as unknown as number
+    
+    this.setData({ timer })
   },
 
   selectType(e: WechatMiniprogram.TouchEvent) {
@@ -32,29 +70,46 @@ Page<GameData>({
   },
 
   async startGame() {
+    this.clearTimer()
+    
     this.setData({
       gameStarted: true,
       gameOver: false,
       score: 0,
       matchedPairs: 0,
       selectedCards: [],
-      canSelect: true
+      canSelect: true,
+      timeLeft: GAME_DURATION
     })
 
     try {
       const words = await gameApi.getGameWords(this.data.gameType, 8)
-      this.initCards(words)
+      const randomWords = this.shuffleArray([...words]).slice(0, 8)
+      this.initCards(randomWords)
+      this.startTimer()
     } catch (e) {
       console.error('获取游戏单词失败', e)
       this.initMockCards()
+      this.startTimer()
     }
+  },
+
+  shuffleArray<T>(array: T[]): T[] {
+    const result = [...array]
+    for (let i = result.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [result[i], result[j]] = [result[j], result[i]]
+    }
+    return result
   },
 
   initCards(words: Word[]) {
     const cards: GameCard[] = []
     let id = 0
 
-    words.forEach((word, index) => {
+    const shuffledWords = this.shuffleArray([...words])
+
+    shuffledWords.forEach((word, index) => {
       cards.push({
         id: id++,
         type: 'word',
@@ -87,7 +142,7 @@ Page<GameData>({
     })
 
     this.shuffleCards(cards)
-    this.setData({ cards, totalPairs: words.length })
+    this.setData({ cards, totalPairs: shuffledWords.length })
   },
 
   initMockCards() {
@@ -102,10 +157,11 @@ Page<GameData>({
       { word: 'house', meaning: '房子' }
     ]
 
+    const shuffledMockWords = this.shuffleArray([...mockWords]).slice(0, 8)
     const cards: GameCard[] = []
     let id = 0
 
-    mockWords.forEach((word, index) => {
+    shuffledMockWords.forEach((word, index) => {
       cards.push({
         id: id++,
         type: 'word',
@@ -125,7 +181,7 @@ Page<GameData>({
     })
 
     this.shuffleCards(cards)
-    this.setData({ cards, totalPairs: 8 })
+    this.setData({ cards, totalPairs: shuffledMockWords.length })
   },
 
   shuffleCards(cards: GameCard[]) {
@@ -195,15 +251,18 @@ Page<GameData>({
       cards[first].selected = false
       cards[second].selected = false
       
+      const newMatchedPairs = this.data.matchedPairs + 1
+      
       this.setData({
         cards,
         score: this.data.score + 10,
-        matchedPairs: this.data.matchedPairs + 1,
+        matchedPairs: newMatchedPairs,
         selectedCards: [],
         canSelect: true
       })
 
-      if (this.data.matchedPairs + 1 >= this.data.totalPairs) {
+      if (newMatchedPairs >= this.data.totalPairs) {
+        this.clearTimer()
         this.setData({ gameOver: true })
       }
     } else {

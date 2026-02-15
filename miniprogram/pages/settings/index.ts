@@ -1,5 +1,11 @@
 import type { User } from '../../types'
+import type { StorageInfo } from '../../types/storage'
 import { authApi } from '../../services/auth'
+import { storageManager } from '../../utils/storage'
+import { cacheManager } from '../../utils/cache'
+import { localArticleService } from '../../services/localArticle'
+import { localWordService } from '../../services/localWord'
+import { localBookService } from '../../services/localBook'
 
 interface IAppOption {
   globalData: {
@@ -16,6 +22,10 @@ interface SettingsData {
   dailyGoal: number
   reminderEnabled: boolean
   reminderTime: string
+  storageInfo: StorageInfo
+  articleCount: number
+  wordCount: number
+  bookCount: number
 }
 
 Page<SettingsData>({
@@ -23,17 +33,29 @@ Page<SettingsData>({
     userInfo: {},
     dailyGoal: 20,
     reminderEnabled: false,
-    reminderTime: '09:00'
+    reminderTime: '09:00',
+    storageInfo: {
+      totalSize: 0,
+      articlesSize: 0,
+      wordsSize: 0,
+      booksSize: 0,
+      cacheSize: 0
+    },
+    articleCount: 0,
+    wordCount: 0,
+    bookCount: 0
   },
 
   onLoad() {
     this.loadSettings()
+    this.loadStorageInfo()
   },
 
   onShow() {
     if (app.globalData.userInfo) {
       this.setData({ userInfo: app.globalData.userInfo })
     }
+    this.loadStorageInfo()
   },
 
   loadSettings() {
@@ -45,6 +67,20 @@ Page<SettingsData>({
       dailyGoal,
       reminderEnabled,
       reminderTime
+    })
+  },
+
+  loadStorageInfo() {
+    const storageInfo = storageManager.getStorageInfo()
+    const articleCount = localArticleService.count()
+    const wordCount = localWordService.count()
+    const bookCount = localBookService.count()
+
+    this.setData({
+      storageInfo,
+      articleCount,
+      wordCount,
+      bookCount
     })
   },
 
@@ -109,15 +145,96 @@ Page<SettingsData>({
   clearCache() {
     wx.showModal({
       title: '确认清除',
-      content: '确定要清除所有缓存数据吗？',
+      content: '确定要清除所有缓存数据吗？本地保存的数据不会被删除。',
       success: (res) => {
         if (res.confirm) {
-          wx.clearStorageSync()
-          wx.showToast({ title: '已清除', icon: 'success' })
-          this.loadSettings()
+          cacheManager.clear()
+          wx.showToast({ title: '缓存已清除', icon: 'success' })
+          this.loadStorageInfo()
         }
       }
     })
+  },
+
+  clearAllData() {
+    wx.showModal({
+      title: '确认清除',
+      content: '确定要清除所有本地数据吗？此操作不可恢复。',
+      success: (res) => {
+        if (res.confirm) {
+          storageManager.clear()
+          wx.showToast({ title: '数据已清除', icon: 'success' })
+          this.loadStorageInfo()
+        }
+      }
+    })
+  },
+
+  manageArticles() {
+    wx.showActionSheet({
+      itemList: [`查看已保存文章 (${this.data.articleCount})`, '清空所有文章'],
+      success: (res) => {
+        if (res.tapIndex === 1) {
+          wx.showModal({
+            title: '确认清空',
+            content: `确定要清空所有 ${this.data.articleCount} 篇已保存的文章吗？`,
+            success: (modalRes) => {
+              if (modalRes.confirm) {
+                storageManager.remove('local_articles')
+                wx.showToast({ title: '已清空', icon: 'success' })
+                this.loadStorageInfo()
+              }
+            }
+          })
+        }
+      }
+    })
+  },
+
+  manageWords() {
+    wx.showActionSheet({
+      itemList: [`查看已保存单词 (${this.data.wordCount})`, '清空所有单词'],
+      success: (res) => {
+        if (res.tapIndex === 1) {
+          wx.showModal({
+            title: '确认清空',
+            content: `确定要清空所有 ${this.data.wordCount} 个已保存的单词吗？`,
+            success: (modalRes) => {
+              if (modalRes.confirm) {
+                storageManager.remove('local_words')
+                wx.showToast({ title: '已清空', icon: 'success' })
+                this.loadStorageInfo()
+              }
+            }
+          })
+        }
+      }
+    })
+  },
+
+  manageBooks() {
+    wx.showActionSheet({
+      itemList: [`查看已保存书籍 (${this.data.bookCount})`, '清空所有书籍'],
+      success: (res) => {
+        if (res.tapIndex === 1) {
+          wx.showModal({
+            title: '确认清空',
+            content: `确定要清空所有 ${this.data.bookCount} 本已保存的书籍吗？`,
+            success: (modalRes) => {
+              if (modalRes.confirm) {
+                storageManager.remove('local_books')
+                wx.showToast({ title: '已清空', icon: 'success' })
+                this.loadStorageInfo()
+              }
+            }
+          })
+        }
+      }
+    })
+  },
+
+  formatSize(bytes: number): string {
+    return storageManager.formatSize(bytes)
   },
 
   showAbout() {

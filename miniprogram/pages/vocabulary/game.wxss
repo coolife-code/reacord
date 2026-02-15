@@ -22,6 +22,34 @@
   color: #1E3A5F;
 }
 
+.timer-section {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.timer-label {
+  font-size: 14px;
+  color: #666666;
+}
+
+.timer-value {
+  font-size: 24px;
+  font-weight: bold;
+  color: #1E3A5F;
+  font-family: 'Courier New', monospace;
+}
+
+.timer-value.warning {
+  color: #E74C3C;
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
 .type-selector {
   display: flex;
   gap: 8px;
@@ -112,6 +140,12 @@
 .game-over-score {
   font-size: 18px;
   color: #666666;
+  margin-bottom: 8px;
+}
+
+.game-over-pairs {
+  font-size: 14px;
+  color: #999999;
 }
 
 .start-section {

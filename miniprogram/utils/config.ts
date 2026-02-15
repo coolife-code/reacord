@@ -35,3 +35,29 @@ export const RadiusConfig = {
   buttonRect: 4,
   popup: 12
 }
+
+export const StorageKeys = {
+  ARTICLES: 'local_articles',
+  WORDS: 'local_words',
+  BOOKS: 'local_books',
+  CACHE_PREFIX: 'cache_',
+  SYNC_QUEUE: 'sync_queue',
+  BOOK_PROGRESS: 'book_progress'
+} as const
+
+export const CacheConfig = {
+  ARTICLE_LIST: 5 * 60 * 1000,
+  ARTICLE_DETAIL: 30 * 60 * 1000,
+  WORD_LIST: 10 * 60 * 1000,
+  WORD_DETAIL: 30 * 60 * 1000,
+  BOOK_LIST: 10 * 60 * 1000,
+  BOOK_DETAIL: 60 * 60 * 1000,
+  RECOMMEND: 5 * 60 * 1000
+} as const
+
+export const StorageLimit = {
+  MAX_CACHE_SIZE: 10 * 1024 * 1024,
+  MAX_ARTICLES: 100,
+  MAX_WORDS: 1000,
+  MAX_BOOKS: 50
+} as const
