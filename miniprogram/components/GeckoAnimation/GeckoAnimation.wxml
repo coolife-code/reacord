@@ -1,0 +1,83 @@
+<view class="gecko-container">
+  <!-- 壁虎主体 -->
+  <view class="gecko-wrapper" style="transform: translateX({{positionX}}px) translateY({{positionY}}px) rotate({{rotation}}deg);">
+    <!-- 尾巴 -->
+    <view class="gecko-tail {{isMoving ? 'tail-wag' : ''}}">
+      <view class="tail-segment tail-1"></view>
+      <view class="tail-segment tail-2"></view>
+      <view class="tail-segment tail-3"></view>
+      <view class="tail-segment tail-4"></view>
+      <view class="tail-segment tail-5"></view>
+    </view>
+    
+    <!-- 身体 -->
+    <view class="gecko-body">
+      <!-- 背部纹理 -->
+      <view class="body-pattern">
+        <view class="pattern-dot dot-1"></view>
+        <view class="pattern-dot dot-2"></view>
+        <view class="pattern-dot dot-3"></view>
+        <view class="pattern-dot dot-4"></view>
+      </view>
+    </view>
+    
+    <!-- 头部 -->
+    <view class="gecko-head">
+      <!-- 眼睛 -->
+      <view class="eye eye-left">
+        <view class="eye-socket">
+          <view class="eye-ball {{isBlinking ? 'blink' : ''}}">
+            <view class="pupil"></view>
+          </view>
+        </view>
+      </view>
+      <view class="eye eye-right">
+        <view class="eye-socket">
+          <view class="eye-ball {{isBlinking ? 'blink' : ''}}">
+            <view class="pupil"></view>
+          </view>
+        </view>
+      </view>
+      
+      <!-- 嘴巴 -->
+      <view class="mouth"></view>
+      
+      <!-- 鼻孔 -->
+      <view class="nostril nostril-left"></view>
+      <view class="nostril nostril-right"></view>
+    </view>
+    
+    <!-- 腿 -->
+    <view class="leg leg-front-left {{legAnimation.frontLeft}}"></view>
+    <view class="leg leg-front-right {{legAnimation.frontRight}}"></view>
+    <view class="leg leg-back-left {{legAnimation.backLeft}}"></view>
+    <view class="leg leg-back-right {{legAnimation.backRight}}"></view>
+    
+    <!-- 脚趾 -->
+    <view class="toes toes-front-left {{legAnimation.frontLeft}}">
+      <view class="toe"></view>
+      <view class="toe"></view>
+      <view class="toe"></view>
+    </view>
+    <view class="toes toes-front-right {{legAnimation.frontRight}}">
+      <view class="toe"></view>
+      <view class="toe"></view>
+      <view class="toe"></view>
+    </view>
+    <view class="toes toes-back-left {{legAnimation.backLeft}}">
+      <view class="toe"></view>
+      <view class="toe"></view>
+      <view class="toe"></view>
+    </view>
+    <view class="toes toes-back-right {{legAnimation.backRight}}">
+      <view class="toe"></view>
+      <view class="toe"></view>
+      <view class="toe"></view>
+    </view>
+  </view>
+  
+  <!-- 提示文字 -->
+  <view class="hint-text" wx:if="{{showHint}}">
+    <text>书架功能开发中...</text>
+  </view>
+</view>

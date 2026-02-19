@@ -1,0 +1,410 @@
+/* 壁虎动画组件 - 极简黑白风格 */
+
+.gecko-container {
+  position: relative;
+  width: 100%;
+  height: 400px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: linear-gradient(180deg, #FAFAFA 0%, #F5F5F5 100%);
+}
+
+/* 壁虎主体包装器 */
+.gecko-wrapper {
+  position: relative;
+  width: 120px;
+  height: 80px;
+  transition: transform 0.3s ease-out;
+}
+
+/* 身体 */
+.gecko-body {
+  position: absolute;
+  left: 30px;
+  top: 25px;
+  width: 60px;
+  height: 35px;
+  background: #1a1a1a;
+  border-radius: 50% 50% 45% 45%;
+  z-index: 2;
+}
+
+/* 背部纹理 */
+.body-pattern {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+
+.pattern-dot {
+  position: absolute;
+  background: #333;
+  border-radius: 50%;
+}
+
+.dot-1 {
+  width: 4px;
+  height: 4px;
+  left: 15px;
+  top: 8px;
+}
+
+.dot-2 {
+  width: 3px;
+  height: 3px;
+  left: 35px;
+  top: 10px;
+}
+
+.dot-3 {
+  width: 4px;
+  height: 4px;
+  left: 25px;
+  top: 20px;
+}
+
+.dot-4 {
+  width: 3px;
+  height: 3px;
+  left: 45px;
+  top: 18px;
+}
+
+/* 头部 */
+.gecko-head {
+  position: absolute;
+  left: 75px;
+  top: 20px;
+  width: 40px;
+  height: 45px;
+  background: #1a1a1a;
+  border-radius: 50% 50% 45% 45%;
+  z-index: 3;
+}
+
+/* 眼睛 */
+.eye {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  top: 8px;
+}
+
+.eye-left {
+  left: 2px;
+}
+
+.eye-right {
+  right: 2px;
+}
+
+.eye-socket {
+  width: 100%;
+  height: 100%;
+  background: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.eye-ball {
+  width: 12px;
+  height: 12px;
+  background: #fff;
+  border-radius: 50%;
+  position: relative;
+  transition: transform 0.1s;
+}
+
+.eye-ball.blink {
+  transform: scaleY(0.1);
+}
+
+.pupil {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: #000;
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* 嘴巴 */
+.mouth {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 12px;
+  height: 3px;
+  background: #333;
+  border-radius: 0 0 50% 50%;
+}
+
+/* 鼻孔 */
+.nostril {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: #444;
+  border-radius: 50%;
+  top: 28px;
+}
+
+.nostril-left {
+  left: 12px;
+}
+
+.nostril-right {
+  right: 12px;
+}
+
+/* 尾巴 */
+.gecko-tail {
+  position: absolute;
+  left: 5px;
+  top: 35px;
+  z-index: 1;
+}
+
+.tail-segment {
+  position: absolute;
+  background: #1a1a1a;
+  border-radius: 50%;
+}
+
+.tail-1 {
+  width: 25px;
+  height: 20px;
+  left: 0;
+  top: 0;
+}
+
+.tail-2 {
+  width: 20px;
+  height: 16px;
+  left: -12px;
+  top: 5px;
+}
+
+.tail-3 {
+  width: 16px;
+  height: 12px;
+  left: -22px;
+  top: 10px;
+}
+
+.tail-4 {
+  width: 12px;
+  height: 10px;
+  left: -30px;
+  top: 15px;
+}
+
+.tail-5 {
+  width: 8px;
+  height: 8px;
+  left: -36px;
+  top: 20px;
+}
+
+/* 尾巴摆动动画 */
+.tail-wag .tail-1 {
+  animation: tailWag1 0.8s ease-in-out infinite;
+}
+
+.tail-wag .tail-2 {
+  animation: tailWag2 0.8s ease-in-out infinite 0.1s;
+}
+
+.tail-wag .tail-3 {
+  animation: tailWag3 0.8s ease-in-out infinite 0.2s;
+}
+
+.tail-wag .tail-4 {
+  animation: tailWag4 0.8s ease-in-out infinite 0.3s;
+}
+
+.tail-wag .tail-5 {
+  animation: tailWag5 0.8s ease-in-out infinite 0.4s;
+}
+
+@keyframes tailWag1 {
+  0%, 100% { transform: rotate(0deg) translateX(0); }
+  50% { transform: rotate(-5deg) translateX(-2px); }
+}
+
+@keyframes tailWag2 {
+  0%, 100% { transform: rotate(0deg) translateX(0); }
+  50% { transform: rotate(-8deg) translateX(-3px); }
+}
+
+@keyframes tailWag3 {
+  0%, 100% { transform: rotate(0deg) translateX(0); }
+  50% { transform: rotate(-12deg) translateX(-4px); }
+}
+
+@keyframes tailWag4 {
+  0%, 100% { transform: rotate(0deg) translateX(0); }
+  50% { transform: rotate(-15deg) translateX(-5px); }
+}
+
+@keyframes tailWag5 {
+  0%, 100% { transform: rotate(0deg) translateX(0); }
+  50% { transform: rotate(-20deg) translateX(-6px); }
+}
+
+/* 腿 */
+.leg {
+  position: absolute;
+  width: 4px;
+  height: 18px;
+  background: #1a1a1a;
+  border-radius: 2px;
+  z-index: 1;
+}
+
+.leg-front-left {
+  left: 70px;
+  top: 55px;
+  transform: rotate(-30deg);
+  transform-origin: top center;
+}
+
+.leg-front-right {
+  left: 85px;
+  top: 55px;
+  transform: rotate(30deg);
+  transform-origin: top center;
+}
+
+.leg-back-left {
+  left: 35px;
+  top: 55px;
+  transform: rotate(-30deg);
+  transform-origin: top center;
+}
+
+.leg-back-right {
+  left: 50px;
+  top: 55px;
+  transform: rotate(30deg);
+  transform-origin: top center;
+}
+
+/* 腿部动画 */
+.leg.step {
+  animation: legStep 0.4s ease-in-out;
+}
+
+@keyframes legStep {
+  0%, 100% { transform: rotate(var(--base-rotation)) translateY(0); }
+  50% { transform: rotate(var(--base-rotation)) translateY(-5px) rotate(10deg); }
+}
+
+.leg-front-left.step {
+  --base-rotation: -30deg;
+}
+
+.leg-front-right.step {
+  --base-rotation: 30deg;
+}
+
+.leg-back-left.step {
+  --base-rotation: -30deg;
+}
+
+.leg-back-right.step {
+  --base-rotation: 30deg;
+}
+
+/* 脚趾 */
+.toes {
+  position: absolute;
+  z-index: 1;
+}
+
+.toe {
+  position: absolute;
+  width: 2px;
+  height: 6px;
+  background: #1a1a1a;
+  border-radius: 1px;
+}
+
+.toes-front-left {
+  left: 62px;
+  top: 68px;
+}
+
+.toes-front-left .toe:nth-child(1) { transform: rotate(-45deg); left: 0; }
+.toes-front-left .toe:nth-child(2) { transform: rotate(-60deg); left: 3px; top: -2px; }
+.toes-front-left .toe:nth-child(3) { transform: rotate(-30deg); left: -2px; top: 1px; }
+
+.toes-front-right {
+  left: 88px;
+  top: 68px;
+}
+
+.toes-front-right .toe:nth-child(1) { transform: rotate(45deg); left: 0; }
+.toes-front-right .toe:nth-child(2) { transform: rotate(60deg); left: -3px; top: -2px; }
+.toes-front-right .toe:nth-child(3) { transform: rotate(30deg); left: 2px; top: 1px; }
+
+.toes-back-left {
+  left: 27px;
+  top: 68px;
+}
+
+.toes-back-left .toe:nth-child(1) { transform: rotate(-45deg); left: 0; }
+.toes-back-left .toe:nth-child(2) { transform: rotate(-60deg); left: 3px; top: -2px; }
+.toes-back-left .toe:nth-child(3) { transform: rotate(-30deg); left: -2px; top: 1px; }
+
+.toes-back-right {
+  left: 53px;
+  top: 68px;
+}
+
+.toes-back-right .toe:nth-child(1) { transform: rotate(45deg); left: 0; }
+.toes-back-right .toe:nth-child(2) { transform: rotate(60deg); left: -3px; top: -2px; }
+.toes-back-right .toe:nth-child(3) { transform: rotate(30deg); left: 2px; top: 1px; }
+
+/* 提示文字 */
+.hint-text {
+  margin-top: 40px;
+  text-align: center;
+}
+
+.hint-text text {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 14px;
+  color: #666;
+  letter-spacing: 1px;
+}
+
+/* 呼吸动画 */
+.gecko-body {
+  animation: breathe 2s ease-in-out infinite;
+}
+
+@keyframes breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.02); }
+}
+
+/* 待机状态轻微晃动 */
+.gecko-wrapper:not(.is-moving) {
+  animation: idleSway 3s ease-in-out infinite;
+}
+
+@keyframes idleSway {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-2px) rotate(1deg); }
+  75% { transform: translateY(-1px) rotate(-1deg); }
+}

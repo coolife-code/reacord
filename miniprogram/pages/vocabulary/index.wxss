@@ -75,11 +75,17 @@
 
 .btn-primary {
   background-color: #000000;
+}
+
+.btn-primary .btn-text {
   color: #FFFFFF;
 }
 
 .btn-secondary {
   background-color: #FFFFFF;
+}
+
+.btn-secondary .btn-text {
   color: #000000;
 }
 

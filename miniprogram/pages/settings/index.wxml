@@ -1,7 +1,7 @@
 <view class="container">
   <!-- 页面标题 -->
   <view class="page-header">
-    <view class="page-title">Settings</view>
+    <view class="page-title">设置</view>
   </view>
 
   <!-- 用户信息 -->
@@ -9,19 +9,19 @@
     <view class="user-info" wx:if="{{userInfo.id}}">
       <image class="avatar" src="{{userInfo.avatar || '/assets/default-avatar.png'}}" mode="aspectFill" />
       <view class="user-text">
-        <text class="nickname">{{userInfo.nickname || 'User'}}</text>
+        <text class="nickname">{{userInfo.nickname || '用户'}}</text>
         <text class="user-id">ID: {{userInfo.id}}</text>
       </view>
     </view>
     <view class="user-info" wx:else>
       <view class="avatar-placeholder"></view>
       <view class="user-text">
-        <text class="nickname">Guest</text>
-        <text class="user-id">Not logged in</text>
+        <text class="nickname">访客</text>
+        <text class="user-id">未登录</text>
       </view>
     </view>
     <button class="login-btn {{userInfo.id ? 'btn-secondary' : 'btn-primary'}}" bindtap="login">
-      {{userInfo.id ? 'Switch Account' : 'Sign In'}}
+      {{userInfo.id ? '切换账号' : '登录'}}
     </button>
   </view>
 
@@ -29,20 +29,20 @@
 
   <!-- 复习设置 -->
   <view class="settings-group">
-    <view class="group-title">Study Settings</view>
+    <view class="group-title">学习设置</view>
     <view class="setting-item" bindtap="setDailyGoal">
-      <text class="setting-label">Daily Goal</text>
+      <text class="setting-label">每日目标</text>
       <view class="setting-value">
-        <text>{{dailyGoal}} words</text>
+        <text>{{dailyGoal}} 个单词</text>
         <text class="arrow">→</text>
       </view>
     </view>
     <view class="setting-item">
-      <text class="setting-label">Reminder</text>
+      <text class="setting-label">学习提醒</text>
       <switch checked="{{reminderEnabled}}" bindchange="toggleReminder" color="#000000" />
     </view>
     <view class="setting-item" wx:if="{{reminderEnabled}}">
-      <text class="setting-label">Reminder Time</text>
+      <text class="setting-label">提醒时间</text>
       <picker mode="time" value="{{reminderTime}}" bindchange="setReminderTime">
         <text class="setting-value">{{reminderTime}}</text>
       </picker>
@@ -53,11 +53,11 @@
 
   <!-- 存储管理 -->
   <view class="settings-group">
-    <view class="group-title">Storage</view>
+    <view class="group-title">存储管理</view>
     
     <view class="storage-overview">
       <view class="storage-total">
-        <text class="storage-label">Total Used</text>
+        <text class="storage-label">已用空间</text>
         <text class="storage-value">{{storageInfo.totalSize > 0 ? storageInfo.totalSize + ' B' : '0 B'}}</text>
       </view>
       <view class="storage-bar">
@@ -66,25 +66,25 @@
     </view>
 
     <view class="setting-item" bindtap="manageArticles">
-      <text class="setting-label">Articles</text>
+      <text class="setting-label">文章</text>
       <view class="setting-value">
-        <text>{{articleCount}} saved</text>
+        <text>{{articleCount}} 篇已保存</text>
         <text class="arrow">→</text>
       </view>
     </view>
     
     <view class="setting-item" bindtap="manageWords">
-      <text class="setting-label">Words</text>
+      <text class="setting-label">单词</text>
       <view class="setting-value">
-        <text>{{wordCount}} saved</text>
+        <text>{{wordCount}} 个已保存</text>
         <text class="arrow">→</text>
       </view>
     </view>
     
     <view class="setting-item" bindtap="manageBooks">
-      <text class="setting-label">Books</text>
+      <text class="setting-label">书籍</text>
       <view class="setting-value">
-        <text>{{bookCount}} saved</text>
+        <text>{{bookCount}} 本已保存</text>
         <text class="arrow">→</text>
       </view>
     </view>
@@ -94,23 +94,23 @@
 
   <!-- 其他设置 -->
   <view class="settings-group">
-    <view class="group-title">General</view>
+    <view class="group-title">通用</view>
     <view class="setting-item" bindtap="clearCache">
-      <text class="setting-label">Clear Cache</text>
+      <text class="setting-label">清除缓存</text>
       <text class="arrow">→</text>
     </view>
     <view class="setting-item danger" bindtap="clearAllData">
-      <text class="setting-label">Clear All Data</text>
+      <text class="setting-label">清除所有数据</text>
       <text class="arrow">→</text>
     </view>
     <view class="setting-item" bindtap="showAbout">
-      <text class="setting-label">About</text>
+      <text class="setting-label">关于</text>
       <text class="arrow">→</text>
     </view>
   </view>
 
   <!-- 版本号 -->
   <view class="version">
-    <text>Version 1.0.0</text>
+    <text>版本 1.0.0</text>
   </view>
 </view>
