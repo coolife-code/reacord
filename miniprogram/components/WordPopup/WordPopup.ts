@@ -51,6 +51,8 @@ Component({
           icon: 'success'
         })
         this.triggerEvent('added')
+        // 添加成功后关闭弹窗
+        this.triggerEvent('close')
       } catch (e) {
         wx.showToast({
           title: '添加失败',

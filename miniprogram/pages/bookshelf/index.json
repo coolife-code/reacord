@@ -1,4 +1,5 @@
 {
+  "navigationBarTitleText": "书架",
   "usingComponents": {
     "GeckoAnimation": "../../components/GeckoAnimation/GeckoAnimation"
   }
