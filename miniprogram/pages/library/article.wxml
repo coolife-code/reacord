@@ -2,7 +2,16 @@
   <!-- 文章头部 -->
   <view class="article-header">
     <view class="article-title">{{article.title}}</view>
-    <view class="article-source" wx:if="{{article.source}}">{{article.source}}</view>
+    <view class="article-meta">
+      <view class="article-source" wx:if="{{article.source}}">{{article.source}}</view>
+      <view class="add-library-btn" wx:if="{{!article.in_library}}" bindtap="addToLibrary">
+        <text class="add-icon">+</text>
+        <text class="add-text">加入文库</text>
+      </view>
+      <view class="added-badge" wx:else>
+        <text class="added-text">已收藏</text>
+      </view>
+    </view>
   </view>
   
   <view class="divider-thick"></view>

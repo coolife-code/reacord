@@ -61,3 +61,55 @@ export function put<T>(url: string, data?: Record<string, unknown>): Promise<T> 
 export function del<T>(url: string, data?: Record<string, unknown>): Promise<T> {
   return request<T>({ url, method: 'DELETE', data })
 }
+
+export function upload<T>(
+  url: string,
+  filePath: string,
+  options: {
+    name: string
+    formData?: Record<string, string>
+    header?: Record<string, string>
+  }
+): Promise<T> {
+  const token = getToken()
+  const header: Record<string, string> = {
+    ...options.header,
+  }
+  if (token) {
+    header['Authorization'] = `Bearer ${token}`
+  }
+
+  return new Promise((resolve, reject) => {
+    wx.uploadFile({
+      url: `${AppConfig.baseUrl}${url}`,
+      filePath,
+      name: options.name,
+      formData: options.formData,
+      header,
+      success: (res) => {
+        if (res.statusCode === 200) {
+          try {
+            const data = JSON.parse(res.data)
+            resolve(data as T)
+          } catch {
+            resolve(res.data as unknown as T)
+          }
+        } else if (res.statusCode === 401) {
+          wx.removeStorageSync('token')
+          wx.reLaunch({ url: '/pages/library/index' })
+          reject(new Error('未授权，请重新登录'))
+        } else {
+          try {
+            const data = JSON.parse(res.data)
+            reject(new Error(data.message || '上传失败'))
+          } catch {
+            reject(new Error('上传失败'))
+          }
+        }
+      },
+      fail: (err) => {
+        reject(new Error(err.errMsg || '上传失败'))
+      },
+    })
+  })
+}

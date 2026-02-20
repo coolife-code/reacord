@@ -1,26 +1,167 @@
-<view class="container">
-  <view class="book-header">
-    <view class="book-title">{{book.title}}</view>
-    <view class="book-author">{{book.author}}</view>
+<view class="read-page theme-{{theme}}" bind:tap="toggleControls">
+  <!-- Loading -->
+  <view wx:if="{{isLoading}}" class="loading-container">
+    <view class="loading">加载中...</view>
   </view>
-  
-  <view class="divider"></view>
-  
-  <article-content 
-    content="{{book.content}}"
-    highlightWords="{{highlightWords}}"
-    bind:wordtap="onWordTap"
-    bind:longpress="onLongPress" />
+
+  <!-- Content -->
+  <scroll-view
+    wx:else
+    class="content-scroll"
+    scroll-y
+    enable-back-to-top
+    bindscrolltolower="onScrollToLower"
+  >
+    <view class="chapter-title">{{chapterTitle}}</view>
+    
+    <content-renderer
+      content="{{content}}"
+      highlightWords="{{highlightWords}}"
+      fontSize="{{fontSize}}"
+      lineHeight="{{lineHeight}}"
+      theme="{{theme}}"
+      bind:wordtap="onWordTap"
+      bind:longpress="onLongPress"
+    ></content-renderer>
+
+    <!-- Load More -->
+    <view wx:if="{{isLoadingMore}}" class="loading-more">加载更多...</view>
+    <view wx:if="{{!hasMore && !isLoadingMore}}" class="chapter-end">本章结束</view>
+  </scroll-view>
+
+  <!-- Top Controls -->
+  <view class="top-controls {{showControls ? 'show' : 'hide'}}">
+    <view class="nav-bar">
+      <view class="back-btn" bind:tap="onBack">
+        <text class="icon">←</text>
+      </view>
+      <view class="book-title">{{book.title}}</view>
+      <view class="chapter-btn" bind:tap="toggleChapterList">
+        <text class="icon">目录</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- Bottom Controls -->
+  <view class="bottom-controls {{showControls ? 'show' : 'hide'}}">
+    <view class="progress-bar">
+      <text class="progress-text">{{readingProgress}}%</text>
+    </view>
+    <view class="control-buttons">
+      <view class="control-btn" bind:tap="onPrevChapter">
+        <text class="btn-text">上一章</text>
+      </view>
+      <view class="control-btn" bind:tap="toggleSettings">
+        <text class="btn-text">设置</text>
+      </view>
+      <view class="control-btn" bind:tap="onNextChapter">
+        <text class="btn-text">下一章</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- Chapter List -->
+  <view wx:if="{{showChapterList}}" class="chapter-list-modal" bind:tap="toggleChapterList">
+    <view class="chapter-list-container" catch:tap="stopPropagation">
+      <view class="chapter-list-header">
+        <text class="header-title">目录</text>
+        <text class="close-btn" bind:tap="toggleChapterList">×</text>
+      </view>
+      <scroll-view class="chapter-list" scroll-y>
+        <view
+          wx:for="{{chapters}}"
+          wx:key="id"
+          class="chapter-item {{currentChapter === item.id ? 'active' : ''}}"
+          data-id="{{item.id}}"
+          bind:tap="onChapterSelect"
+        >
+          <text class="chapter-title-text">{{item.title}}</text>
+          <text class="chapter-word-count">{{item.word_count}}字</text>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+
+  <!-- Settings Panel -->
+  <view wx:if="{{showSettings}}" class="settings-modal" bind:tap="toggleSettings">
+    <view class="settings-container" catch:tap="stopPropagation">
+      <view class="settings-header">
+        <text class="header-title">阅读设置</text>
+        <text class="close-btn" bind:tap="toggleSettings">×</text>
+      </view>
+      
+      <view class="setting-item">
+        <text class="setting-label">字体大小</text>
+        <slider
+          class="setting-slider"
+          min="12"
+          max="24"
+          step="1"
+          value="{{fontSize}}"
+          bindchange="onFontSizeChange"
+        />
+        <text class="setting-value">{{fontSize}}px</text>
+      </view>
+
+      <view class="setting-item">
+        <text class="setting-label">行间距</text>
+        <slider
+          class="setting-slider"
+          min="1.2"
+          max="2.5"
+          step="0.1"
+          value="{{lineHeight}}"
+          bindchange="onLineHeightChange"
+        />
+        <text class="setting-value">{{lineHeight}}</text>
+      </view>
+
+      <view class="setting-item">
+        <text class="setting-label">主题</text>
+        <view class="theme-options">
+          <view
+            class="theme-option {{theme === 'light' ? 'active' : ''}}"
+            data-theme="light"
+            bind:tap="onThemeChange"
+          >
+            <view class="theme-preview theme-light-preview"></view>
+            <text>白天</text>
+          </view>
+          <view
+            class="theme-option {{theme === 'sepia' ? 'active' : ''}}"
+            data-theme="sepia"
+            bind:tap="onThemeChange"
+          >
+            <view class="theme-preview theme-sepia-preview"></view>
+            <text> sepia</text>
+          </view>
+          <view
+            class="theme-option {{theme === 'dark' ? 'active' : ''}}"
+            data-theme="dark"
+            bind:tap="onThemeChange"
+          >
+            <view class="theme-preview theme-dark-preview"></view>
+            <text>夜间</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- Word Popup -->
+  <word-popup
+    wx:if="{{showWordPopup}}"
+    visible="{{showWordPopup}}"
+    word="{{currentWord}}"
+    isInVocabulary="{{isInVocabulary}}"
+    bind:close="closeWordPopup"
+    bind:add="onWordAdded"
+  ></word-popup>
+
+  <!-- Translate Popup -->
+  <sentence-translate
+    wx:if="{{showTranslatePopup}}"
+    sentence="{{currentSentence}}"
+    bind:close="closeTranslatePopup"
+  ></sentence-translate>
 </view>
-
-<word-popup 
-  visible="{{showWordPopup}}"
-  word="{{currentWord}}"
-  isInVocabulary="{{isInVocabulary}}"
-  bind:close="closeWordPopup"
-  bind:added="onWordAdded" />
-
-<sentence-translate
-  visible="{{showTranslatePopup}}"
-  originalText="{{currentSentence}}"
-  bind:close="closeTranslatePopup" />

@@ -1,13 +1,15 @@
 import type { Book } from '../../types'
-import { bookApi } from '../../services/book'
+import { ebookService } from '../../services/ebook'
 
 interface BookshelfData {
   books: Book[]
+  isLoading: boolean
 }
 
 Page<BookshelfData>({
   data: {
-    books: []
+    books: [],
+    isLoading: false,
   },
 
   onLoad() {
@@ -18,12 +20,22 @@ Page<BookshelfData>({
     this.loadBooks()
   },
 
+  onPullDownRefresh() {
+    this.loadBooks().finally(() => {
+      wx.stopPullDownRefresh()
+    })
+  },
+
   async loadBooks() {
     try {
-      const books = await bookApi.getList()
+      this.setData({ isLoading: true })
+      const books = await ebookService.getList(true)
       this.setData({ books })
     } catch (e) {
       console.error('加载书籍列表失败', e)
+      wx.showToast({ title: '加载失败', icon: 'error' })
+    } finally {
+      this.setData({ isLoading: false })
     }
   },
 
@@ -35,7 +47,7 @@ Page<BookshelfData>({
   onBookLongPress(e: WechatMiniprogram.TouchEvent) {
     const id = e.currentTarget.dataset.id
     const title = e.currentTarget.dataset.title
-    
+
     wx.showActionSheet({
       itemList: ['删除书籍'],
       success: (res) => {
@@ -46,17 +58,17 @@ Page<BookshelfData>({
             success: async (modalRes) => {
               if (modalRes.confirm) {
                 try {
-                  await bookApi.delete(id)
+                  await ebookService.deleteBook(id)
                   wx.showToast({ title: '删除成功', icon: 'success' })
                   this.loadBooks()
                 } catch (e) {
                   wx.showToast({ title: '删除失败', icon: 'error' })
                 }
               }
-            }
+            },
           })
         }
-      }
+      },
     })
   },
 
@@ -64,20 +76,30 @@ Page<BookshelfData>({
     wx.chooseMessageFile({
       count: 1,
       type: 'file',
-      extension: ['txt', 'epub'],
+      extension: ['txt'],
       success: async (res) => {
         const file = res.tempFiles[0]
         wx.showLoading({ title: '导入中...' })
         try {
-          await bookApi.import({ title: file.name, file: file.path })
+          const result = await ebookService.importBook(file.path, {
+            title: file.name.replace(/\.txt$/i, ''),
+          })
           wx.hideLoading()
           wx.showToast({ title: '导入成功', icon: 'success' })
           this.loadBooks()
+
+          wx.navigateTo({ url: `/pages/bookshelf/read?id=${result.id}` })
         } catch (e) {
           wx.hideLoading()
-          wx.showToast({ title: '导入失败', icon: 'error' })
+          wx.showToast({
+            title: e instanceof Error ? e.message : '导入失败',
+            icon: 'error',
+          })
         }
-      }
+      },
+      fail: () => {
+        // User cancelled
+      },
     })
-  }
+  },
 })

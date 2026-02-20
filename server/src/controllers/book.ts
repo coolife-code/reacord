@@ -1,74 +1,210 @@
-import { Response } from 'express';
-import { prisma } from '../utils/db.js';
-import { AuthRequest } from '../middlewares/auth.js';
-
-const formatBook = (b: { id: number; userId: number; title: string; author: string | null; cover: string | null; content: string; progress: number; createdAt: Date }) => ({
-  id: b.id,
-  user_id: b.userId,
-  title: b.title,
-  author: b.author,
-  cover: b.cover,
-  content: b.content,
-  progress: b.progress,
-  created_at: b.createdAt,
-});
+import { Response } from 'express'
+import { bookService } from '../services/BookService.js'
+import { AuthRequest } from '../middlewares/auth.js'
 
 export const getBooks = async (req: AuthRequest, res: Response) => {
-  const books = await prisma.book.findMany({
-    where: { userId: req.userId },
-    orderBy: { createdAt: 'desc' },
-  });
-  res.json(books.map(formatBook));
-};
-
-export const getBook = async (req: AuthRequest, res: Response) => {
-  const id = req.params.id as string;
-
-  const book = await prisma.book.findFirst({
-    where: { id: parseInt(id), userId: req.userId },
-  });
-
-  if (!book) {
-    return res.status(404).json({ error: '书籍不存在' });
+  try {
+    const books = await bookService.getBookList(req.userId!)
+    res.json(
+      books.map(b => ({
+        id: b.id,
+        user_id: b.id,
+        title: b.title,
+        author: b.author,
+        cover: b.cover,
+        format: b.format,
+        progress: b.progress,
+        total_words: b.totalWords,
+        total_chars: b.totalChars,
+        created_at: b.createdAt,
+      }))
+    )
+  } catch (error) {
+    console.error('Get books error:', error)
+    res.status(500).json({ error: 'Failed to get books' })
   }
+}
 
-  res.json(formatBook(book));
-};
+export const importBook = async (req: AuthRequest, res: Response) => {
+  try {
+    console.log('Import book - userId:', req.userId)
+    
+    if (!req.userId) {
+      return res.status(401).json({ error: '未登录' })
+    }
 
-export const createBook = async (req: AuthRequest, res: Response) => {
-  const { title, author, content, cover } = req.body;
+    if (!req.file) {
+      return res.status(400).json({ error: 'No file uploaded' })
+    }
 
-  const book = await prisma.book.create({
-    data: {
-      userId: req.userId!,
+    const { title, author } = req.body
+    const fileBuffer = req.file.buffer
+    const originalName = req.file.originalname
+
+    console.log('Import book - userId:', req.userId, 'file:', originalName)
+
+    const result = await bookService.importBook(req.userId, fileBuffer, originalName, {
       title,
       author,
-      content: content || '',
-      cover,
-    },
-  });
+    })
 
-  res.json(formatBook(book));
-};
+    res.json({
+      id: result.id,
+      user_id: req.userId,
+      title: result.title,
+      author: result.author,
+      cover: result.cover,
+      format: result.format,
+      total_chapters: result.totalChapters,
+      total_words: result.totalWords,
+      total_chars: result.totalChars,
+      progress: 0,
+      created_at: new Date(),
+    })
+  } catch (error) {
+    console.error('Import book error:', error)
+    res.status(500).json({ error: error instanceof Error ? error.message : 'Failed to import book' })
+  }
+}
+
+export const getBook = async (req: AuthRequest, res: Response) => {
+  try {
+    const bookId = parseInt(req.params.id)
+    if (isNaN(bookId)) {
+      return res.status(400).json({ error: 'Invalid book ID' })
+    }
+
+    const books = await bookService.getBookList(req.userId!)
+    const book = books.find(b => b.id === bookId)
+
+    if (!book) {
+      return res.status(404).json({ error: 'Book not found' })
+    }
+
+    res.json({
+      id: book.id,
+      user_id: req.userId,
+      title: book.title,
+      author: book.author,
+      cover: book.cover,
+      format: book.format,
+      progress: book.progress,
+      total_words: book.totalWords,
+      created_at: book.createdAt,
+    })
+  } catch (error) {
+    console.error('Get book error:', error)
+    res.status(500).json({ error: 'Failed to get book' })
+  }
+}
+
+export const getBookChapters = async (req: AuthRequest, res: Response) => {
+  try {
+    const bookId = parseInt(req.params.id)
+    if (isNaN(bookId)) {
+      return res.status(400).json({ error: 'Invalid book ID' })
+    }
+
+    const chapters = await bookService.getBookChapters(bookId, req.userId!)
+    res.json({
+      chapters: chapters.map(c => ({
+        id: c.id,
+        title: c.title,
+        word_count: c.wordCount,
+        char_count: c.charCount,
+      })),
+    })
+  } catch (error) {
+    console.error('Get book chapters error:', error)
+    res.status(500).json({ error: error instanceof Error ? error.message : 'Failed to get chapters' })
+  }
+}
+
+export const getBookContent = async (req: AuthRequest, res: Response) => {
+  try {
+    const bookId = parseInt(req.params.id)
+    console.log('Get book content - bookId:', bookId, 'userId:', req.userId)
+    
+    if (isNaN(bookId)) {
+      return res.status(400).json({ error: 'Invalid book ID' })
+    }
+
+    const chapterId = req.query.chapter ? parseInt(req.query.chapter as string) : undefined
+    const chunkId = req.query.chunk ? parseInt(req.query.chunk as string) : undefined
+    console.log('Get book content - chapterId:', chapterId, 'chunkId:', chunkId)
+
+    const content = await bookService.getBookContent(bookId, req.userId!, chapterId, chunkId)
+    console.log('Get book content - success, paragraphs:', content.paragraphs.length)
+    res.json(content)
+  } catch (error) {
+    console.error('Get book content error:', error)
+    res.status(500).json({ error: error instanceof Error ? error.message : 'Failed to get content' })
+  }
+}
 
 export const updateProgress = async (req: AuthRequest, res: Response) => {
-  const id = req.params.id as string;
-  const { progress } = req.body;
+  try {
+    const bookId = parseInt(req.params.id)
+    if (isNaN(bookId)) {
+      return res.status(400).json({ error: 'Invalid book ID' })
+    }
 
-  const book = await prisma.book.update({
-    where: { id: parseInt(id) },
-    data: { progress },
-  });
+    const { chapter_id, paragraph_id, char_offset, percentage } = req.body
 
-  res.json(formatBook(book));
-};
+    await bookService.updateReadingProgress(bookId, req.userId!, {
+      chapterId: chapter_id,
+      paragraphId: paragraph_id || 0,
+      charOffset: char_offset || 0,
+      percentage: percentage || 0,
+    })
+
+    res.json({ success: true })
+  } catch (error) {
+    console.error('Update progress error:', error)
+    res.status(500).json({ error: error instanceof Error ? error.message : 'Failed to update progress' })
+  }
+}
+
+export const getProgress = async (req: AuthRequest, res: Response) => {
+  try {
+    const bookId = parseInt(req.params.id)
+    if (isNaN(bookId)) {
+      return res.status(400).json({ error: 'Invalid book ID' })
+    }
+
+    const progress = await bookService.getReadingProgress(bookId, req.userId!)
+    if (!progress) {
+      return res.json({
+        chapter_id: 0,
+        paragraph_id: 0,
+        char_offset: 0,
+        percentage: 0,
+      })
+    }
+
+    res.json({
+      chapter_id: progress.chapterId,
+      paragraph_id: progress.paragraphId,
+      char_offset: progress.charOffset,
+      percentage: progress.percentage,
+    })
+  } catch (error) {
+    console.error('Get progress error:', error)
+    res.status(500).json({ error: 'Failed to get progress' })
+  }
+}
 
 export const deleteBook = async (req: AuthRequest, res: Response) => {
-  const id = req.params.id as string;
+  try {
+    const bookId = parseInt(req.params.id)
+    if (isNaN(bookId)) {
+      return res.status(400).json({ error: 'Invalid book ID' })
+    }
 
-  await prisma.book.delete({
-    where: { id: parseInt(id) },
-  });
-
-  res.json({ success: true });
-};
+    await bookService.deleteBook(bookId, req.userId!)
+    res.json({ success: true })
+  } catch (error) {
+    console.error('Delete book error:', error)
+    res.status(500).json({ error: error instanceof Error ? error.message : 'Failed to delete book' })
+  }
+}

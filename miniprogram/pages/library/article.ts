@@ -24,6 +24,7 @@ interface ArticleData {
     content: string
     url: string
     created_at: string
+    in_library?: boolean
   }
   highlightWords: string[]
   showWordPopup: boolean
@@ -132,5 +133,16 @@ Page<ArticleData>({
 
   closeTranslatePopup() {
     this.setData({ showTranslatePopup: false })
+  },
+
+  async addToLibrary() {
+    try {
+      await articleApi.addToLibrary(this.data.article.id)
+      this.setData({ 'article.in_library': true })
+      wx.showToast({ title: '已加入文库', icon: 'success' })
+    } catch (e) {
+      console.error('Add to library error:', e)
+      wx.showToast({ title: '添加失败', icon: 'error' })
+    }
   }
 })

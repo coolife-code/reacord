@@ -83,18 +83,53 @@ model UserArticle {
 }
 
 model Book {
-  id        Int      @id @default(autoincrement())
-  userId    Int      @map("user_id")
-  title     String   @db.VarChar(255)
-  author    String?  @db.VarChar(128)
-  cover     String?  @db.VarChar(255)
-  content   String   @db.LongText
-  progress  Int      @default(0)
-  createdAt DateTime @default(now()) @map("created_at")
+  id          Int      @id @default(autoincrement())
+  userId      Int      @map("user_id")
+  title       String   @db.VarChar(255)
+  author      String?  @db.VarChar(128)
+  cover       String?  @db.VarChar(255)
+  format      String   @db.VarChar(16)   // txt, epub, pdf
+  totalWords  Int      @default(0) @map("total_words")
+  totalChars  Int      @default(0) @map("total_chars")
+  progress    Int      @default(0)
+  createdAt   DateTime @default(now()) @map("created_at")
 
-  user User @relation(fields: [userId], references: [id])
+  chapters    BookChapter[]
+  progressRecord BookReadingProgress?
+  user        User     @relation(fields: [userId], references: [id])
 
   @@map("books")
+}
+
+model BookChapter {
+  id           Int      @id @default(autoincrement())
+  bookId       Int      @map("book_id")
+  chapterIndex Int      @map("chapter_index")
+  title        String   @db.VarChar(255)
+  wordCount    Int      @default(0) @map("word_count")
+  charCount    Int      @default(0) @map("char_count")
+  content      String   @db.LongText    // JSON 格式存储段落
+
+  book         Book     @relation(fields: [bookId], references: [id], onDelete: Cascade)
+
+  @@index([bookId, chapterIndex])
+  @@map("book_chapters")
+}
+
+model BookReadingProgress {
+  id           Int      @id @default(autoincrement())
+  userId       Int      @map("user_id")
+  bookId       Int      @unique @map("book_id")
+  chapterId    Int      @default(0) @map("chapter_id")
+  paragraphId  Int      @default(0) @map("paragraph_id")
+  charOffset   Int      @default(0) @map("char_offset")
+  percentage   Int      @default(0)
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  book Book @relation(fields: [bookId], references: [id], onDelete: Cascade)
+
+  @@index([userId, bookId])
+  @@map("book_reading_progress")
 }
 
 model GameRecord {

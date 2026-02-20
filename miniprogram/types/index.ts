@@ -57,6 +57,7 @@ export interface Book {
   author: string
   cover: string
   content: string
+  format?: string
   progress: number
   created_at: string
 }

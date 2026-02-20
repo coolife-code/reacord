@@ -1,7 +1,7 @@
 {
   "navigationBarTitleText": "阅读",
   "usingComponents": {
-    "article-content": "/components/ArticleContent/ArticleContent",
+    "content-renderer": "/components/ContentRenderer/ContentRenderer",
     "word-popup": "/components/WordPopup/WordPopup",
     "sentence-translate": "/components/SentenceTranslate/SentenceTranslate"
   }

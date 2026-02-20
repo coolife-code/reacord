@@ -70,10 +70,13 @@ Page<RecommendData>({
 
   async addToLibrary(e: WechatMiniprogram.TouchEvent) {
     const articleId = e.currentTarget.dataset.id
+    console.log('Adding to library, articleId:', articleId)
     try {
-      await articleApi.addToLibrary(articleId)
+      const result = await articleApi.addToLibrary(articleId)
+      console.log('Add to library result:', result)
       wx.showToast({ title: '已加入文库', icon: 'success' })
     } catch (e) {
+      console.error('Add to library error:', e)
       wx.showToast({ title: '添加失败', icon: 'error' })
     }
   }

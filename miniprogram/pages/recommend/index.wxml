@@ -24,7 +24,6 @@
           wx:for="{{recommendations}}"
           wx:key="id"
           bindtap="readArticle"
-          bindlongpress="onArticleLongPress"
           data-id="{{item.id}}">
       <view class="article-content">
         <view class="article-title">{{item.title}}</view>

@@ -1,0 +1,21 @@
+<view class="content-renderer theme-{{theme}}" style="font-size: {{fontSize}}px; line-height: {{lineHeight}};">
+  <view 
+    wx:for="{{paragraphs}}" 
+    wx:key="id"
+    class="paragraph paragraph-{{item.type}}"
+    data-index="{{index}}"
+    bind:longpress="onParagraphLongPress"
+    bind:tap="onParagraphTap"
+  >
+    <text 
+      wx:for="{{item.segments}}" 
+      wx:for-item="seg"
+      wx:key="id"
+      class="segment segment-{{seg.type}} {{seg.highlight ? 'highlight' : ''}} {{seg.type === 'word' ? 'word-segment' : ''}}"
+      style="{{seg.highlight ? 'background-color: ' + seg.highlightColor : ''}}"
+      data-word="{{seg.content}}"
+      data-type="{{seg.type}}"
+      catch:tap="onSegmentTap"
+    >{{seg.content}}</text>
+  </view>
+</view>
