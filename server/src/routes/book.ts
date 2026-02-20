@@ -21,7 +21,9 @@ const upload = multer({
   },
   fileFilter: (req, file, cb) => {
     const allowedTypes = ['text/plain', 'application/epub+zip']
-    if (allowedTypes.includes(file.mimetype) || file.originalname.endsWith('.txt')) {
+    if (allowedTypes.includes(file.mimetype) || 
+        file.originalname.endsWith('.txt') ||
+        file.originalname.endsWith('.epub')) {
       cb(null, true)
     } else {
       cb(new Error('Only .txt and .epub files are allowed'))

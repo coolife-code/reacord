@@ -19,6 +19,8 @@ interface ReadData {
   chapters: Array<{ id: number; title: string; word_count: number }>
   currentChapter: number
   currentChunk: number
+  nextChapterId?: number
+  nextChunkId?: number
   content: ContentParagraph[]
   chapterTitle: string
   hasMore: boolean
@@ -141,6 +143,8 @@ Page<ReadData>({
         currentChapter: response.chapterId,
         currentChunk: response.chunkId,
         hasMore: response.hasMore,
+        nextChunkId: response.nextChunkId,
+        nextChapterId: response.nextChapterId,
       })
 
       if (!append) {
@@ -160,7 +164,10 @@ Page<ReadData>({
   async loadMoreContent() {
     if (this.data.isLoadingMore || !this.data.hasMore) return
 
-    await this.loadContent(this.data.currentChapter, this.data.currentChunk + 1, true)
+    const nextChapterId = this.data.nextChapterId !== undefined ? this.data.nextChapterId : this.data.currentChapter
+    const nextChunkId = this.data.nextChunkId !== undefined ? this.data.nextChunkId : this.data.currentChunk + 1
+
+    await this.loadContent(nextChapterId, nextChunkId, true)
   },
 
   loadHighlightWords() {

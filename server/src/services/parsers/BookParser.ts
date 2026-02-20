@@ -121,7 +121,17 @@ export class ParserFactory {
   }
 
   static getParser(fileBuffer: Buffer): BookParser | null {
-    return ParserFactory.parsers.find(parser => parser.detectFormat(fileBuffer)) || null
+    console.log('ParserFactory - Looking for parser, file buffer length:', fileBuffer.length)
+    console.log('ParserFactory - Available parsers:', ParserFactory.parsers.map(p => p.format))
+    
+    for (const parser of ParserFactory.parsers) {
+      const detected = parser.detectFormat(fileBuffer)
+      console.log(`ParserFactory - ${parser.format} detectFormat:`, detected)
+      if (detected) {
+        return parser
+      }
+    }
+    return null
   }
 
   static getParserByExtension(extension: string): BookParser | null {

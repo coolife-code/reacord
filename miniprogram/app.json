@@ -17,6 +17,10 @@
     "navigationBarBackgroundColor": "#FFFFFF",
     "backgroundColor": "#FFFFFF"
   },
+  "networkTimeout": {
+    "request": 10000,
+    "downloadFile": 10000
+  },
   "tabBar": {
     "color": "#BBBBBB",
     "selectedColor": "#000000",

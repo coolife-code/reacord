@@ -36,10 +36,18 @@ Component({
       if (this.properties.word.audio_url) {
         const innerAudioContext = wx.createInnerAudioContext()
         innerAudioContext.src = this.properties.word.audio_url
-        innerAudioContext.play()
+        
+        innerAudioContext.onError((err) => {
+          console.error('Audio play error:', err)
+          // 静默失败，不显示错误提示
+          innerAudioContext.destroy()
+        })
+        
         innerAudioContext.onEnded(() => {
           innerAudioContext.destroy()
         })
+        
+        innerAudioContext.play()
       }
     },
 

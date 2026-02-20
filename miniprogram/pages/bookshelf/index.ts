@@ -76,13 +76,14 @@ Page<BookshelfData>({
     wx.chooseMessageFile({
       count: 1,
       type: 'file',
-      extension: ['txt'],
+      extension: ['txt', 'epub'],
       success: async (res) => {
         const file = res.tempFiles[0]
-        wx.showLoading({ title: '导入中...' })
+        const isEpub = file.name.toLowerCase().endsWith('.epub')
+        wx.showLoading({ title: isEpub ? '解析 EPUB 中...' : '导入中...' })
         try {
           const result = await ebookService.importBook(file.path, {
-            title: file.name.replace(/\.txt$/i, ''),
+            title: file.name.replace(/\.(txt|epub)$/i, ''),
           })
           wx.hideLoading()
           wx.showToast({ title: '导入成功', icon: 'success' })

@@ -41,6 +41,12 @@ export class TxtParser extends BookParser {
   readonly supportedExtensions = ['txt', 'text']
 
   detectFormat(fileBuffer: Buffer): boolean {
+    // 首先检查是否是 ZIP 文件（EPUB），如果是则返回 false
+    const zipSignature = Buffer.from([0x50, 0x4b, 0x03, 0x04])
+    if (fileBuffer.length >= 4 && fileBuffer.slice(0, 4).equals(zipSignature)) {
+      return false
+    }
+
     const sample = fileBuffer.slice(0, 1024)
 
     const nullBytes = sample.filter(b => b === 0).length

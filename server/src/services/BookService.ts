@@ -1,9 +1,11 @@
 import { prisma } from '../utils/db.js'
 import { ParserFactory, ParsedBook, ContentChunk } from './parsers/BookParser.js'
 import { TxtParser } from './parsers/TxtParser.js'
+import { EpubParser } from './parsers/EpubParser.js'
 import { ChunkGenerator, ChapterChunks } from './ChunkGenerator.js'
 
 ParserFactory.register(new TxtParser())
+ParserFactory.register(new EpubParser())
 
 export interface ImportBookResult {
   id: number
@@ -57,12 +59,23 @@ class BookService {
     originalName: string,
     metadata?: { title?: string; author?: string }
   ): Promise<ImportBookResult> {
+    console.log('Import book - file size:', fileBuffer.length, 'originalName:', originalName)
+    
     const parser = ParserFactory.getParser(fileBuffer)
+    console.log('Import book - parser found:', parser?.format || 'none')
+    
     if (!parser) {
       throw new Error('Unsupported file format')
     }
 
+    console.log('Import book - parsing...')
     const parsedBook = await parser.parse(fileBuffer, { detectEncoding: true })
+    console.log('Import book - parsed:', {
+      title: parsedBook.title,
+      author: parsedBook.author,
+      chapters: parsedBook.chapters.length,
+      totalWords: parsedBook.totalWords,
+    })
 
     if (metadata?.title) {
       parsedBook.title = metadata.title
@@ -222,6 +235,8 @@ class BookService {
       chapterId: targetChunk.chapterId,
       chapterTitle,
       hasMore: nextChunk !== null,
+      nextChunkId: nextChunk?.id,
+      nextChapterId: nextChunk?.chapterId,
       paragraphs: targetChunk.paragraphs.map(p => ({
         id: p.id,
         type: p.type,
