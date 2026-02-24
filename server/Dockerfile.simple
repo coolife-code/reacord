@@ -1,0 +1,26 @@
+# 简单 Dockerfile - 使用预编译的代码
+FROM node:20-alpine
+
+WORKDIR /app
+
+# 安装必要的系统依赖
+RUN apk add --no-cache openssl
+
+# 复制 package.json 和 package-lock.json
+COPY package*.json ./
+COPY prisma ./prisma/
+
+# 安装所有依赖（包括开发依赖）
+RUN npm ci
+
+# 生成 Prisma Client
+RUN npx prisma generate
+
+# 复制源代码
+COPY . .
+
+# 暴露端口
+EXPOSE 3000
+
+# 启动命令（开发模式，使用 tsx）
+CMD ["npx", "tsx", "src/app.ts"]

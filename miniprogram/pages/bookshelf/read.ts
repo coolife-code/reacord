@@ -200,7 +200,7 @@ Page<ReadData>({
     try {
       const progress: ReadingProgress = {
         chapter_id: this.data.currentChapter,
-        paragraph_id: this.data.content[0]?.id || 0,
+        paragraph_id: (this.data.content[0] && this.data.content[0].id) || 0,
         char_offset: 0,
         percentage: this.calculateProgress(),
       }

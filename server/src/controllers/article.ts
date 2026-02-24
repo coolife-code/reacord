@@ -137,7 +137,7 @@ export const createArticle = async (req: AuthRequest, res: Response) => {
     const crawled = await crawlerService.importArticle(url);
     console.log('Crawled article:', { title: crawled.title, contentLength: crawled.content.length });
 
-    let article = await prisma.article.findUnique({
+    let article = await prisma.article.findFirst({
       where: { url },
     });
 

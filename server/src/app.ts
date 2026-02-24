@@ -99,11 +99,15 @@ cron.schedule('0 8 * * *', async () => {
   await bailianService.generateDailyRecommend();
 });
 
-const server = app.listen(env.port, '0.0.0.0', async () => {
+const server = app.listen(env.port, '0.0.0.0', () => {
   console.log(`Server running on port ${env.port}`);
   
-  // 服务器启动时检查当天推荐
-  await checkAndGenerateDailyRecommend();
+  // 服务器启动后异步检查当天推荐（不阻塞启动）
+  setTimeout(() => {
+    checkAndGenerateDailyRecommend().catch(err => {
+      console.error('Daily recommendation check failed:', err);
+    });
+  }, 5000);
 });
 
 process.on('SIGTERM', async () => {

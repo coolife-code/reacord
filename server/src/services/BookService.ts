@@ -1,5 +1,6 @@
 import { prisma } from '../utils/db.js'
-import { ParserFactory, ParsedBook, ContentChunk } from './parsers/BookParser.js'
+import { ParserFactory, ParsedBook } from './parsers/BookParser.js'
+import { ContentChunk } from './ChunkGenerator.js'
 import { TxtParser } from './parsers/TxtParser.js'
 import { EpubParser } from './parsers/EpubParser.js'
 import { ChunkGenerator, ChapterChunks } from './ChunkGenerator.js'
@@ -30,6 +31,8 @@ export interface ContentChunkResponse {
   chapterId: number
   chapterTitle: string
   hasMore: boolean
+  nextChunkId?: number
+  nextChapterId?: number
   paragraphs: Array<{
     id: number
     type: string
@@ -237,11 +240,11 @@ class BookService {
       hasMore: nextChunk !== null,
       nextChunkId: nextChunk?.id,
       nextChapterId: nextChunk?.chapterId,
-      paragraphs: targetChunk.paragraphs.map(p => ({
+      paragraphs: targetChunk.paragraphs.map((p: any) => ({
         id: p.id,
         type: p.type,
         content: p.content,
-        segments: p.segments.map(s => ({
+        segments: p.segments.map((s: any) => ({
           type: s.type,
           content: s.content,
           isEnglish: s.isEnglish,
@@ -331,7 +334,16 @@ class BookService {
       },
     })
 
-    return books
+    return books.map(b => ({
+      id: b.id,
+      title: b.title,
+      author: b.author || undefined,
+      cover: b.cover || undefined,
+      format: b.format,
+      progress: b.progress,
+      totalWords: b.totalWords,
+      createdAt: b.createdAt,
+    }))
   }
 
   async deleteBook(bookId: number, userId: number): Promise<void> {

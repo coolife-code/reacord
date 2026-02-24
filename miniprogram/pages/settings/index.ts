@@ -88,7 +88,7 @@ Page<SettingsData>({
     try {
       const { code } = await wx.login()
       const res = await authApi.login(code)
-      if (res.data?.token) {
+      if (res.data && res.data.token) {
         wx.setStorageSync('token', res.data.token)
         app.globalData.token = res.data.token
         if (res.data.user) {

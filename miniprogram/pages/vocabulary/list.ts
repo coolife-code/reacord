@@ -100,7 +100,7 @@ Page<ListData>({
   },
 
   async onWordTap(e: WechatMiniprogram.CustomEvent<{ word: string }>) {
-    const wordText = e.detail?.word
+    const wordText = e.detail && e.detail.word
     
     if (!wordText || typeof wordText !== 'string') {
       console.log('无法获取单词，跳过')

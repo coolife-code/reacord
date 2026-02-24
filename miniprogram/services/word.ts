@@ -44,7 +44,7 @@ export const wordApi = {
   },
 
   async getVocabularyList(query?: PageQuery, forceRefresh = false): Promise<ApiResponse<UserWord>> {
-    const page = query?.page || 1
+    const page = (query && query.page) || 1
     const cacheKey = CacheKeys.WORD_LIST(page)
     
     if (!forceRefresh) {

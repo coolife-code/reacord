@@ -75,7 +75,7 @@ Page<VocabularyIndexData>({
 
   async onWordTap(e: WechatMiniprogram.CustomEvent) {
     // 从 WordCard 组件的事件中获取单词
-    const wordText = e.detail?.word
+    const wordText = e.detail && e.detail.word
     
     if (!wordText || typeof wordText !== 'string') {
       console.log('无法获取单词，跳过')

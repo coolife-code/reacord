@@ -19,15 +19,15 @@ class LocalWordService {
     const existingWord = this.getByWord(word.word)
     
     const storedWord: StoredWord = {
-      id: existingWord?.id || Date.now(),
+      id: (existingWord && existingWord.id) || Date.now(),
       word: word.word,
       phonetic: word.phonetic,
       definition_cn: word.translation.join('; '),
       examples: word.examples,
-      recognize_count: existingWord?.recognize_count || 0,
-      status: existingWord?.status || 0,
-      added_at: existingWord?.added_at || new Date().toISOString(),
-      last_review: existingWord?.last_review || '',
+      recognize_count: (existingWord && existingWord.recognize_count) || 0,
+      status: (existingWord && existingWord.status) || 0,
+      added_at: (existingWord && existingWord.added_at) || new Date().toISOString(),
+      last_review: (existingWord && existingWord.last_review) || '',
       saved_at: new Date().toISOString()
     }
     return storageManager.saveWord(storedWord)

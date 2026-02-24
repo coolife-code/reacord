@@ -38,7 +38,7 @@ App<IAppOption>({
       const { authApi } = require('./services/auth')
       const res = await authApi.login(code)
       
-      if (res.data?.token) {
+      if (res.data && res.data.token) {
         wx.setStorageSync('token', res.data.token)
         this.globalData.token = res.data.token
         this.globalData.userInfo = res.data.user

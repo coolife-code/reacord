@@ -27,7 +27,7 @@ export class EpubParser extends BookParser {
     const zipEntries = zip.getEntries()
 
     // 找到 OPF 文件
-    const opfEntry = zipEntries.find(entry => entry.entryName.endsWith('.opf'))
+    const opfEntry = zipEntries.find((entry: any) => entry.entryName.endsWith('.opf'))
     if (!opfEntry) {
       throw new Error('OPF file not found in EPUB')
     }
@@ -37,7 +37,7 @@ export class EpubParser extends BookParser {
     const opf = await parseStringPromise(opfContent)
 
     // 提取元数据
-    const metadata = this.extractMetadata(opf)
+    const metadata = this.parseMetadata(opf)
 
     // 获取 manifest 和 spine
     const manifest = opf.package.manifest?.[0]?.item || []
@@ -71,11 +71,11 @@ export class EpubParser extends BookParser {
     }
   }
 
-  async extractMetadata(fileBuffer: Buffer): Promise<BookMetadata> {
+  async extractMetadata(fileBuffer: Buffer, encoding?: string): Promise<BookMetadata> {
     const zip = new AdmZip(fileBuffer)
     const zipEntries = zip.getEntries()
 
-    const opfEntry = zipEntries.find(entry => entry.entryName.endsWith('.opf'))
+    const opfEntry = zipEntries.find((entry: any) => entry.entryName.endsWith('.opf'))
     if (!opfEntry) {
       throw new Error('OPF file not found in EPUB')
     }
@@ -83,10 +83,10 @@ export class EpubParser extends BookParser {
     const opfContent = opfEntry.getData().toString('utf-8')
     const opf = await parseStringPromise(opfContent)
 
-    return this.extractMetadata(opf)
+    return this.parseMetadata(opf)
   }
 
-  private extractMetadata(opf: any): BookMetadata {
+  private parseMetadata(opf: any): BookMetadata {
     const metadata = opf.package.metadata?.[0] || {}
 
     // 处理可能的数组或字符串
@@ -137,7 +137,7 @@ export class EpubParser extends BookParser {
 
       try {
         // 找到并读取章节文件
-        const entry = zipEntries.find(e => e.entryName === fullPath)
+        const entry = zipEntries.find((e: any) => e.entryName === fullPath)
         if (!entry) {
           console.warn(`Chapter file not found: ${fullPath}`)
           continue
@@ -229,7 +229,7 @@ export class EpubParser extends BookParser {
 
       // 读取图片
       const zipEntries = zip.getEntries()
-      const entry = zipEntries.find(e => e.entryName.endsWith(coverHref!))
+      const entry = zipEntries.find((e: any) => e.entryName.endsWith(coverHref!))
       if (!entry) {
         return undefined
       }

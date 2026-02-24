@@ -1,5 +1,5 @@
 export const AppConfig = {
-  baseUrl: 'http://localhost:3000/api'
+  baseUrl: 'http://82.157.37.49:3000/api'
 }
 
 export const ColorConfig = {

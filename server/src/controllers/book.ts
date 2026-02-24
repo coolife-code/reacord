@@ -10,12 +10,11 @@ export const getBooks = async (req: AuthRequest, res: Response) => {
         id: b.id,
         user_id: b.id,
         title: b.title,
-        author: b.author,
-        cover: b.cover,
+        author: b.author || undefined,
+        cover: b.cover || undefined,
         format: b.format,
         progress: b.progress,
         total_words: b.totalWords,
-        total_chars: b.totalChars,
         created_at: b.createdAt,
       }))
     )
@@ -69,7 +68,8 @@ export const importBook = async (req: AuthRequest, res: Response) => {
 
 export const getBook = async (req: AuthRequest, res: Response) => {
   try {
-    const bookId = parseInt(req.params.id)
+    const idParam = req.params.id
+    const bookId = parseInt(Array.isArray(idParam) ? idParam[0] : idParam)
     if (isNaN(bookId)) {
       return res.status(400).json({ error: 'Invalid book ID' })
     }
@@ -100,7 +100,8 @@ export const getBook = async (req: AuthRequest, res: Response) => {
 
 export const getBookChapters = async (req: AuthRequest, res: Response) => {
   try {
-    const bookId = parseInt(req.params.id)
+    const idParam = req.params.id
+    const bookId = parseInt(Array.isArray(idParam) ? idParam[0] : idParam)
     if (isNaN(bookId)) {
       return res.status(400).json({ error: 'Invalid book ID' })
     }
@@ -122,15 +123,18 @@ export const getBookChapters = async (req: AuthRequest, res: Response) => {
 
 export const getBookContent = async (req: AuthRequest, res: Response) => {
   try {
-    const bookId = parseInt(req.params.id)
+    const idParam = req.params.id
+    const bookId = parseInt(Array.isArray(idParam) ? idParam[0] : idParam)
     console.log('Get book content - bookId:', bookId, 'userId:', req.userId)
     
     if (isNaN(bookId)) {
       return res.status(400).json({ error: 'Invalid book ID' })
     }
 
-    const chapterId = req.query.chapter ? parseInt(req.query.chapter as string) : undefined
-    const chunkId = req.query.chunk ? parseInt(req.query.chunk as string) : undefined
+    const chapterQuery = req.query.chapter
+    const chunkQuery = req.query.chunk
+    const chapterId = chapterQuery ? parseInt(Array.isArray(chapterQuery) ? chapterQuery[0] : chapterQuery as string, 10) : undefined
+    const chunkId = chunkQuery ? parseInt(Array.isArray(chunkQuery) ? chunkQuery[0] : chunkQuery as string, 10) : undefined
     console.log('Get book content - chapterId:', chapterId, 'chunkId:', chunkId)
 
     const content = await bookService.getBookContent(bookId, req.userId!, chapterId, chunkId)
@@ -144,7 +148,8 @@ export const getBookContent = async (req: AuthRequest, res: Response) => {
 
 export const updateProgress = async (req: AuthRequest, res: Response) => {
   try {
-    const bookId = parseInt(req.params.id)
+    const idParam = req.params.id
+    const bookId = parseInt(Array.isArray(idParam) ? idParam[0] : idParam)
     if (isNaN(bookId)) {
       return res.status(400).json({ error: 'Invalid book ID' })
     }
@@ -167,7 +172,8 @@ export const updateProgress = async (req: AuthRequest, res: Response) => {
 
 export const getProgress = async (req: AuthRequest, res: Response) => {
   try {
-    const bookId = parseInt(req.params.id)
+    const idParam = req.params.id
+    const bookId = parseInt(Array.isArray(idParam) ? idParam[0] : idParam)
     if (isNaN(bookId)) {
       return res.status(400).json({ error: 'Invalid book ID' })
     }
@@ -196,7 +202,8 @@ export const getProgress = async (req: AuthRequest, res: Response) => {
 
 export const deleteBook = async (req: AuthRequest, res: Response) => {
   try {
-    const bookId = parseInt(req.params.id)
+    const idParam = req.params.id
+    const bookId = parseInt(Array.isArray(idParam) ? idParam[0] : idParam)
     if (isNaN(bookId)) {
       return res.status(400).json({ error: 'Invalid book ID' })
     }
