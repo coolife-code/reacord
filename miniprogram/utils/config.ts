@@ -1,5 +1,5 @@
 export const AppConfig = {
-  baseUrl: 'http://82.157.37.49:3000/api'
+  baseUrl: 'https://thouart.top/api'
 }
 
 export const ColorConfig = {
