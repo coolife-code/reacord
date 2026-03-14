@@ -1,5 +1,5 @@
 import type { Article, ApiResponse } from '../types'
-import { get, post, del } from '../utils/request'
+import { get, post, del, postWithLongTimeout } from '../utils/request'
 import { cacheManager, CacheKeys } from '../utils/cache'
 import { CacheConfig } from '../utils/config'
 import { localArticleService } from './localArticle'
@@ -76,6 +76,14 @@ export const articleApi = {
   async addToLibrary(articleId: number): Promise<ApiResponse<unknown>> {
     const result = await post<ApiResponse<unknown>>('/articles/add-to-library', { articleId })
     cacheManager.clearByKeyPattern('article_list')
+    return result
+  },
+
+  async searchRecommendations(query: string): Promise<{ articles: Article[]; count: number; success: boolean }> {
+    // 使用长超时，因为 AI 搜索可能需要 30-60 秒
+    const result = await postWithLongTimeout<{ articles: Article[]; count: number; success: boolean }>('/recommendations/search', { query })
+    // 清除推荐缓存，以便获取新搜索的文章
+    cacheManager.clearByKeyPattern('recommend')
     return result
   },
 

@@ -133,8 +133,8 @@ export const getBookContent = async (req: AuthRequest, res: Response) => {
 
     const chapterQuery = req.query.chapter
     const chunkQuery = req.query.chunk
-    const chapterId = chapterQuery ? parseInt(Array.isArray(chapterQuery) ? chapterQuery[0] : chapterQuery as string, 10) : undefined
-    const chunkId = chunkQuery ? parseInt(Array.isArray(chunkQuery) ? chunkQuery[0] : chunkQuery as string, 10) : undefined
+    const chapterId = chapterQuery ? parseInt(Array.isArray(chapterQuery) ? String(chapterQuery[0]) : String(chapterQuery), 10) : undefined
+    const chunkId = chunkQuery ? parseInt(Array.isArray(chunkQuery) ? String(chunkQuery[0]) : String(chunkQuery), 10) : undefined
     console.log('Get book content - chapterId:', chapterId, 'chunkId:', chunkId)
 
     const content = await bookService.getBookContent(bookId, req.userId!, chapterId, chunkId)

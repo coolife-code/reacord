@@ -7,14 +7,12 @@
   <!-- 用户信息 -->
   <view class="user-section">
     <view class="user-info" wx:if="{{userInfo.id}}">
-      <image class="avatar" src="{{userInfo.avatar || '/assets/default-avatar.png'}}" mode="aspectFill" />
       <view class="user-text">
         <text class="nickname">{{userInfo.nickname || '用户'}}</text>
         <text class="user-id">ID: {{userInfo.id}}</text>
       </view>
     </view>
     <view class="user-info" wx:else>
-      <view class="avatar-placeholder"></view>
       <view class="user-text">
         <text class="nickname">访客</text>
         <text class="user-id">未登录</text>
@@ -112,5 +110,10 @@
   <!-- 版本号 -->
   <view class="version">
     <text>版本 1.0.0</text>
+  </view>
+
+  <!-- 抖音号 -->
+  <view class="version">
+    <text>抖音号：thouart</text>
   </view>
 </view>

@@ -30,21 +30,6 @@
   gap: 12px;
 }
 
-.avatar {
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  background-color: #F5F5F5;
-}
-
-.avatar-placeholder {
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  background-color: #F5F5F5;
-  border: 0.5px solid #E5E5E5;
-}
-
 .user-text {
   display: flex;
   flex-direction: column;

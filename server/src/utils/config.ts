@@ -28,4 +28,8 @@ export const env = {
   bailian: {
     apiKey: process.env.BAILIAN_API_KEY || '',
   },
+  
+  scrapingbee: {
+    apiKey: process.env.SCRAPINGBEE_API_KEY || '',
+  },
 };

@@ -144,5 +144,20 @@ Page<ArticleData>({
       console.error('Add to library error:', e)
       wx.showToast({ title: '添加失败', icon: 'error' })
     }
+  },
+
+  openOriginalUrl() {
+    const url = this.data.article.url
+    if (url) {
+      wx.setClipboardData({
+        data: url,
+        success: () => {
+          wx.showToast({
+            title: '链接已复制',
+            icon: 'success'
+          })
+        }
+      })
+    }
   }
 })

@@ -18,7 +18,15 @@
   
   <!-- 文章内容 -->
   <view class="article-body">
+    <view class="empty-content" wx:if="{{!article.content}}">
+      <text class="empty-text">该文章暂无内容，请点击下方链接阅读原文</text>
+      <view class="original-link" bindtap="openOriginalUrl">
+        <text class="link-text">阅读原文</text>
+        <text class="link-icon">→</text>
+      </view>
+    </view>
     <article-content 
+      wx:else
       content="{{article.content}}"
       highlightWords="{{highlightWords}}"
       bind:wordtap="onWordTap"

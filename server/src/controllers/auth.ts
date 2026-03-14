@@ -40,7 +40,6 @@ export const login = async (req: AuthRequest, res: Response) => {
           id: user.id,
           openid: user.openid,
           nickname: user.nickname,
-          avatar: user.avatar,
           created_at: user.createdAt,
         },
       },
@@ -60,24 +59,22 @@ export const getProfile = async (req: AuthRequest, res: Response) => {
     id: user.id,
     openid: user.openid,
     nickname: user.nickname,
-    avatar: user.avatar,
     created_at: user.createdAt,
   });
 };
 
 export const updateProfile = async (req: AuthRequest, res: Response) => {
-  const { nickname, avatar } = req.body;
+  const { nickname } = req.body;
   
   const user = await prisma.user.update({
     where: { id: req.userId },
-    data: { nickname, avatar },
+    data: { nickname },
   });
   
   res.json({
     id: user.id,
     openid: user.openid,
     nickname: user.nickname,
-    avatar: user.avatar,
     created_at: user.createdAt,
   });
 };

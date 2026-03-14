@@ -6,8 +6,6 @@ interface IAppOption {
     token?: string
     userWords: Set<string>
   }
-  checkLogin(): Promise<boolean>
-  login(): Promise<boolean>
   getUserWords(): Promise<void>
 }
 
@@ -19,37 +17,9 @@ App<IAppOption>({
   },
 
   onLaunch() {
-    this.checkLogin()
-  },
-
-  async checkLogin(): Promise<boolean> {
-    const token = wx.getStorageSync('token')
-    if (token) {
-      this.globalData.token = token
-      await this.getUserWords()
-      return true
-    }
-    return this.login()
-  },
-
-  async login(): Promise<boolean> {
-    try {
-      const { code } = await wx.login()
-      const { authApi } = require('./services/auth')
-      const res = await authApi.login(code)
-      
-      if (res.data && res.data.token) {
-        wx.setStorageSync('token', res.data.token)
-        this.globalData.token = res.data.token
-        this.globalData.userInfo = res.data.user
-        await this.getUserWords()
-        return true
-      }
-      return false
-    } catch (e) {
-      console.error('登录失败', e)
-      return false
-    }
+    // 登录逻辑现在在 request.ts 中自动处理
+    // 这里只需要加载用户单词本
+    this.getUserWords()
   },
 
   async getUserWords(): Promise<void> {
