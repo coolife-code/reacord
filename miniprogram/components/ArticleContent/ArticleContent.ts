@@ -29,6 +29,10 @@ Component<ArticleContentData>({
     highlightWords: {
       type: Array as () => string[],
       value: []
+    },
+    coverImage: {
+      type: String,
+      value: ''
     }
   },
 
@@ -37,13 +41,13 @@ Component<ArticleContentData>({
   },
 
   observers: {
-    'content, highlightWords': function(content: string, highlightWords: string[]) {
-      this.parseContent(content, highlightWords)
+    'content, highlightWords, coverImage': function(content: string, highlightWords: string[], coverImage: string) {
+      this.parseContent(content, highlightWords, coverImage)
     }
   },
 
   methods: {
-    parseContent(content: string, highlightWords: string[]) {
+    parseContent(content: string, highlightWords: string[], coverImage: string = '') {
       const wordColorMap = new Map<string, string>()
       const highlightSet = new Set(highlightWords.map(w => w.toLowerCase()))
       
@@ -60,6 +64,7 @@ Component<ArticleContentData>({
       let lastIndex = 0
       let match
       let idCounter = 0
+      let isFirstImage = true
       
       while ((match = imgRegex.exec(content)) !== null) {
         if (match.index > lastIndex) {
@@ -70,6 +75,15 @@ Component<ArticleContentData>({
         }
         
         const imageSrc = match[1]
+        
+        // 如果是第一张图片且与封面图片相同，则跳过
+        if (isFirstImage && coverImage && this.isSameImage(imageSrc, coverImage)) {
+          isFirstImage = false
+          lastIndex = match.index + match[0].length
+          continue
+        }
+        isFirstImage = false
+        
         const imagePara: Paragraph = {
           type: 'image',
           imageSrc: imageSrc,
@@ -198,6 +212,36 @@ Component<ArticleContentData>({
         current: src,
         urls: [src]
       })
+    },
+
+    /**
+     * 比较两个图片URL是否相同
+     * 处理可能的URL编码差异和协议差异
+     */
+    isSameImage(src1: string, src2: string): boolean {
+      if (!src1 || !src2) return false
+      
+      // 解码URL
+      const decode = (url: string) => {
+        try {
+          return decodeURIComponent(url)
+        } catch {
+          return url
+        }
+      }
+      
+      const url1 = decode(src1).trim()
+      const url2 = decode(src2).trim()
+      
+      // 直接比较
+      if (url1 === url2) return true
+      
+      // 去除协议头后比较
+      const normalize = (url: string) => {
+        return url.replace(/^https?:\/\//, '').replace(/\/$/, '')
+      }
+      
+      return normalize(url1) === normalize(url2)
     }
   }
 })

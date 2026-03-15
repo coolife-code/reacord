@@ -24,6 +24,7 @@ router.post('/search', auth, async (req, res) => {
         source: a.source,
         summary: a.summary,
         url: a.url,
+        cover_image: a.coverImage,
       })),
       count: articles.length,
     });

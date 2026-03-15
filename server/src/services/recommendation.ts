@@ -325,9 +325,9 @@ ${JSON.stringify(resultsInfo, null, 2)}
 
   async createRecommendationsFromSearch(
     query: string
-  ): Promise<{ id: number; title: string; source: string; summary: string; url: string }[]> {
+  ): Promise<{ id: number; title: string; source: string; summary: string; url: string; coverImage?: string }[]> {
     const searchResults = await this.searchArticles(query);
-    const createdArticles: { id: number; title: string; source: string; summary: string; url: string }[] = [];
+    const createdArticles: { id: number; title: string; source: string; summary: string; url: string; coverImage?: string }[] = [];
 
     const today = new Date();
     const year = today.getFullYear();
@@ -354,6 +354,7 @@ ${JSON.stringify(resultsInfo, null, 2)}
             source: existing.source || result.source,
             summary: existing.summary || result.summary,
             url: existing.url || '',
+            coverImage: existing.coverImage || undefined,
           });
           continue;
         }
@@ -390,6 +391,7 @@ ${JSON.stringify(resultsInfo, null, 2)}
           source: article.source || '',
           summary: article.summary || '',
           url: article.url || '',
+          coverImage: article.coverImage || undefined,
         });
 
         console.log(`Created article ${article.id}: ${article.title}`);

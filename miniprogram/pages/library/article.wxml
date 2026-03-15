@@ -34,6 +34,7 @@
       wx:else
       content="{{article.content}}"
       highlightWords="{{highlightWords}}"
+      coverImage="{{article.cover_image}}"
       bind:wordtap="onWordTap"
       bind:longpress="onLongPress" />
   </view>
