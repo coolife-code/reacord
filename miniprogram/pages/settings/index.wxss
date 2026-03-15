@@ -192,6 +192,13 @@
   padding: 40px 0 20px;
   font-size: 11px;
   color: #999999;
-  text-transform: uppercase;
   letter-spacing: 1px;
+}
+
+.version-text {
+  text-transform: uppercase;
+}
+
+.douyin-id {
+  padding-top: 0;
 }

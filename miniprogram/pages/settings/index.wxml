@@ -129,11 +129,11 @@
 
   <!-- 版本号 -->
   <view class="version">
-    <text>版本 1.0.0</text>
+    <text class="version-text">版本 1.0.0</text>
   </view>
 
   <!-- 抖音号 -->
-  <view class="version">
+  <view class="version douyin-id">
     <text>抖音号：thouart</text>
   </view>
 </view>

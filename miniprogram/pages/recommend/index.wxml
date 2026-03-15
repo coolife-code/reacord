@@ -47,7 +47,7 @@
   <view class="ai-search-section">
     <view class="ai-search-bar">
       <input class="ai-search-input" 
-             placeholder="没有中意的文章？试试ai搜索" 
+             placeholder="没有中意的文章？让ai来找找吧" 
              placeholder-class="ai-search-placeholder"
              value="{{aiSearchQuery}}"
              bindinput="onAiSearchInput"
