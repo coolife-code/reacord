@@ -1,11 +1,9 @@
 import type { User } from '../../types'
 import type { StorageInfo } from '../../types/storage'
 import { authApi } from '../../services/auth'
+import { userApi } from '../../services/user'
 import { storageManager } from '../../utils/storage'
 import { cacheManager } from '../../utils/cache'
-import { localArticleService } from '../../services/localArticle'
-import { localWordService } from '../../services/localWord'
-import { localBookService } from '../../services/localBook'
 
 interface IAppOption {
   globalData: {
@@ -70,18 +68,38 @@ Page<SettingsData>({
     })
   },
 
-  loadStorageInfo() {
+  async loadStorageInfo() {
     const storageInfo = storageManager.getStorageInfo()
-    const articleCount = localArticleService.count()
-    const wordCount = localWordService.count()
-    const bookCount = localBookService.count()
 
-    this.setData({
-      storageInfo,
-      articleCount,
-      wordCount,
-      bookCount
-    })
+    // 从后端获取用户统计数据
+    try {
+      const token = wx.getStorageSync('token')
+      if (token) {
+        const stats = await userApi.getStats()
+        this.setData({
+          storageInfo,
+          articleCount: stats.article_count,
+          wordCount: stats.word_count,
+          bookCount: stats.book_count
+        })
+      } else {
+        // 未登录时显示本地数据
+        this.setData({
+          storageInfo,
+          articleCount: 0,
+          wordCount: 0,
+          bookCount: 0
+        })
+      }
+    } catch (e) {
+      console.error('获取用户统计失败', e)
+      this.setData({
+        storageInfo,
+        articleCount: 0,
+        wordCount: 0,
+        bookCount: 0
+      })
+    }
   },
 
   async login() {

@@ -14,6 +14,7 @@ import bookRoutes from './routes/book.js';
 import gameRoutes from './routes/game.js';
 import userWordRoutes from './routes/userWord.js';
 import recommendationRoutes from './routes/recommendation.js';
+import userRoutes from './routes/user.js';
 
 const app = express();
 
@@ -28,6 +29,7 @@ app.use('/api/books', bookRoutes);
 app.use('/api/game', gameRoutes);
 app.use('/api/user-words', userWordRoutes);
 app.use('/api/recommendations', recommendationRoutes);
+app.use('/api/user', userRoutes);
 
 app.get('/health', (_req, res) => {
   res.json({ status: 'ok' });
