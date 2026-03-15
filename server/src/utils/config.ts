@@ -32,4 +32,8 @@ export const env = {
   scrapingbee: {
     apiKey: process.env.SCRAPINGBEE_API_KEY || '',
   },
+  
+  tavily: {
+    apiKey: process.env.TAVILY_API_KEY || '',
+  },
 };

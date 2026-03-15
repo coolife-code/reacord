@@ -97,6 +97,7 @@ export const getRecommendArticles = async (req: AuthRequest, res: Response) => {
     url: a.url,
     cover_image: a.coverImage,
     created_at: a.createdAt,
+    published_at: a.createdAt.toISOString().split('T')[0],
   })));
 };
 

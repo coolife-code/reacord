@@ -120,6 +120,78 @@ export class CrawlerService {
     }
   }
 
+  private extractCoverImage(html: string, url: string): string | undefined {
+    const dom = new JSDOM(html, { url });
+    const doc = dom.window.document;
+
+    console.log(`Extracting cover image for: ${url}`);
+
+    // 1. 尝试获取 Open Graph 图片 (og:image)
+    const ogImage = doc.querySelector('meta[property="og:image"]')?.getAttribute('content');
+    console.log(`  - og:image: ${ogImage || 'not found'}`);
+    if (ogImage) {
+      try {
+        const coverUrl = new URL(ogImage, url).href;
+        console.log(`  - Using og:image: ${coverUrl}`);
+        return coverUrl;
+      } catch {
+        console.log(`  - Invalid og:image URL`);
+      }
+    }
+
+    // 2. 尝试获取 Twitter Card 图片
+    const twitterImage = doc.querySelector('meta[name="twitter:image"]')?.getAttribute('content');
+    console.log(`  - twitter:image: ${twitterImage || 'not found'}`);
+    if (twitterImage) {
+      try {
+        const coverUrl = new URL(twitterImage, url).href;
+        console.log(`  - Using twitter:image: ${coverUrl}`);
+        return coverUrl;
+      } catch {
+        console.log(`  - Invalid twitter:image URL`);
+      }
+    }
+
+    // 3. 尝试获取第一张有意义的图片（排除小图标、广告等）
+    const images = doc.querySelectorAll('img');
+    console.log(`  - Found ${images.length} images`);
+    
+    for (const img of images) {
+      const src = img.getAttribute('src');
+      if (!src) continue;
+
+      // 排除常见的非内容图片
+      const lowerSrc = src.toLowerCase();
+      if (lowerSrc.includes('logo') || 
+          lowerSrc.includes('icon') || 
+          lowerSrc.includes('avatar') ||
+          lowerSrc.includes('button') ||
+          lowerSrc.includes('banner') ||
+          lowerSrc.includes('ad') ||
+          lowerSrc.includes('tracking')) {
+        continue;
+      }
+
+      // 检查图片尺寸（如果有的话）
+      const width = parseInt(img.getAttribute('width') || '0');
+      const height = parseInt(img.getAttribute('height') || '0');
+      if ((width > 0 && width < 200) || (height > 0 && height < 150)) {
+        continue; // 太小的图片可能是图标
+      }
+
+      try {
+        const coverUrl = new URL(src, url).href;
+        console.log(`  - Using first valid image: ${coverUrl}`);
+        return coverUrl;
+      } catch {
+        continue;
+      }
+    }
+
+    console.log(`  - No cover image found`);
+    return undefined;
+  }
+
   private parseHtmlContent(html: string, url: string): CrawlResult | null {
     const dom = new JSDOM(html, { url });
     const reader = new Readability(dom.window.document);
@@ -130,20 +202,9 @@ export class CrawlerService {
     }
 
     let content = article.content;
-    let coverImage: string | undefined;
     
-    // Extract the first image as cover image
-    const imgMatches = content.match(/<img[^>]*src=["']([^"']+)["'][^>]*>/gi);
-    if (imgMatches && imgMatches.length > 0) {
-      const firstSrcMatch = imgMatches[0].match(/src=["']([^"']+)["']/i);
-      if (firstSrcMatch) {
-        try {
-          coverImage = new URL(firstSrcMatch[1], url).href;
-        } catch {
-          // Invalid URL, ignore
-        }
-      }
-    }
+    // 从原始 HTML 中提取封面图片（在 Readability 处理前）
+    const coverImage = this.extractCoverImage(html, url);
     
     content = content.replace(/<img[^>]*src=["']([^"']+)["'][^>]*>/gi, (match, src) => {
       try {
