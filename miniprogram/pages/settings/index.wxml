@@ -8,14 +8,20 @@
   <view class="user-section">
     <view class="user-info" wx:if="{{userInfo.id}}">
       <view class="user-text">
-        <text class="nickname">{{userInfo.nickname || '用户'}}</text>
-        <text class="user-id">ID: {{userInfo.id}}</text>
+        <text class="nickname {{userInfo.role === 'tutor' ? 'role-tutor-text' : 'role-reader-text'}}">
+          {{userInfo.role === 'tutor' ? '阅读导师' : '阅读者'}}
+        </text>
+        <view class="user-meta">
+          <text class="user-id">ID: {{userInfo.id}}</text>
+        </view>
+        <text class="expiry-warning" wx:if="{{isExpiringSoon()}}">
+          身份即将过期，请及时续期
+        </text>
       </view>
     </view>
     <view class="user-info" wx:else>
       <view class="user-text">
         <text class="nickname">访客</text>
-        <text class="user-id">未登录</text>
       </view>
     </view>
     <button class="login-btn {{userInfo.id ? 'btn-secondary' : 'btn-primary'}}" bindtap="login">
@@ -24,6 +30,20 @@
   </view>
 
   <view class="section-divider"></view>
+
+  <!-- 身份设置 -->
+  <view class="settings-group" wx:if="{{userInfo.id && userInfo.role === 'reader'}}">
+    <view class="group-title">身份升级</view>
+    <view class="setting-item" bindtap="enterInviteCode">
+      <text class="setting-label">输入邀请码</text>
+      <view class="setting-value">
+        <text class="hint-text">成为阅读导师</text>
+        <text class="arrow">→</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="section-divider" wx:if="{{userInfo.id && userInfo.role === 'reader'}}"></view>
 
   <!-- 复习设置 -->
   <view class="settings-group">

@@ -3,6 +3,7 @@ import jwt from 'jsonwebtoken';
 import { prisma } from '../utils/db.js';
 import { env } from '../utils/config.js';
 import { AuthRequest } from '../middlewares/auth.js';
+import * as inviteCodeService from '../services/inviteCode.js';
 
 interface WxLoginResponse {
   openid: string;
@@ -31,6 +32,9 @@ export const login = async (req: AuthRequest, res: Response) => {
       user = await prisma.user.create({ data: { openid } });
     }
 
+    // 检查并更新阅读导师身份状态
+    const roleStatus = await inviteCodeService.checkAndUpdateTutorStatus(user.id);
+
     const token = jwt.sign({ userId: user.id }, env.jwtSecret, { expiresIn: '7d' });
 
     res.json({
@@ -40,6 +44,8 @@ export const login = async (req: AuthRequest, res: Response) => {
           id: user.id,
           openid: user.openid,
           nickname: user.nickname,
+          role: roleStatus.role,
+          tutor_expired_at: roleStatus.tutorExpiredAt,
           created_at: user.createdAt,
         },
       },
@@ -55,10 +61,16 @@ export const getProfile = async (req: AuthRequest, res: Response) => {
   if (!user) {
     return res.status(404).json({ error: '用户不存在' });
   }
+
+  // 检查并更新阅读导师身份状态
+  const roleStatus = await inviteCodeService.checkAndUpdateTutorStatus(user.id);
+
   res.json({
     id: user.id,
     openid: user.openid,
     nickname: user.nickname,
+    role: roleStatus.role,
+    tutor_expired_at: roleStatus.tutorExpiredAt,
     created_at: user.createdAt,
   });
 };
@@ -70,11 +82,16 @@ export const updateProfile = async (req: AuthRequest, res: Response) => {
     where: { id: req.userId },
     data: { nickname },
   });
+
+  // 检查并更新阅读导师身份状态
+  const roleStatus = await inviteCodeService.checkAndUpdateTutorStatus(user.id);
   
   res.json({
     id: user.id,
     openid: user.openid,
     nickname: user.nickname,
+    role: roleStatus.role,
+    tutor_expired_at: roleStatus.tutorExpiredAt,
     created_at: user.createdAt,
   });
 };

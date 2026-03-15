@@ -39,12 +39,36 @@
 .nickname {
   font-size: 16px;
   font-weight: 500;
+}
+
+.role-reader-text {
+  color: #666666;
+}
+
+.role-tutor-text {
   color: #000000;
 }
 
 .user-id {
   font-size: 12px;
-  color: #666666;
+  color: #999999;
+}
+
+.user-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.expiry-warning {
+  font-size: 11px;
+  color: #E74C3C;
+  margin-top: 4px;
+}
+
+.hint-text {
+  font-size: 12px;
+  color: #999999;
 }
 
 .login-btn {

@@ -2,6 +2,8 @@ export interface User {
   id: number
   openid: string
   nickname: string
+  role: 'reader' | 'tutor'
+  tutor_expired_at?: string
   created_at: string
 }
 
