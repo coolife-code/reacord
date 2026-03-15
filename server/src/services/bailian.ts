@@ -172,6 +172,7 @@ Only include articles you verified through search.`;
             content: crawled.content,
             url: rec.url,
             summary: rec.summary || `来自 ${rec.source} 的英语学习文章。`,
+            coverImage: crawled.coverImage,
             recommendDate,
           },
         });

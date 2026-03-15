@@ -59,6 +59,7 @@ model Article {
   content       String    @db.LongText
   url           String?   @db.VarChar(512)
   summary       String?   @db.Text
+  coverImage    String?   @map("cover_image") @db.VarChar(512)
   recommendDate DateTime? @map("recommend_date") @db.Date
   createdAt     DateTime  @default(now()) @map("created_at")
 

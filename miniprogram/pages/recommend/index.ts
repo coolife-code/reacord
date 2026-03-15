@@ -12,6 +12,8 @@ interface RecommendData {
   dateList: DateItem[]
   currentDate: string
   recommendations: Article[]
+  aiSearchQuery: string
+  aiSearching: boolean
 }
 
 const weekdays = ['日', '一', '二', '三', '四', '五', '六']
@@ -20,7 +22,9 @@ Page<RecommendData>({
   data: {
     dateList: [],
     currentDate: '',
-    recommendations: []
+    recommendations: [],
+    aiSearchQuery: '',
+    aiSearching: false
   },
 
   onLoad() {
@@ -78,6 +82,42 @@ Page<RecommendData>({
     } catch (e) {
       console.error('Add to library error:', e)
       wx.showToast({ title: '添加失败', icon: 'error' })
+    }
+  },
+
+  onAiSearchInput(e: WechatMiniprogram.Input) {
+    this.setData({ aiSearchQuery: e.detail.value })
+  },
+
+  async performAiSearch() {
+    const query = this.data.aiSearchQuery.trim()
+    if (!query) {
+      wx.showToast({ title: '请输入搜索内容', icon: 'none' })
+      return
+    }
+
+    this.setData({ aiSearching: true })
+    wx.showLoading({ title: 'AI搜索中...', mask: true })
+
+    try {
+      const result = await articleApi.searchRecommendations(query)
+      wx.hideLoading()
+      
+      if (result.success && result.articles.length > 0) {
+        this.setData({ 
+          recommendations: result.articles,
+          aiSearchQuery: ''
+        })
+        wx.showToast({ title: `找到${result.count}篇文章`, icon: 'success' })
+      } else {
+        wx.showToast({ title: '未找到相关文章', icon: 'none' })
+      }
+    } catch (e) {
+      wx.hideLoading()
+      console.error('AI搜索失败', e)
+      wx.showToast({ title: '搜索失败，请重试', icon: 'error' })
+    } finally {
+      this.setData({ aiSearching: false })
     }
   }
 })

@@ -6,6 +6,7 @@ interface CrawlResult {
   title: string;
   content: string;
   source: string;
+  coverImage?: string;
 }
 
 export class CrawlerService {
@@ -129,6 +130,20 @@ export class CrawlerService {
     }
 
     let content = article.content;
+    let coverImage: string | undefined;
+    
+    // Extract the first image as cover image
+    const imgMatches = content.match(/<img[^>]*src=["']([^"']+)["'][^>]*>/gi);
+    if (imgMatches && imgMatches.length > 0) {
+      const firstSrcMatch = imgMatches[0].match(/src=["']([^"']+)["']/i);
+      if (firstSrcMatch) {
+        try {
+          coverImage = new URL(firstSrcMatch[1], url).href;
+        } catch {
+          // Invalid URL, ignore
+        }
+      }
+    }
     
     content = content.replace(/<img[^>]*src=["']([^"']+)["'][^>]*>/gi, (match, src) => {
       try {
@@ -144,6 +159,7 @@ export class CrawlerService {
       title: article.title || 'Untitled',
       content,
       source: sourceUrl.hostname,
+      coverImage,
     };
   }
 

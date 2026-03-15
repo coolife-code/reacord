@@ -47,7 +47,7 @@ export class RecommendationService {
     "title": "文章英文标题",
     "url": "文章链接",
     "source": "来源网站",
-    "summary": "中文概括，100字左右"
+    "summary": "中文简介，30字左右"
   }
 ]
 
@@ -116,10 +116,27 @@ export class RecommendationService {
 
       console.log('AI response content:', content.substring(0, 500));
 
+      // 清理 AI 返回的内容，移除网页引用等不必要的信息
+      let cleanedContent = content
+        // 移除 url_citation 对象
+        .replace(/\{\s*"type":\s*"url_citation"[\s\S]*?\}\s*,?/g, '')
+        // 移除 logo_url 相关
+        .replace(/"logo_url":\s*"[^"]*"\s*,?/g, '')
+        // 移除 site_name 相关
+        .replace(/"site_name":\s*"[^"]*"\s*,?/g, '')
+        // 移除 publish_time 相关
+        .replace(/"publish_time":\s*"[^"]*"\s*,?/g, '')
+        // 移除多余的逗号
+        .replace(/,\s*([}\]])/g, '$1')
+        // 移除连续的逗号
+        .replace(/,\s*,/g, ',');
+
+      console.log('Cleaned content:', cleanedContent.substring(0, 500));
+
       // 提取 JSON 数组
-      const jsonMatch = content.match(/\[[\s\S]*\]/);
+      const jsonMatch = cleanedContent.match(/\[[\s\S]*\]/);
       if (!jsonMatch) {
-        console.error('No JSON array found in response:', content);
+        console.error('No JSON array found in response:', cleanedContent);
         return [];
       }
 
@@ -129,6 +146,7 @@ export class RecommendationService {
         return articles.filter((a) => a.title && a.url && a.url.startsWith('http'));
       } catch (parseError) {
         console.error('Failed to parse JSON:', parseError);
+        console.error('JSON content:', jsonMatch[0].substring(0, 1000));
         return [];
       }
     } catch (error) {
@@ -170,7 +188,7 @@ export class RecommendationService {
             title: existing.title,
             source: existing.source || result.source,
             summary: existing.summary || result.summary,
-            url: existing.url,
+            url: existing.url || '',
           });
           continue;
         }
@@ -207,7 +225,7 @@ export class RecommendationService {
           title: article.title,
           source: article.source || '',
           summary: article.summary || '',
-          url: article.url,
+          url: article.url || '',
         });
 
         console.log(`Created article ${article.id}: ${article.title}`);

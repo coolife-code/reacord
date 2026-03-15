@@ -23,6 +23,7 @@ interface ArticleData {
     source: string
     content: string
     url: string
+    cover_image?: string
     created_at: string
     in_library?: boolean
   }

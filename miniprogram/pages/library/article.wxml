@@ -16,6 +16,11 @@
   
   <view class="divider-thick"></view>
   
+  <!-- 文章封面图 -->
+  <view class="article-cover" wx:if="{{article.cover_image}}">
+    <image class="cover-image" src="{{article.cover_image}}" mode="aspectFill" />
+  </view>
+  
   <!-- 文章内容 -->
   <view class="article-body">
     <view class="empty-content" wx:if="{{!article.content}}">

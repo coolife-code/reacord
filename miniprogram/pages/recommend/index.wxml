@@ -42,4 +42,20 @@
     <text class="empty-text">No articles for this date.</text>
     <text class="empty-hint">Try selecting another date.</text>
   </view>
+
+  <!-- AI搜索框 -->
+  <view class="ai-search-section">
+    <view class="ai-search-bar">
+      <input class="ai-search-input" 
+             placeholder="没有中意的文章？试试ai搜索" 
+             placeholder-class="ai-search-placeholder"
+             value="{{aiSearchQuery}}"
+             bindinput="onAiSearchInput"
+             bindconfirm="performAiSearch"
+             confirm-type="search" />
+      <view class="ai-search-btn" bindtap="performAiSearch">
+        <text class="ai-search-btn-text">搜索</text>
+      </view>
+    </view>
+  </view>
 </view>

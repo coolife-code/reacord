@@ -32,6 +32,7 @@ export const getArticles = async (req: AuthRequest, res: Response) => {
       content: ua.article.content,
       url: ua.article.url,
       summary: ua.article.summary,
+      cover_image: ua.article.coverImage,
       added_at: ua.addedAt,
     })),
     total,
@@ -62,6 +63,7 @@ export const getArticle = async (req: AuthRequest, res: Response) => {
     content: article.content,
     url: article.url,
     summary: article.summary,
+    cover_image: article.coverImage,
     added_at: userArticle?.addedAt || null,
     in_library: !!userArticle,
   });
@@ -93,6 +95,7 @@ export const getRecommendArticles = async (req: AuthRequest, res: Response) => {
     source: a.source,
     summary: a.summary,
     url: a.url,
+    cover_image: a.coverImage,
     created_at: a.createdAt,
   })));
 };
@@ -148,6 +151,7 @@ export const createArticle = async (req: AuthRequest, res: Response) => {
           source: crawled.source,
           content: crawled.content,
           url,
+          coverImage: crawled.coverImage,
         },
       });
     }
