@@ -1,9 +1,7 @@
 import express from 'express';
 import cors from 'cors';
-import cron from 'node-cron';
 import { env } from './utils/config.js';
 import { prisma } from './utils/db.js';
-import { bailianService } from './services/bailian.js';
 import { errorHandler } from './middlewares/errorHandler.js';
 
 import authRoutes from './routes/auth.js';
@@ -69,51 +67,8 @@ app.get('/api/image-proxy', async (req, res) => {
 
 app.use(errorHandler);
 
-// 检查当天是否有推荐内容
-async function checkAndGenerateDailyRecommend() {
-  try {
-    const today = new Date();
-    const year = today.getFullYear();
-    const month = String(today.getMonth() + 1).padStart(2, '0');
-    const day = String(today.getDate()).padStart(2, '0');
-    const todayStr = `${year}-${month}-${day}`;
-    const todayDate = new Date(todayStr);
-
-    console.log('Checking daily recommendations for:', todayStr);
-
-    const todayArticles = await prisma.article.findMany({
-      where: { recommendDate: todayDate },
-    });
-
-    console.log(`Found ${todayArticles.length} recommendations for today`);
-
-    if (todayArticles.length === 0) {
-      console.log('No recommendations found for today, generating...');
-      const articleIds = await bailianService.generateDailyRecommend();
-      console.log(`Generated ${articleIds.length} recommendations`);
-    } else {
-      console.log('Today\'s recommendations already exist, skipping generation');
-    }
-  } catch (error) {
-    console.error('Failed to check/generate daily recommendations:', error);
-  }
-}
-
-// 每天早8点生成推荐
-cron.schedule('0 8 * * *', async () => {
-  console.log('Generating daily recommendations...');
-  await bailianService.generateDailyRecommend();
-});
-
 const server = app.listen(env.port, '0.0.0.0', () => {
   console.log(`Server running on port ${env.port}`);
-  
-  // 服务器启动后异步检查当天推荐（不阻塞启动）
-  setTimeout(() => {
-    checkAndGenerateDailyRecommend().catch(err => {
-      console.error('Daily recommendation check failed:', err);
-    });
-  }, 5000);
 });
 
 process.on('SIGTERM', async () => {
