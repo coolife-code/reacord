@@ -7,15 +7,27 @@
   </view>
 
   <!-- 日期选择栏 -->
-  <view class="date-bar">
-    <view class="date-item {{currentDate === item.date ? 'active' : ''}}"
-          wx:for="{{dateList}}"
-          wx:key="date"
-          bindtap="selectDate"
-          data-date="{{item.date}}">
-      <text class="day">{{item.day}}</text>
-      <text class="weekday">周{{item.weekday}}</text>
-    </view>
+  <view class="date-bar-wrapper">
+    <scroll-view class="date-bar" scroll-x enhanced show-scrollbar="{{false}}" scroll-with-animation bindscrolltolower="onDateBarReachEnd" lower-threshold="60" scroll-into-view="{{scrollIntoView}}">
+      <view class="date-item {{currentDate === item.date ? 'active' : ''}}"
+            wx:for="{{dateList}}"
+            wx:key="date"
+            id="{{item.id}}"
+            bindtap="selectDate"
+            data-date="{{item.date}}">
+        <text class="day">{{item.day}}</text>
+        <text class="weekday">周{{item.weekday}}</text>
+      </view>
+    </scroll-view>
+    <picker mode="date" value="{{pickerDate}}" start="2000-01-01" end="{{pickerEndDate}}" bindchange="onDatePickerChange">
+      <view class="date-picker-btn">
+        <view class="date-picker-btn-icon">
+          <view class="date-picker-line"></view>
+          <view class="date-picker-line"></view>
+          <view class="date-picker-line"></view>
+        </view>
+      </view>
+    </picker>
   </view>
 
   <!-- 文章列表 -->

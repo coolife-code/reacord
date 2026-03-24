@@ -26,6 +26,31 @@ docker-compose -f docker-compose.dev.yml up -d --remove-orphans
 小程序默认请求地址：
 - `miniprogram/utils/config.ts` -> `http://localhost:3001/api`
 
+### 关闭开发环境
+
+推荐（日常开发）：
+
+```bash
+cd server
+docker-compose -f docker-compose.dev.yml stop
+```
+
+说明：保留容器，仅停止服务，后续恢复更快。
+
+仅关闭 API：
+
+```bash
+cd server
+docker-compose -f docker-compose.dev.yml stop app-dev
+```
+
+按需清理（重置/排障时）：
+
+```bash
+cd server
+docker-compose -f docker-compose.dev.yml down
+```
+
 ## 生产模式
 
 ```bash

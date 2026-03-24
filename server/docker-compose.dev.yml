@@ -1,12 +1,12 @@
 services:
   app-dev:
-    image: node:20-slim
+    image: node:20
     container_name: reacord-server-dev
     working_dir: /app
     # 使用 volumes 挂载本地代码，实现热重载
     volumes:
       - .:/app
-      - /app/node_modules
+      - app-node-modules:/app/node_modules
     ports:
       - "3001:3001"
     environment:
@@ -21,8 +21,8 @@ services:
       - YOUDAO_APP_SECRET=${YOUDAO_APP_SECRET}
       - BAILIAN_API_KEY=${BAILIAN_API_KEY}
       - TAVILY_API_KEY=${TAVILY_API_KEY}
-    # 覆盖默认命令，使用 tsx watch 实现热重载
-    command: sh -c "apt-get update && apt-get install -y openssl && npm install && npx prisma generate && npx tsx watch src/app.ts"
+    # 首次安装 Linux 依赖并补齐 node-gyp 编译工具，后续复用命名卷
+    command: sh -c "apt-get update && apt-get install -y python3 make g++ && npm config set registry https://registry.npmmirror.com && npm ci --no-audit --no-fund && npx prisma generate && npx tsx watch src/app.ts"
     depends_on:
       mysql:
         condition: service_healthy
@@ -71,6 +71,7 @@ services:
       - reacord-network
 
 volumes:
+  app-node-modules:
   mysql-data:
   redis-data:
 

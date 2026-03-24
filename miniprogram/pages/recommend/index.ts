@@ -3,6 +3,7 @@ import { articleApi } from '../../services/article'
 import { formatDate } from '../../utils/util'
 
 interface DateItem {
+  id: string
   date: string
   day: string
   weekday: string
@@ -14,9 +15,30 @@ interface RecommendData {
   recommendations: Article[]
   aiSearchQuery: string
   aiSearching: boolean
+  scrollIntoView: string
+  pickerDate: string
+  pickerEndDate: string
 }
 
 const weekdays = ['日', '一', '二', '三', '四', '五', '六']
+const DATE_BATCH_SIZE = 14
+
+const toDateId = (date: string) => `date-${date.replace(/-/g, '')}`
+
+const createDateItem = (date: Date): DateItem => {
+  const dateString = formatDate(date)
+  return {
+    date: dateString,
+    id: toDateId(dateString),
+    day: String(date.getDate()),
+    weekday: weekdays[date.getDay()]
+  }
+}
+
+const parseDate = (date: string) => {
+  const [year, month, day] = date.split('-').map(Number)
+  return new Date(year, month - 1, day)
+}
 
 Page<RecommendData>({
   data: {
@@ -24,7 +46,10 @@ Page<RecommendData>({
     currentDate: '',
     recommendations: [],
     aiSearchQuery: '',
-    aiSearching: false
+    aiSearching: false,
+    scrollIntoView: '',
+    pickerDate: '',
+    pickerEndDate: formatDate(new Date())
   },
 
   onLoad() {
@@ -33,29 +58,87 @@ Page<RecommendData>({
   },
 
   initDateList() {
-    const dateList: DateItem[] = []
     const today = new Date()
-    
-    for (let i = 0; i < 7; i++) {
+    const dateList: DateItem[] = []
+    for (let i = 0; i < DATE_BATCH_SIZE; i++) {
       const date = new Date(today)
       date.setDate(today.getDate() - i)
-      dateList.push({
-        date: formatDate(date),
-        day: String(date.getDate()),
-        weekday: weekdays[date.getDay()]
-      })
+      dateList.push(createDateItem(date))
     }
-    
+    const currentDate = dateList[0].date
     this.setData({
       dateList,
-      currentDate: dateList[0].date
+      currentDate,
+      pickerDate: currentDate,
+      scrollIntoView: toDateId(currentDate)
     })
   },
 
   selectDate(e: WechatMiniprogram.TouchEvent) {
     const date = e.currentTarget.dataset.date
-    this.setData({ currentDate: date })
+    this.setData({
+      currentDate: date,
+      pickerDate: date,
+      scrollIntoView: toDateId(date)
+    })
     this.loadRecommendations(date)
+  },
+
+  onDateBarReachEnd() {
+    const dateList = [...this.data.dateList]
+    if (!dateList.length) {
+      return
+    }
+    const oldestDate = parseDate(dateList[dateList.length - 1].date)
+    for (let i = 1; i <= DATE_BATCH_SIZE; i++) {
+      const nextDate = new Date(oldestDate)
+      nextDate.setDate(oldestDate.getDate() - i)
+      dateList.push(createDateItem(nextDate))
+    }
+    this.setData({ dateList })
+  },
+
+  onDatePickerChange(e: WechatMiniprogram.CustomEvent) {
+    const date = e.detail.value as string
+    this.ensureDateInList(date)
+    this.setData({
+      currentDate: date,
+      pickerDate: date,
+      scrollIntoView: toDateId(date)
+    })
+    this.loadRecommendations(date)
+  },
+
+  ensureDateInList(targetDate: string) {
+    const dateList = [...this.data.dateList]
+    if (!dateList.length || dateList.some(item => item.date === targetDate)) {
+      return
+    }
+    const target = parseDate(targetDate)
+    const newest = parseDate(dateList[0].date)
+    const oldest = parseDate(dateList[dateList.length - 1].date)
+    if (target > newest) {
+      const prependList: DateItem[] = []
+      const cursor = new Date(target)
+      while (cursor > newest) {
+        prependList.push(createDateItem(cursor))
+        cursor.setDate(cursor.getDate() - 1)
+      }
+      dateList.unshift(...prependList)
+      this.setData({ dateList })
+      return
+    }
+    if (target < oldest) {
+      const appendList: DateItem[] = []
+      const cursor = new Date(oldest)
+      cursor.setDate(cursor.getDate() - 1)
+      while (cursor >= target) {
+        appendList.push(createDateItem(cursor))
+        cursor.setDate(cursor.getDate() - 1)
+      }
+      dateList.push(...appendList)
+      this.setData({ dateList })
+    }
   },
 
   async loadRecommendations(date?: string) {
