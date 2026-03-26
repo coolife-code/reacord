@@ -29,23 +29,23 @@
     "list": [
       {
         "pagePath": "pages/library/index",
-        "text": "𝓛𝓲𝓫𝓻𝓪𝓻𝔂"
+        "text": "𝓥𝓸𝓲𝓭"
       },
       {
         "pagePath": "pages/bookshelf/index",
-        "text": "𝓑𝓸𝓸𝓴𝓼𝓱𝓮𝓵𝓯"
+        "text": "𝓡𝓮𝓼𝓸𝓾𝓷𝓭"
       },
       {
         "pagePath": "pages/recommend/index",
-        "text": "𝓡𝓮𝓬𝓸𝓶𝓶𝓮𝓷𝓭"
+        "text": "𝓦𝓲𝓼𝓱"
       },
       {
         "pagePath": "pages/vocabulary/index",
-        "text": "𝓥𝓸𝓬𝓪𝓫𝓾𝓵𝓪𝓻𝔂"
+        "text": "𝓜𝓪𝓻𝓴"
       },
       {
         "pagePath": "pages/settings/index",
-        "text": "𝓢𝓮𝓽𝓽𝓲𝓷𝓰𝓼"
+        "text": "𝓞𝓻𝓫𝓲𝓽"
       }
     ]
   },

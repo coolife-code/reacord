@@ -101,6 +101,30 @@ export const getRecommendArticles = async (req: AuthRequest, res: Response) => {
   })));
 };
 
+export const getArticleDates = async (req: AuthRequest, res: Response) => {
+  const articles = await prisma.article.findMany({
+    where: {
+      recommendDate: { not: null },
+    },
+    select: {
+      recommendDate: true,
+    },
+    distinct: ['recommendDate'],
+  });
+
+  const dates = articles
+    .filter(a => a.recommendDate)
+    .map(a => {
+      const d = a.recommendDate!;
+      const year = d.getFullYear();
+      const month = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${year}-${month}-${day}`;
+    });
+
+  res.json([...new Set(dates)]);
+};
+
 export const addToLibrary = async (req: AuthRequest, res: Response) => {
   const { articleId } = req.body;
 

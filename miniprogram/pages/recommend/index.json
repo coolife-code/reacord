@@ -1,4 +1,6 @@
 {
   "navigationBarTitleText": "推荐",
-  "usingComponents": {}
+  "usingComponents": {
+    "calendar": "/components/Calendar/Calendar"
+  }
 }

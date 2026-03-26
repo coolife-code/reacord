@@ -67,6 +67,10 @@ export const articleApi = {
     return result
   },
 
+  async getArticleDates(): Promise<string[]> {
+    return get<string[]>('/articles/dates')
+  },
+
   async create(url: string, title?: string): Promise<Article> {
     const result = await post<Article>('/articles', { url, title })
     cacheManager.clearByKeyPattern('article_list')
@@ -80,9 +84,7 @@ export const articleApi = {
   },
 
   async searchRecommendations(query: string): Promise<{ articles: Article[]; count: number; success: boolean }> {
-    // 使用长超时，因为 AI 搜索可能需要 30-60 秒
     const result = await postWithLongTimeout<{ articles: Article[]; count: number; success: boolean }>('/recommendations/search', { query })
-    // 清除推荐缓存，以便获取新搜索的文章
     cacheManager.clearByKeyPattern('recommend')
     return result
   },
@@ -105,10 +107,6 @@ export const articleApi = {
 
   getLocalArticle(id: number) {
     return localArticleService.getById(id)
-  },
-
-  getAllLocalArticles() {
-    return localArticleService.getAll()
   },
 
   isSavedLocally(id: number): boolean {

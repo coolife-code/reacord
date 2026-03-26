@@ -19,15 +19,13 @@
         <text class="weekday">周{{item.weekday}}</text>
       </view>
     </scroll-view>
-    <picker mode="date" value="{{pickerDate}}" start="2000-01-01" end="{{pickerEndDate}}" bindchange="onDatePickerChange">
-      <view class="date-picker-btn">
-        <view class="date-picker-btn-icon">
-          <view class="date-picker-line"></view>
-          <view class="date-picker-line"></view>
-          <view class="date-picker-line"></view>
-        </view>
+    <view class="date-picker-btn" bindtap="openCalendar">
+      <view class="date-picker-btn-icon">
+        <view class="date-picker-line"></view>
+        <view class="date-picker-line"></view>
+        <view class="date-picker-line"></view>
       </view>
-    </picker>
+    </view>
   </view>
 
   <!-- 文章列表 -->
@@ -70,4 +68,13 @@
       </view>
     </view>
   </view>
+
+  <!-- 日历组件 -->
+  <calendar
+    visible="{{calendarVisible}}"
+    selected-date="{{currentDate}}"
+    article-dates="{{articleDates}}"
+    bind:close="closeCalendar"
+    bind:select="onCalendarSelect"
+  />
 </view>

@@ -1,0 +1,111 @@
+.calendar-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.calendar-panel {
+  width: 85%;
+  max-width: 320px;
+  background-color: #FFFFFF;
+  border: 0.5px solid #000000;
+  padding: 20px;
+}
+
+.calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.calendar-title {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 18px;
+  font-weight: normal;
+  color: #000000;
+}
+
+.calendar-nav {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0.5px solid #000000;
+}
+
+.calendar-nav-icon {
+  font-size: 16px;
+  color: #000000;
+}
+
+.calendar-weekdays {
+  display: flex;
+  margin-bottom: 8px;
+  border-bottom: 0.5px solid #E5E5E5;
+  padding-bottom: 8px;
+}
+
+.weekday-label {
+  flex: 1;
+  text-align: center;
+  font-size: 12px;
+  color: #666666;
+}
+
+.calendar-days {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.calendar-day {
+  width: 14.28%;
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.day-number {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  color: #000000;
+  border: 0.5px solid transparent;
+}
+
+.calendar-day.other-month .day-number {
+  color: #CCCCCC;
+}
+
+.calendar-day.today .day-number {
+  border-color: #000000;
+}
+
+.calendar-day.has-article .day-number {
+  background-color: #000000;
+  color: #FFFFFF;
+}
+
+.calendar-day.other-month.has-article .day-number {
+  background-color: #E5E5E5;
+  color: #999999;
+}
+
+.calendar-day.selected .day-number {
+  background-color: #000000;
+  color: #FFFFFF;
+  border-color: #000000;
+}

@@ -1,0 +1,28 @@
+<view class="calendar-mask" wx:if="{{visible}}" bindtap="onClose">
+  <view class="calendar-panel" catchtap="stopPropagation">
+    <view class="calendar-header">
+      <view class="calendar-nav" bindtap="prevMonth">
+        <text class="calendar-nav-icon">‹</text>
+      </view>
+      <text class="calendar-title">{{year}}年{{month}}月</text>
+      <view class="calendar-nav" bindtap="nextMonth">
+        <text class="calendar-nav-icon">›</text>
+      </view>
+    </view>
+    
+    <view class="calendar-weekdays">
+      <text class="weekday-label" wx:for="{{weekdays}}" wx:key="*this">{{item}}</text>
+    </view>
+    
+    <view class="calendar-days">
+      <view class="calendar-day {{item.isCurrentMonth ? '' : 'other-month'}} {{item.isToday ? 'today' : ''}} {{item.hasArticle ? 'has-article' : ''}} {{item.date === selectedDate ? 'selected' : ''}}"
+            wx:for="{{days}}"
+            wx:key="date"
+            bindtap="selectDate"
+            data-date="{{item.date}}"
+            data-is-current-month="{{item.isCurrentMonth}}">
+        <text class="day-number">{{item.day}}</text>
+      </view>
+    </view>
+  </view>
+</view>

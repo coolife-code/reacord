@@ -68,9 +68,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 0.5px solid #1A1A1A;
-  border-radius: 4px;
-  background-color: #FFFFFF;
+  border: none;
+  background-color: transparent;
   box-sizing: border-box;
 }
 

@@ -18,6 +18,8 @@ interface RecommendData {
   scrollIntoView: string
   pickerDate: string
   pickerEndDate: string
+  calendarVisible: boolean
+  articleDates: string[]
 }
 
 const weekdays = ['日', '一', '二', '三', '四', '五', '六']
@@ -49,12 +51,15 @@ Page<RecommendData>({
     aiSearching: false,
     scrollIntoView: '',
     pickerDate: '',
-    pickerEndDate: formatDate(new Date())
+    pickerEndDate: formatDate(new Date()),
+    calendarVisible: false,
+    articleDates: []
   },
 
   onLoad() {
     this.initDateList()
     this.loadRecommendations()
+    this.loadArticleDates()
   },
 
   initDateList() {
@@ -72,6 +77,15 @@ Page<RecommendData>({
       pickerDate: currentDate,
       scrollIntoView: toDateId(currentDate)
     })
+  },
+
+  async loadArticleDates() {
+    try {
+      const dates = await articleApi.getArticleDates()
+      this.setData({ articleDates: dates })
+    } catch (e) {
+      console.error('加载文章日期失败', e)
+    }
   },
 
   selectDate(e: WechatMiniprogram.TouchEvent) {
@@ -98,8 +112,16 @@ Page<RecommendData>({
     this.setData({ dateList })
   },
 
-  onDatePickerChange(e: WechatMiniprogram.CustomEvent) {
-    const date = e.detail.value as string
+  openCalendar() {
+    this.setData({ calendarVisible: true })
+  },
+
+  closeCalendar() {
+    this.setData({ calendarVisible: false })
+  },
+
+  onCalendarSelect(e: WechatMiniprogram.CustomEvent) {
+    const { date } = e.detail
     this.ensureDateInList(date)
     this.setData({
       currentDate: date,
