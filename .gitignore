@@ -5,7 +5,8 @@ node_modules/
 dist/
 server/dist/
 
-# Environment files - 包含敏感信息，.env
+# Environment files - 包含敏感信息
+.env
 .env.local
 .env.*.local
 server/.env
@@ -15,8 +16,12 @@ server/.env.production
 # IDE
 .idea/
 .vscode/
+.trae/
 *.swp
 *.swo
+
+# WeChat DevTools
+project.private.config.json
 
 # OS
 .DS_Store
@@ -39,3 +44,6 @@ npm-debug.log*
 server/daemon.json
 server/.env.production.new
 server/deploy-fresh.sh
+
+# Prisma migrations (keep schema, ignore generated)
+server/prisma/migrations/

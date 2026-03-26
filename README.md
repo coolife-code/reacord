@@ -1,121 +1,152 @@
 # Reacord - 英语学习小程序
 
-基于微信小程序的英语学习应用，包含文章阅读、单词学习、电子书阅读、AI 搜索推荐。
+基于微信小程序的英语学习应用，包含文章阅读、单词学习、电子书阅读、AI 助记等功能。
 
-## 当前架构
+## 功能特性
 
-- 前端：`miniprogram/`（微信开发者工具运行）
-- 后端：`server/`（Docker 开发模式）
-- 数据：MySQL + Redis（Docker 容器）
-- 推荐：AI 搜索推荐（`/api/recommendations/search`），不再使用 RSS 定时推荐
+- **文库 (Void)** - 文章阅读与管理，支持在线导入文章
+- **书架 (Resound)** - 电子书阅读，支持 TXT、EPUB 格式
+- **推荐 (Wish)** - 每日文章推荐，日历视图查看历史推荐
+- **单词本 (Mark)** - 单词学习与复习，配对游戏
+- **设置 (Orbit)** - 邀请码激活阅读导师权益
 
-## 开发模式（默认）
+### AI 助记卡
 
-后端统一使用 Docker 开发模式。
+阅读导师专享功能，为单词生成个性化助记内容，帮助快速记忆。
 
-```bash
-cd server
-docker-compose -f docker-compose.dev.yml up -d --remove-orphans
+## 技术栈
+
+| 层级  | 技术                 |
+| --- | ------------------ |
+| 前端  | 微信小程序 (TypeScript) |
+| 后端  | Express + Prisma   |
+| 数据库 | MySQL 8.0          |
+| 缓存  | Redis 7            |
+| AI  | 火山引擎               |
+
+## 项目结构
+
+```
+miniprogram/          小程序前端
+├── components/       组件
+│   ├── AiMemoryCard/ AI助记卡
+│   ├── Calendar/     日历选择器
+│   ├── WordPopup/    单词弹窗
+│   └── ...
+├── pages/            页面
+├── services/         API 服务
+├── utils/            工具函数
+└── types/            类型定义
+
+server/               后端服务
+├── src/
+│   ├── controllers/  控制器
+│   ├── routes/       路由
+│   ├── services/     服务层
+│   └── utils/        工具
+├── prisma/           数据库模型
+└── docker-compose.*.yml
+
+docs/                 项目文档
 ```
 
-容器端口：
+## 快速开始
 
-- API: `3001`
-- MySQL: `3306`
-- Redis: `6379`
+### 环境要求
 
-小程序默认请求地址：
+- Node.js 20+
+- Docker & Docker Compose
+- 微信开发者工具
 
-- `miniprogram/utils/config.ts` -> `http://localhost:3001/api`
-
-## 用 Prisma 查看数据库
-
-### 开发环境
+### 启动后端
 
 ```bash
 cd server
 docker-compose -f docker-compose.dev.yml up -d
 ```
 
-在浏览器中可视化查看数据库（Prisma Studio）：
+服务端口：
+
+- API: `http://localhost:3001`
+- MySQL: `3306`
+- Redis: `6379`
+
+### 配置小程序
+
+修改 `miniprogram/utils/config.ts`：
+
+```typescript
+export const env = {
+  baseUrl: 'http://localhost:3001/api',
+  // ...
+}
+```
+
+### 数据库管理
 
 ```bash
 cd server
 npm run db:studio
 ```
 
-启动后访问：`http://localhost:5555`
+访问 `http://localhost:5555` 可视化管理数据库。
 
-关闭方式：在启动 Prisma Studio 的终端按 `Ctrl + C`
+## 环境变量
 
-### 生产环境
+在 `server/` 目录创建 `.env` 文件：
 
-先确保生产容器已启动：
+```env
+# 服务器
+PORT=3001
+NODE_ENV=development
+
+# 安全密钥
+JWT_SECRET=your-jwt-secret
+
+# 微信小程序
+WX_APPID=your-appid
+WX_SECRET=your-secret
+
+# 数据库
+DATABASE_URL=mysql://user:password@localhost:3306/reacord
+
+# Redis
+REDIS_URL=redis://localhost:6379
+
+# AI 服务
+BAILIAN_API_KEY=your-api-key
+```
+
+## 生产部署
 
 ```bash
 cd server
 docker-compose up -d
 ```
 
-在服务器上启动 Prisma Studio（建议换端口避免冲突）：
+## 运行截图
 
-```bash
-cd server
-npx prisma studio --port 5556
-```
+![截图1](./screenshot/1646011648dd1040a8a9230ee0dd221c.jpg)
 
-若要直接通过服务器地址访问（不走 SSH）：
+![截图2](./screenshot/20d3ca6ce2c1844a4930567711b4cad6.jpg)
 
-```bash
-cd server
-npx prisma studio --hostname 0.0.0.0 --port 5556
-```
+![截图3](./screenshot/491ed46597e9674c1b05c7c1656aa1aa.jpg)
 
-本机访问方式：
+![截图4](./screenshot/7876f33027ee2fb34b04fb2cf64e8dd0.jpg)
 
-- 如果在服务器本机操作：`http://localhost:5556`
-- 如果是远程服务器：先做 SSH 端口转发再访问本机 `http://localhost:5556`
-- 如果已开放服务器 5556 端口：可直接访问 `http://<服务器IP>:5556`
+![截图5](./screenshot/8cfeccec5e071f8d2551eabe52e0ecfe.jpg)
 
-关闭方式：在启动 Prisma Studio 的终端按 `Ctrl + C`
+![截图6](./screenshot/9f18cd4cc51f463dfcfc665008076b22.jpg)
 
-### 关闭开发环境
+![截图7](./screenshot/c8188e24967d6cccb32471a88bb42f85.jpg)
 
-推荐（日常开发）：
+## 许可证
 
-```bash
-cd server
-docker-compose -f docker-compose.dev.yml stop
-```
+本项目采用 **MIT License with Non-Commercial Restriction** 许可证。
 
-说明：保留容器，仅停止服务，后续恢复更快。
+- ✅ 允许个人学习、研究、非商业使用
+- ✅ 允许修改和分发
+- ❌ 禁止商业用途
+- ❌ 禁止销售本软件或其衍生作品
 
-仅关闭 API：
-
-```bash
-cd server
-docker-compose -f docker-compose.dev.yml stop app-dev
-```
-
-按需清理（重置/排障时）：
-
-```bash
-cd server
-docker-compose -f docker-compose.dev.yml down
-```
-
-## 生产模式
-
-```bash
-cd server
-docker-compose up -d
-```
-
-## 目录
-
-```text
-miniprogram/   小程序前端
-server/        后端服务与数据库编排
-docs/          项目文档
-```
-
+详见 [LICENSE](./LICENSE) 文件。
