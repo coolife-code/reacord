@@ -1,0 +1,103 @@
+.memory-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+  z-index: 130;
+}
+
+.memory-card {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background-color: #FFFFFF;
+  border: 0.5px solid #000000;
+  border-radius: 0;
+  padding: 24px;
+  width: 85%;
+  max-width: 320px;
+  max-height: 70vh;
+  overflow-y: auto;
+  z-index: 131;
+}
+
+.memory-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.memory-header-title {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 18px;
+  font-weight: normal;
+  color: #000000;
+}
+
+.memory-close-btn {
+  margin: 0;
+  padding: 8px 16px;
+  font-size: 13px;
+  border-radius: 0;
+  border: 0.5px solid #000000;
+  background-color: #FFFFFF;
+  color: #000000;
+}
+
+.memory-close-btn::after {
+  border: none;
+}
+
+.memory-loading {
+  padding: 20px 0;
+  text-align: center;
+}
+
+.memory-loading-text {
+  font-size: 14px;
+  color: #666666;
+}
+
+.memory-error {
+  text-align: center;
+}
+
+.memory-error-text {
+  display: block;
+  font-size: 14px;
+  color: #DC2626;
+  margin-bottom: 16px;
+}
+
+.memory-content {
+  font-size: 14px;
+  line-height: 1.8;
+  color: #000000;
+}
+
+.action-btn {
+  width: 100%;
+  margin: 16px 0 0 0;
+  padding: 12px 0;
+  font-size: 13px;
+  border-radius: 0;
+  border: 0.5px solid #000000;
+}
+
+.action-btn::after {
+  border: none;
+}
+
+.btn-primary {
+  background-color: #000000;
+  color: #FFFFFF;
+}
+
+.btn-secondary {
+  background-color: #FFFFFF;
+  color: #000000;
+}

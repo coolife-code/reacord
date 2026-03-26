@@ -1,0 +1,22 @@
+<view wx:if="{{visible}}" class="memory-mask" bindtap="onClose">
+  <view class="memory-card" catchtap="stopPropagation">
+    <view class="memory-header">
+      <text class="memory-header-title">AI助记</text>
+      <button class="memory-close-btn" bindtap="onClose">Close</button>
+    </view>
+
+    <view class="memory-loading" wx:if="{{loading}}">
+      <text class="memory-loading-text">正在生成...</text>
+    </view>
+
+    <view class="memory-error" wx:elif="{{error}}">
+      <text class="memory-error-text">{{error}}</text>
+      <button class="action-btn btn-secondary" bindtap="onRetry">重试</button>
+    </view>
+
+    <view class="memory-content" wx:elif="{{card}}">
+      <rich-text nodes="{{renderedHtml}}"></rich-text>
+      <button class="action-btn btn-primary" bindtap="onRegenerate">重新生成</button>
+    </view>
+  </view>
+</view>

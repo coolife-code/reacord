@@ -14,6 +14,7 @@ import userWordRoutes from './routes/userWord.js';
 import recommendationRoutes from './routes/recommendation.js';
 import userRoutes from './routes/user.js';
 import inviteCodeRoutes from './routes/inviteCode.js';
+import wordMemoryRoutes from './routes/wordMemory.js';
 
 const app = express();
 
@@ -30,6 +31,7 @@ app.use('/api/user-words', userWordRoutes);
 app.use('/api/recommendations', recommendationRoutes);
 app.use('/api/user', userRoutes);
 app.use('/api/invite-codes', inviteCodeRoutes);
+app.use('/api/word-memories', wordMemoryRoutes);
 
 app.get('/health', (_req, res) => {
   res.json({ status: 'ok' });

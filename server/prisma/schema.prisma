@@ -8,35 +8,45 @@ datasource db {
 }
 
 model User {
-  id              Int       @id @default(autoincrement())
-  openid          String    @unique @db.VarChar(64)
-  nickname        String?   @db.VarChar(64)
-  role            String    @default("reader") @db.VarChar(16)
-  tutorExpiredAt  DateTime? @map("tutor_expired_at")
-  createdAt       DateTime  @default(now()) @map("created_at")
-
-  userWords        UserWord[]
-  userArticles     UserArticle[]
+  id               Int               @id @default(autoincrement())
+  openid           String            @unique @db.VarChar(64)
+  nickname         String?           @db.VarChar(64)
+  role             String            @default("reader") @db.VarChar(16)
+  tutorExpiredAt   DateTime?         @map("tutor_expired_at")
+  createdAt        DateTime          @default(now()) @map("created_at")
   books            Book[]
   gameRecords      GameRecord[]
   inviteCodeUsages InviteCodeUsage[]
+  userArticles     UserArticle[]
+  userWords        UserWord[]
 
   @@map("users")
 }
 
 model Word {
-  id            Int      @id @default(autoincrement())
-  word          String   @unique @db.VarChar(64)
-  phonetic      String?  @db.VarChar(64)
-  audioUrl      String?  @map("audio_url") @db.VarChar(255)
-  definitionCn  String?  @map("definition_cn") @db.Text
-  exampleEn     String?  @map("example_en") @db.Text
-  exampleCn     String?  @map("example_cn") @db.Text
-  createdAt     DateTime @default(now()) @map("created_at")
-
-  userWords UserWord[]
+  id              Int             @id @default(autoincrement())
+  word            String          @unique @db.VarChar(64)
+  phonetic        String?         @db.VarChar(64)
+  audioUrl        String?         @map("audio_url") @db.VarChar(255)
+  definitionCn    String?         @map("definition_cn") @db.Text
+  exampleEn       String?         @map("example_en") @db.Text
+  exampleCn       String?         @map("example_cn") @db.Text
+  createdAt       DateTime        @default(now()) @map("created_at")
+  userWords       UserWord[]
+  wordMemoryCards WordMemoryCard?
 
   @@map("words")
+}
+
+model WordMemoryCard {
+  id              Int      @id @default(autoincrement())
+  wordId          Int      @unique @map("word_id")
+  contentMarkdown String   @map("content_markdown") @db.LongText
+  createdAt       DateTime @default(now()) @map("created_at")
+  updatedAt       DateTime @updatedAt @map("updated_at")
+  word            Word     @relation(fields: [wordId], references: [id])
+
+  @@map("word_memory_cards")
 }
 
 model UserWord {
@@ -47,26 +57,25 @@ model UserWord {
   status         Int       @default(0)
   addedAt        DateTime  @default(now()) @map("added_at")
   lastReview     DateTime? @map("last_review")
-
-  user User @relation(fields: [userId], references: [id])
-  word Word @relation(fields: [wordId], references: [id])
+  user           User      @relation(fields: [userId], references: [id])
+  word           Word      @relation(fields: [wordId], references: [id])
 
   @@unique([userId, wordId])
+  @@index([wordId], map: "user_words_word_id_fkey")
   @@map("user_words")
 }
 
 model Article {
-  id            Int       @id @default(autoincrement())
-  title         String    @db.VarChar(255)
-  source        String?   @db.VarChar(128)
-  content       String    @db.LongText
-  url           String?   @db.VarChar(512)
-  summary       String?   @db.Text
-  coverImage    String?   @map("cover_image") @db.VarChar(512)
-  recommendDate DateTime? @map("recommend_date") @db.Date
-  createdAt     DateTime  @default(now()) @map("created_at")
-
-  userArticles UserArticle[]
+  id            Int           @id @default(autoincrement())
+  title         String        @db.VarChar(255)
+  source        String?       @db.VarChar(128)
+  content       String        @db.LongText
+  url           String?       @db.VarChar(512)
+  summary       String?       @db.Text
+  coverImage    String?       @map("cover_image") @db.VarChar(512)
+  recommendDate DateTime?     @map("recommend_date") @db.Date
+  createdAt     DateTime      @default(now()) @map("created_at")
+  userArticles  UserArticle[]
 
   @@index([recommendDate])
   @@map("articles")
@@ -77,59 +86,57 @@ model UserArticle {
   userId    Int      @map("user_id")
   articleId Int      @map("article_id")
   addedAt   DateTime @default(now()) @map("added_at")
-
-  user    User    @relation(fields: [userId], references: [id])
-  article Article @relation(fields: [articleId], references: [id])
+  article   Article  @relation(fields: [articleId], references: [id])
+  user      User     @relation(fields: [userId], references: [id])
 
   @@unique([userId, articleId])
+  @@index([articleId], map: "user_articles_article_id_fkey")
   @@map("user_articles")
 }
 
 model Book {
-  id          Int      @id @default(autoincrement())
-  userId      Int      @map("user_id")
-  title       String   @db.VarChar(255)
-  author      String?  @db.VarChar(128)
-  cover       String?  @db.VarChar(255)
-  format      String   @db.VarChar(16)   // txt, epub, pdf
-  totalWords  Int      @default(0) @map("total_words")
-  totalChars  Int      @default(0) @map("total_chars")
-  progress    Int      @default(0)
-  createdAt   DateTime @default(now()) @map("created_at")
-
-  chapters    BookChapter[]
+  id             Int                  @id @default(autoincrement())
+  userId         Int                  @map("user_id")
+  title          String               @db.VarChar(255)
+  author         String?              @db.VarChar(128)
+  cover          String?              @db.VarChar(255)
+  format         String               @db.VarChar(16)
+  totalWords     Int                  @default(0) @map("total_words")
+  totalChars     Int                  @default(0) @map("total_chars")
+  progress       Int                  @default(0)
+  createdAt      DateTime             @default(now()) @map("created_at")
+  chapters       BookChapter[]
   progressRecord BookReadingProgress?
-  user        User     @relation(fields: [userId], references: [id])
+  user           User                 @relation(fields: [userId], references: [id])
 
+  @@index([userId], map: "books_user_id_fkey")
   @@map("books")
 }
 
 model BookChapter {
-  id           Int      @id @default(autoincrement())
-  bookId       Int      @map("book_id")
-  chapterIndex Int      @map("chapter_index")
-  title        String   @db.VarChar(255)
-  wordCount    Int      @default(0) @map("word_count")
-  charCount    Int      @default(0) @map("char_count")
-  content      String   @db.LongText    // JSON 格式存储段落
-
-  book         Book     @relation(fields: [bookId], references: [id], onDelete: Cascade)
+  id           Int    @id @default(autoincrement())
+  bookId       Int    @map("book_id")
+  chapterIndex Int    @map("chapter_index")
+  title        String @db.VarChar(255)
+  wordCount    Int    @default(0) @map("word_count")
+  charCount    Int    @default(0) @map("char_count")
+  content      String @db.LongText
+  book         Book   @relation(fields: [bookId], references: [id], onDelete: Cascade)
 
   @@index([bookId, chapterIndex])
   @@map("book_chapters")
 }
 
 model BookReadingProgress {
-  id           Int      @id @default(autoincrement())
-  userId       Int      @map("user_id")
-  bookId       Int      @unique @map("book_id")
-  chapterId    Int      @default(0) @map("chapter_id")
-  paragraphId  Int      @default(0) @map("paragraph_id")
-  charOffset   Int      @default(0) @map("char_offset")
-  percentage   Int      @default(0)
-  updatedAt    DateTime @updatedAt @map("updated_at")
-
-  book Book @relation(fields: [bookId], references: [id], onDelete: Cascade)
+  id          Int      @id @default(autoincrement())
+  userId      Int      @map("user_id")
+  bookId      Int      @unique @map("book_id")
+  chapterId   Int      @default(0) @map("chapter_id")
+  paragraphId Int      @default(0) @map("paragraph_id")
+  charOffset  Int      @default(0) @map("char_offset")
+  percentage  Int      @default(0)
+  updatedAt   DateTime @updatedAt @map("updated_at")
+  book        Book     @relation(fields: [bookId], references: [id], onDelete: Cascade)
 
   @@index([userId, bookId])
   @@map("book_reading_progress")
@@ -141,45 +148,44 @@ model GameRecord {
   type      String   @db.VarChar(32)
   score     Int
   createdAt DateTime @default(now()) @map("created_at")
+  user      User     @relation(fields: [userId], references: [id])
 
-  user User @relation(fields: [userId], references: [id])
-
+  @@index([userId], map: "game_records_user_id_fkey")
   @@map("game_records")
 }
 
 model CETWord {
-  id        Int      @id @default(autoincrement())
-  word      String   @db.VarChar(64)
-  level     String   @db.VarChar(8)
-  phonetic  String?  @db.VarChar(64)
-  meaning   String   @db.Text
+  id       Int     @id @default(autoincrement())
+  word     String  @db.VarChar(64)
+  level    String  @db.VarChar(8)
+  phonetic String? @db.VarChar(64)
+  meaning  String  @db.Text
 
   @@index([level])
   @@map("cet_words")
 }
 
 model InviteCode {
-  id           Int       @id @default(autoincrement())
-  code         String    @unique @db.VarChar(32)
-  maxUses      Int       @default(3) @map("max_uses")
-  usedCount    Int       @default(0) @map("used_count")
-  isActive     Boolean   @default(true) @map("is_active")
-  createdAt    DateTime  @default(now()) @map("created_at")
-
-  usedByUsers  InviteCodeUsage[]
+  id          Int               @id @default(autoincrement())
+  code        String            @unique @db.VarChar(32)
+  maxUses     Int               @default(3) @map("max_uses")
+  usedCount   Int               @default(0) @map("used_count")
+  isActive    Boolean           @default(true) @map("is_active")
+  createdAt   DateTime          @default(now()) @map("created_at")
+  usedByUsers InviteCodeUsage[]
 
   @@map("invite_codes")
 }
 
 model InviteCodeUsage {
-  id           Int       @id @default(autoincrement())
-  codeId       Int       @map("code_id")
-  userId       Int       @map("user_id")
-  usedAt       DateTime  @default(now()) @map("used_at")
-
-  inviteCode   InviteCode @relation(fields: [codeId], references: [id])
-  user         User       @relation(fields: [userId], references: [id])
+  id         Int        @id @default(autoincrement())
+  codeId     Int        @map("code_id")
+  userId     Int        @map("user_id")
+  usedAt     DateTime   @default(now()) @map("used_at")
+  inviteCode InviteCode @relation(fields: [codeId], references: [id])
+  user       User       @relation(fields: [userId], references: [id])
 
   @@unique([codeId, userId])
+  @@index([userId], map: "invite_code_usages_user_id_fkey")
   @@map("invite_code_usages")
 }

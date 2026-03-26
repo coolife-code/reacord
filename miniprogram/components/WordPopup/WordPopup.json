@@ -1,4 +1,6 @@
 {
   "component": true,
-  "usingComponents": {}
+  "usingComponents": {
+    "ai-memory-card": "../AiMemoryCard/AiMemoryCard"
+  }
 }

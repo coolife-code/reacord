@@ -62,6 +62,21 @@
   color: #000000;
 }
 
+.memory-btn {
+  width: 28px;
+  height: 28px;
+  border: 0.5px solid #000000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: auto;
+}
+
+.memory-icon {
+  font-size: 14px;
+  color: #000000;
+}
+
 .divider {
   height: 0.5px;
   background-color: #E5E5E5;

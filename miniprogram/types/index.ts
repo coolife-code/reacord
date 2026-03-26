@@ -95,6 +95,14 @@ export interface ReviewWord {
   examples: WordExample[]
 }
 
+export interface WordMemoryCard {
+  id: number
+  word_id: number
+  content_markdown: string
+  created_at: string
+  updated_at: string
+}
+
 declare const AppConfig: {
   baseUrl: string
 }

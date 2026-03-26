@@ -6,6 +6,9 @@
       <view class="audio-btn" bindtap="playAudio" wx:if="{{word.audio_url}}">
         <text class="audio-icon">◀</text>
       </view>
+      <view class="memory-btn" bindtap="openMemoryCard">
+        <text class="memory-icon">✦</text>
+      </view>
     </view>
     
     <view class="divider"></view>
@@ -31,5 +34,15 @@
       <button class="action-btn btn-primary" bindtap="addToVocabulary" wx:if="{{!isInVocabulary}}">Add to Vocabulary</button>
       <button class="action-btn btn-disabled" wx:else>Added</button>
     </view>
+
   </view>
+  <ai-memory-card
+    visible="{{memoryVisible}}"
+    loading="{{memoryLoading}}"
+    error="{{memoryError}}"
+    card="{{memoryCard}}"
+    bind:close="closeMemoryCard"
+    bind:regenerate="regenerateMemoryCard"
+    bind:retry="regenerateMemoryCard"
+  />
 </view>

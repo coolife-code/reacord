@@ -15,9 +15,6 @@ export class YoudaoService {
   private appSecret = env.youdao.appSecret;
 
   async translate(text: string): Promise<string[]> {
-    console.log('[Youdao] Translating:', text.substring(0, 50));
-    console.log('[Youdao] AppKey:', this.appKey ? '已配置' : '未配置');
-    
     if (!this.appKey || !this.appSecret) {
       console.error('[Youdao] 错误: 未配置 AppKey 或 AppSecret');
       return [];
@@ -46,19 +43,26 @@ export class YoudaoService {
     });
 
     try {
-      console.log('[Youdao] Sending request...');
       const response = await fetch('https://openapi.youdao.com/api', {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
         body: params.toString(),
+        signal: AbortSignal.timeout(15000),
       });
 
       const data = (await response.json()) as YoudaoResponse;
-      console.log('[Youdao] Response:', JSON.stringify(data, null, 2));
-      
       if (data.errorCode && data.errorCode !== '0') {
         console.error('[Youdao] API Error:', data.errorCode, data.errorMsg);
         return [];
+      }
+
+      if (text.length > 0) {
+        const summary = {
+          inputLength: text.length,
+          translationCount: data.translation?.length || 0,
+          basicCount: data.basic?.explains?.length || 0,
+        };
+        console.log('[Youdao] OK:', summary);
       }
       
       if (data.basic?.explains && data.basic.explains.length > 0) {
